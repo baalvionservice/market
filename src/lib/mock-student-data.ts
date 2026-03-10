@@ -10,7 +10,7 @@ export const STUDENT_PROFILE: StudentProfile = {
   countryCode: 'IN',
   walletBalance: {
     eth: '0.842',
-    usd: '2447.80',
+    usd: '2680.45',
     btc: '0.003',
     usdt: '45.00'
   },
@@ -21,6 +21,37 @@ export const STUDENT_PROFILE: StudentProfile = {
   }
 };
 
+export const CRYPTO_ASSETS = [
+  { id: 'eth', name: 'Ethereum', symbol: 'ETH', balance: '0.842', price: '3180.42', change24h: 4.2, value: '2677.95', color: '#627EEA' },
+  { id: 'btc', name: 'Bitcoin', symbol: 'BTC', balance: '0.003', price: '62450.00', change24h: 1.8, value: '187.35', color: '#F7931A' },
+  { id: 'usdt', name: 'Tether', symbol: 'USDT', balance: '45.00', price: '1.00', change24h: 0.0, value: '45.00', color: '#26A17B' },
+  { id: 'bnb', name: 'BNB', symbol: 'BNB', balance: '0.12', price: '412.30', change24h: -1.2, value: '49.48', color: '#F3BA2F' },
+  { id: 'sol', name: 'Solana', symbol: 'SOL', balance: '0.45', price: '148.20', change24h: 6.7, value: '66.69', color: '#14F195' },
+];
+
+export const HISTORICAL_PRICE_DATA = {
+  ETH: Array.from({ length: 168 }).map((_, i) => ({
+    time: i,
+    price: 2800 + Math.random() * 400 + (i * 2)
+  })),
+  BTC: Array.from({ length: 168 }).map((_, i) => ({
+    time: i,
+    price: 58000 + Math.random() * 5000 + (i * 20)
+  })),
+  USDT: Array.from({ length: 168 }).map((_, i) => ({
+    time: i,
+    price: 1.00
+  })),
+  BNB: Array.from({ length: 168 }).map((_, i) => ({
+    time: i,
+    price: 380 + Math.random() * 40 - (i * 0.1)
+  })),
+  SOL: Array.from({ length: 168 }).map((_, i) => ({
+    time: i,
+    price: 120 + Math.random() * 30 + (i * 0.5)
+  })),
+};
+
 export const UPCOMING_CLASSES: ClassSession[] = [
   {
     id: 'cls-1',
@@ -28,7 +59,7 @@ export const UPCOMING_CLASSES: ClassSession[] = [
     teacherId: 'yuki-tanaka',
     teacherName: 'Yuki Tanaka',
     teacherAvatar: 'https://picsum.photos/seed/yuki/100/100',
-    startTime: new Date(Date.now() + 1000 * 60 * 60 * 2.5 + 1000 * 60 * 34).toISOString(), // 2h 34m from now
+    startTime: new Date(Date.now() + 1000 * 60 * 60 * 2.5 + 1000 * 60 * 34).toISOString(),
     duration: 60,
     type: 'private',
     status: 'confirmed',
@@ -78,7 +109,7 @@ export const RECENT_TRANSACTIONS: Transaction[] = [
     description: 'Deposit from external wallet',
     amount: '+0.1',
     currency: 'ETH',
-    usdValue: '290.00',
+    usdValue: '291.20',
     timestamp: '2026-03-09T11:00:00Z',
     status: 'confirmed',
     hash: '0x7e1b...2c4d'
@@ -87,12 +118,34 @@ export const RECENT_TRANSACTIONS: Transaction[] = [
     id: 'tx-3',
     type: 'payment',
     description: 'Study Material Purchase',
+    amount: '-45.00',
+    currency: 'USDT',
+    usdValue: '45.00',
+    timestamp: '2026-03-08T15:00:00Z',
+    status: 'confirmed',
+    hash: '0x9a3d...1e5f'
+  },
+  {
+    id: 'tx-4',
+    type: 'payment',
+    description: 'Class payment — Rahul Patel',
+    amount: '-0.012',
+    currency: 'ETH',
+    usdValue: '34.80',
+    timestamp: '2026-03-08T16:00:00Z',
+    status: 'confirmed',
+    hash: '0x2b4c...9d1e'
+  },
+  {
+    id: 'tx-5',
+    type: 'payment',
+    description: 'VIP Tip — Priya Sharma',
     amount: '-0.005',
     currency: 'ETH',
     usdValue: '14.50',
-    timestamp: '2026-03-07T13:00:00Z',
+    timestamp: '2026-03-07T17:30:00Z',
     status: 'confirmed',
-    hash: '0x9a3d...1e5f'
+    hash: '0x5e6f...0a1b'
   }
 ];
 
