@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Navbar } from "@/components/layout/navbar"
@@ -15,8 +14,9 @@ import {
   ResponsiveContainer,
   AreaChart,
   Area,
-  LineChart,
-  Line
+  Cell,
+  PieChart,
+  Pie
 } from "recharts"
 import { 
   Shield, 
@@ -25,69 +25,70 @@ import {
   ShoppingBag, 
   Globe, 
   ArrowUpRight, 
-  ArrowDownRight,
-  MoreVertical,
   Zap,
-  Activity
+  Activity,
+  Cpu,
+  Network,
+  Lock
 } from "lucide-react"
 
 const REVENUE_DATA = [
-  { name: 'Jan', value: 400 },
-  { name: 'Feb', value: 300 },
-  { name: 'Mar', value: 600 },
-  { name: 'Apr', value: 800 },
-  { name: 'May', value: 500 },
-  { name: 'Jun', value: 900 },
-  { name: 'Jul', value: 1100 },
+  { name: 'Jan', value: 4200 },
+  { name: 'Feb', value: 3800 },
+  { name: 'Mar', value: 5600 },
+  { name: 'Apr', value: 8900 },
+  { name: 'May', value: 7200 },
+  { name: 'Jun', value: 9400 },
+  { name: 'Jul', value: 12100 },
 ];
 
-const TRAFFIC_DATA = [
-  { name: 'Mon', students: 2400, sales: 1200 },
-  { name: 'Tue', students: 1398, sales: 900 },
-  { name: 'Wed', students: 9800, sales: 4300 },
-  { name: 'Thu', students: 3908, sales: 2100 },
-  { name: 'Fri', students: 4800, sales: 2500 },
-  { name: 'Sat', students: 3800, sales: 2100 },
-  { name: 'Sun', students: 4300, sales: 2500 },
+const NODE_DATA = [
+  { name: 'NA-East', value: 400, color: '#6C63FF' },
+  { name: 'EU-West', value: 300, color: '#00D4FF' },
+  { name: 'AS-South', value: 200, color: '#00E676' },
+  { name: 'AF-Central', value: 100, color: '#FF6584' },
 ];
 
 export default function AdminDashboard() {
   return (
-    <div className="min-h-screen bg-[#0A0A0F]">
+    <div className="min-h-screen bg-[#0A0A0F] grid-bg">
       <CryptoTicker />
       <Navbar />
       
       <main className="container mx-auto pt-40 pb-20 px-6">
         <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <NexusBadge variant="live" className="mb-4 bg-success/20 text-success border-success/20">SYSTEM OPERATIONAL</NexusBadge>
+            <div className="flex items-center gap-3 mb-4">
+              <NexusBadge variant="live" className="bg-success/20 text-success border-success/20">SYSTEM OPERATIONAL</NexusBadge>
+              <NexusBadge className="bg-white/5 border border-white/10 font-mono text-[10px]">LATENCY: 14ms</NexusBadge>
+            </div>
             <h1 className="text-5xl font-headline font-bold">Command <span className="gradient-text">Center</span></h1>
-            <p className="text-muted-foreground mt-2">Global oversight of the Market Under World infrastructure.</p>
+            <p className="text-muted-foreground mt-2 max-w-xl">Global oversight of the Market Under World infrastructure. Real-time settlement monitoring and node health.</p>
           </div>
           <div className="flex gap-4">
-            <NexusButton variant="secondary" size="sm">Download Reports</NexusButton>
-            <NexusButton variant="vip" size="sm">VIP Insights</NexusButton>
+            <NexusButton variant="secondary" size="sm">System Logs</NexusButton>
+            <NexusButton variant="vip" size="sm">VIP Analytics</NexusButton>
           </div>
         </header>
 
-        {/* Stats Grid */}
+        {/* Real-time Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {[
-            { label: 'Total Volume', value: '$12.4M', change: '+14.2%', icon: TrendingUp, color: 'text-primary' },
-            { label: 'New Students', value: '1,429', change: '+5.7%', icon: Users, color: 'text-secondary' },
-            { label: 'Orders Processed', value: '42,891', change: '+12.1%', icon: ShoppingBag, color: 'text-tertiary' },
-            { label: 'Active Regions', value: '7/7', change: 'Stable', icon: Globe, color: 'text-success' },
+            { label: 'Network Hashrate', value: '42.8 EH/s', change: '+2.4%', icon: Cpu, color: 'text-primary' },
+            { label: 'Active Nodes', value: '14,291', change: '+5.7%', icon: Network, color: 'text-secondary' },
+            { label: 'Total Value Locked', value: '$842.1M', change: '+12.1%', icon: Lock, color: 'text-tertiary' },
+            { label: 'Global Uptime', value: '99.99%', change: 'Stable', icon: Activity, color: 'text-success' },
           ].map((stat, i) => (
-            <NexusCard key={i} variant="stats" className="relative overflow-hidden group">
+            <NexusCard key={i} variant="stats" className="relative overflow-hidden group border-white/5 bg-white/[0.02]">
               <div className={`p-3 rounded-xl bg-white/5 ${stat.color}`}>
                 <stat.icon className="w-6 h-6" />
               </div>
-              <div>
-                <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider">{stat.label}</div>
-                <div className="text-2xl font-bold font-headline">{stat.value}</div>
+              <div className="flex-1">
+                <div className="text-[10px] text-muted-foreground font-mono uppercase tracking-widest">{stat.label}</div>
+                <div className="text-2xl font-bold font-headline mt-1">{stat.value}</div>
               </div>
-              <div className="ml-auto flex flex-col items-end">
-                <span className={`text-xs font-bold flex items-center gap-1 ${stat.change.startsWith('+') ? 'text-success' : stat.change === 'Stable' ? 'text-blue-400' : 'text-destructive'}`}>
+              <div className="flex flex-col items-end">
+                <span className={`text-[10px] font-bold flex items-center gap-1 ${stat.change.startsWith('+') ? 'text-success' : stat.change === 'Stable' ? 'text-blue-400' : 'text-destructive'}`}>
                   {stat.change.startsWith('+') && <ArrowUpRight className="w-3 h-3" />}
                   {stat.change}
                 </span>
@@ -98,15 +99,19 @@ export default function AdminDashboard() {
 
         {/* Main Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
-          <NexusCard variant="base" className="lg:col-span-8">
+          <NexusCard variant="base" className="lg:col-span-8 border-white/5 bg-white/[0.02] backdrop-blur-md">
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h3 className="text-xl font-headline font-bold">Revenue Dynamics</h3>
-                <p className="text-xs text-muted-foreground">Monthly crypto-settled volume across regions</p>
+                <h3 className="text-xl font-headline font-bold">Volume Dynamics</h3>
+                <p className="text-xs text-muted-foreground">Global crypto-settled trade volume (USD equivalent)</p>
               </div>
-              <Activity className="w-5 h-5 text-primary opacity-50" />
+              <div className="flex gap-2">
+                <button className="px-3 py-1 rounded-md bg-white/5 text-[10px] font-bold border border-white/10 hover:bg-primary transition-colors">1H</button>
+                <button className="px-3 py-1 rounded-md bg-primary text-[10px] font-bold border border-primary/20">24H</button>
+                <button className="px-3 py-1 rounded-md bg-white/5 text-[10px] font-bold border border-white/10 hover:bg-primary transition-colors">7D</button>
+              </div>
             </div>
-            <div className="h-[350px] w-full">
+            <div className="h-[400px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={REVENUE_DATA}>
                   <defs>
@@ -115,113 +120,132 @@ export default function AdminDashboard() {
                       <stop offset="95%" stopColor="#6C63FF" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
                   <XAxis 
                     dataKey="name" 
-                    stroke="#ffffff40" 
-                    fontSize={12} 
+                    stroke="#ffffff20" 
+                    fontSize={11} 
                     tickLine={false} 
                     axisLine={false} 
+                    dy={10}
                   />
                   <YAxis 
-                    stroke="#ffffff40" 
-                    fontSize={12} 
+                    stroke="#ffffff20" 
+                    fontSize={11} 
                     tickLine={false} 
                     axisLine={false}
-                    tickFormatter={(value) => `$${value}`}
+                    tickFormatter={(value) => `$${value/1000}k`}
                   />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#1A1A24', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px' }}
-                    itemStyle={{ color: '#fff' }}
+                    contentStyle={{ backgroundColor: '#0A0A0F', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px', backdropFilter: 'blur(10px)' }}
+                    itemStyle={{ color: '#fff', fontSize: '12px' }}
+                    labelStyle={{ color: '#6C63FF', fontWeight: 'bold', marginBottom: '4px' }}
                   />
                   <Area 
                     type="monotone" 
                     dataKey="value" 
                     stroke="#6C63FF" 
-                    strokeWidth={3}
+                    strokeWidth={2}
                     fillOpacity={1} 
                     fill="url(#colorValue)" 
+                    animationDuration={2000}
                   />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </NexusCard>
 
-          <NexusCard variant="base" className="lg:col-span-4">
-            <h3 className="text-xl font-headline font-bold mb-6">Regional Distribution</h3>
-            <div className="space-y-6">
-              {[
-                { name: 'North America', percentage: 42, color: 'bg-primary' },
-                { name: 'Europe', percentage: 28, color: 'bg-secondary' },
-                { name: 'Asia', percentage: 18, color: 'bg-emerald-500' },
-                { name: 'Other', percentage: 12, color: 'bg-white/20' },
-              ].map((region, i) => (
-                <div key={i}>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span className="text-muted-foreground font-medium">{region.name}</span>
-                    <span className="font-mono">{region.percentage}%</span>
-                  </div>
-                  <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
-                    <div 
-                      className={`h-full ${region.color} transition-all duration-1000`} 
-                      style={{ width: `${region.percentage}%` }}
+          <NexusCard variant="base" className="lg:col-span-4 border-white/5 bg-white/[0.02] flex flex-col">
+            <h3 className="text-xl font-headline font-bold mb-8">Node Distribution</h3>
+            <div className="flex-1 flex flex-col justify-center">
+              <div className="h-[250px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={NODE_DATA}
+                      innerRadius={60}
+                      outerRadius={100}
+                      paddingAngle={8}
+                      dataKey="value"
+                    >
+                      {NODE_DATA.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} stroke="none" />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      contentStyle={{ backgroundColor: '#0A0A0F', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px' }}
                     />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-12 p-6 bg-primary/5 border border-primary/20 rounded-2xl">
-              <div className="flex items-center gap-3 mb-4">
-                <Zap className="w-5 h-5 text-primary" />
-                <span className="text-sm font-bold uppercase tracking-widest">Nexus AI Hint</span>
+                  </PieChart>
+                </ResponsiveContainer>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Region 'Asia' is showing 12% higher-than-average engagement in Biotech Ethics. Consider featuring Master Vitalik 3 in SA promotion.
-              </p>
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                {NODE_DATA.map((node, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: node.color }} />
+                    <span className="text-[10px] font-mono text-muted-foreground uppercase">{node.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <div className="mt-auto pt-8">
+              <div className="p-4 bg-primary/5 border border-primary/20 rounded-xl">
+                <div className="flex items-center gap-2 mb-2">
+                  <Zap className="w-4 h-4 text-primary" />
+                  <span className="text-[10px] font-bold uppercase tracking-widest">Nexus Intelligence</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  Traffic spike detected in EU-West. Load balancing initiated. Estimated resolution in 140ms.
+                </p>
+              </div>
             </div>
           </NexusCard>
         </div>
 
-        {/* Recent Events Table */}
-        <NexusCard variant="base">
+        {/* Activity Table */}
+        <NexusCard variant="base" className="border-white/5 bg-white/[0.02]">
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-xl font-headline font-bold">Real-time Operations</h3>
-            <NexusButton variant="ghost" size="sm">View All Logs</NexusButton>
+            <h3 className="text-xl font-headline font-bold">Real-time Settlement Hub</h3>
+            <div className="flex items-center gap-4">
+              <span className="text-[10px] font-mono text-success flex items-center gap-1.5">
+                <div className="w-1 h-1 rounded-full bg-success animate-ping" />
+                LISTENING TO NETWORK...
+              </span>
+              <NexusButton variant="ghost" size="sm" className="text-[10px]">Filter Logs</NexusButton>
+            </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="pb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">Entity</th>
-                  <th className="pb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">Type</th>
-                  <th className="pb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">Status</th>
-                  <th className="pb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground text-right">Settlement</th>
+                  <th className="pb-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Entity ID</th>
+                  <th className="pb-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Operation</th>
+                  <th className="pb-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Status</th>
+                  <th className="pb-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-right">Value</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">
                 {[
-                  { name: 'Elite Cyber Hoodie', type: 'Marketplace', status: 'Success', amount: '0.045 BTC' },
-                  { name: 'Blockchain Eng Masterclass', type: 'Education', status: 'Processing', amount: '0.82 ETH' },
-                  { name: 'Global Commodities Trade', type: 'Marketplace', status: 'Success', amount: '1.24 BTC' },
-                  { name: 'Quantum Ethics Course', type: 'Education', status: 'Success', amount: '120.5 USDT' },
-                  { name: 'Nexus VIP Subscription', type: 'Service', status: 'Flagged', amount: '0.005 BTC' },
+                  { id: 'TX-9421-Elite', op: 'Marketplace Buy', status: 'Confirmed', amount: '0.045 BTC', color: 'text-primary' },
+                  { id: 'ED-2102-Quantum', op: 'Course Enrollment', status: 'Processing', amount: '0.82 ETH', color: 'text-secondary' },
+                  { id: 'TX-9422-Commod', op: 'Bulk Gold Trade', status: 'Confirmed', amount: '1.24 BTC', color: 'text-primary' },
+                  { id: 'ED-2103-Ethic', op: 'Scholarship Grant', status: 'Confirmed', amount: '120.5 USDT', color: 'text-tertiary' },
+                  { id: 'TX-9423-Nexus', op: 'VIP Activation', status: 'Flagged', amount: '0.005 BTC', color: 'text-destructive' },
                 ].map((row, i) => (
-                  <tr key={i} className="group hover:bg-white/5 transition-colors">
-                    <td className="py-4 font-medium">{row.name}</td>
-                    <td className="py-4">
-                      <NexusBadge className="bg-white/5 text-muted-foreground">{row.type}</NexusBadge>
-                    </td>
+                  <tr key={i} className="group hover:bg-white/[0.03] transition-colors">
+                    <td className="py-4 font-mono text-xs">{row.id}</td>
+                    <td className="py-4 text-xs font-medium">{row.op}</td>
                     <td className="py-4">
                       <div className="flex items-center gap-2">
-                        <span className={`w-1.5 h-1.5 rounded-full ${
-                          row.status === 'Success' ? 'bg-success' : 
+                        <span className={`w-1 h-1 rounded-full ${
+                          row.status === 'Confirmed' ? 'bg-success' : 
                           row.status === 'Processing' ? 'bg-secondary animate-pulse' : 
                           'bg-destructive'
                         }`} />
-                        <span className="text-sm">{row.status}</span>
+                        <span className="text-[10px] uppercase font-bold">{row.status}</span>
                       </div>
                     </td>
-                    <td className="py-4 text-right font-mono text-sm text-secondary font-bold">{row.amount}</td>
+                    <td className={`py-4 text-right font-mono text-xs font-bold ${row.color}`}>{row.amount}</td>
                   </tr>
                 ))}
               </tbody>

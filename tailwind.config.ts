@@ -1,4 +1,3 @@
-
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -101,6 +100,14 @@ export default {
         ticker: {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-50%)' },
+        },
+        'text-shimmer': {
+          '0%': { backgroundPosition: '0% center' },
+          '100%': { backgroundPosition: '200% center' },
+        },
+        'shimmer-anim': {
+          '0%': { backgroundPosition: '0% center' },
+          '100%': { backgroundPosition: '200% center' },
         }
       },
       animation: {
@@ -108,6 +115,8 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         'shimmer': 'shimmer 2s infinite',
         'ticker': 'ticker 30s linear infinite',
+        'text-shimmer': 'text-shimmer 3s linear infinite',
+        'shimmer-anim': 'shimmer-anim 3s linear infinite',
       },
     },
   },
