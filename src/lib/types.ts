@@ -43,9 +43,48 @@ export interface Product {
   image_url: string;
   rating: string;
   description?: string;
-  pages?: number;
-  hours?: number;
-  downloads?: number;
+  brand?: string;
+  reviews?: number;
+  stockStatus?: 'In Stock' | 'Low Stock' | 'Out of Stock';
+  originalPrice?: string;
+  discount?: string;
+  colorOptions?: string[];
+  sizeOptions?: string[];
+}
+
+export interface Restaurant {
+  id: string;
+  name: string;
+  banner: string;
+  logo: string;
+  cuisine: string[];
+  rating: number;
+  deliveryTime: string;
+  minOrder: string;
+  offer?: string;
+}
+
+export interface Flight {
+  id: string;
+  from: string;
+  to: string;
+  airline: string;
+  date: string;
+  duration: string;
+  price: string;
+  crypto: string;
+  seatsLeft: number;
+}
+
+export interface Event {
+  id: string;
+  name: string;
+  type: 'Concert' | 'Tech' | 'Workshop' | 'Meetup';
+  date: string;
+  location: string;
+  vipPrice: string;
+  generalPrice: string;
+  remaining: number;
 }
 
 export interface StudentProfile {
