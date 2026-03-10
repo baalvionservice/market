@@ -1,58 +1,56 @@
 "use client"
 
 import Link from "next/link"
-import { LayoutDashboard } from "lucide-react"
-import { NexusButton } from "../ui/nexus-button"
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import { usePathname } from "next/navigation"
 import { motion } from "framer-motion"
+import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare } from "lucide-react"
+import { NexusButton } from "../ui/nexus-button"
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
+
+const NAV_ITEMS = [
+  { name: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
+  { name: 'Academy', path: '/education', icon: BookOpen },
+  { name: 'Intel', path: '/forums', icon: MessageSquare },
+];
 
 export const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 h-20 z-[60] border-b border-gray-200/50 bg-white/70 backdrop-blur-2xl flex items-center px-8">
-      <div className="container mx-auto max-w-7xl flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-[12px] text-white shadow-lg shadow-blue-500/20">MW</div>
-          <span className="font-semibold text-[17px] tracking-tight hidden sm:block text-gray-900">Market Under World</span>
+    <nav className="fixed top-0 left-0 right-0 h-20 apple-blur z-[60] px-8">
+      <div className="container mx-auto max-w-7xl h-full flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/10">
+            <span className="font-bold text-[13px]">MW</span>
+          </div>
+          <span className="font-bold text-[17px] tracking-tight hidden sm:block">Market Under World</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-10">
-          {[
-            { name: 'Marketplace', path: '/marketplace' },
-            { name: 'Education', path: '/education' },
-            { name: 'Intel', path: '/forums' },
-          ].map((item) => (
+        <div className="hidden lg:flex items-center gap-1">
+          {NAV_ITEMS.map((item) => (
             <Link 
               key={item.path}
               href={item.path} 
-              className={`text-[14px] font-medium transition-colors relative ${
-                pathname === item.path ? 'text-blue-600' : 'text-gray-500 hover:text-gray-900'
+              className={`px-5 py-2 rounded-full text-[14px] font-medium transition-all relative ${
+                pathname === item.path ? 'text-blue-600 bg-blue-50/50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
               {item.name}
-              {pathname === item.path && (
-                <motion.div 
-                  layoutId="nav-active"
-                  className="absolute -bottom-1 left-0 right-0 h-[2px] bg-blue-600 rounded-full"
-                />
-              )}
             </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           <Link href="/admin">
-            <NexusButton variant="ghost" size="sm" className={`hidden md:flex text-xs font-semibold ${pathname === '/admin' ? 'text-blue-600' : ''}`}>
+            <NexusButton variant="ghost" size="sm" className={pathname === '/admin' ? 'text-blue-600 bg-blue-50/50' : ''}>
               <LayoutDashboard className="w-4 h-4 mr-2" /> Admin
             </NexusButton>
           </Link>
           
-          <div className="h-9 w-9 rounded-full overflow-hidden border border-gray-200 cursor-pointer hover:shadow-md transition-all">
+          <div className="h-9 w-9 rounded-full overflow-hidden border border-gray-100 cursor-pointer">
             <Avatar className="h-full w-full">
-              <AvatarImage src="https://picsum.photos/seed/operator/200/200" />
-              <AvatarFallback className="bg-gray-100 text-[10px] text-gray-500">OP</AvatarFallback>
+              <AvatarImage src="https://picsum.photos/seed/user-apple/200/200" />
+              <AvatarFallback>OP</AvatarFallback>
             </Avatar>
           </div>
         </div>
