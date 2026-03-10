@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
 import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
@@ -17,22 +16,22 @@ export const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 h-20 apple-blur z-[60] px-8">
+    <nav className="fixed top-0 left-0 right-0 h-20 apple-blur z-[100] px-8">
       <div className="container mx-auto max-w-7xl h-full flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/10">
-            <span className="font-bold text-[13px]">MW</span>
+        <Link href="/" className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/10">
+            <span className="font-bold text-[14px]">NX</span>
           </div>
-          <span className="font-bold text-[17px] tracking-tight hidden sm:block">Market Under World</span>
+          <span className="font-bold text-[20px] tracking-tight text-gray-900 hidden sm:block">NEXUS</span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-2">
           {NAV_ITEMS.map((item) => (
             <Link 
-              key={item.path}
+              key={item.name}
               href={item.path} 
-              className={`px-5 py-2 rounded-full text-[14px] font-medium transition-all relative ${
-                pathname === item.path ? 'text-blue-600 bg-blue-50/50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
+              className={`px-6 py-2 rounded-full text-[14px] font-semibold transition-all ${
+                pathname === item.path ? 'text-blue-600 bg-blue-50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
               }`}
             >
               {item.name}
@@ -42,12 +41,12 @@ export const Navbar = () => {
 
         <div className="flex items-center gap-4">
           <Link href="/admin">
-            <NexusButton variant="ghost" size="sm" className={pathname === '/admin' ? 'text-blue-600 bg-blue-50/50' : ''}>
+            <NexusButton variant="ghost" size="sm" className={`font-bold ${pathname === '/admin' ? 'text-blue-600 bg-blue-50' : 'text-gray-500'}`}>
               <LayoutDashboard className="w-4 h-4 mr-2" /> Admin
             </NexusButton>
           </Link>
           
-          <div className="h-9 w-9 rounded-full overflow-hidden border border-gray-100 cursor-pointer">
+          <div className="h-10 w-10 rounded-full overflow-hidden border border-gray-100 cursor-pointer hover:border-blue-500 transition-colors">
             <Avatar className="h-full w-full">
               <AvatarImage src="https://picsum.photos/seed/user-apple/200/200" />
               <AvatarFallback>OP</AvatarFallback>

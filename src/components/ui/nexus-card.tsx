@@ -11,9 +11,9 @@ interface NexusCardProps {
 
 export const NexusCard = ({ children, className, variant = 'base' }: NexusCardProps) => {
   const styles = {
-    base: "premium-card p-8",
-    stats: "premium-card p-6 flex flex-col gap-1",
-    flat: "bg-gray-50/50 border border-gray-100/50 p-6 rounded-2xl",
+    base: "premium-card p-10",
+    stats: "premium-card p-8 flex flex-col gap-1",
+    flat: "bg-gray-50 border border-gray-100 p-8 rounded-[2rem]",
   };
 
   return (
@@ -34,15 +34,15 @@ export const NexusBadge = ({
 }) => {
   const styles = {
     default: "bg-gray-100 text-gray-600",
-    success: "bg-green-50 text-green-600",
-    warning: "bg-orange-50 text-orange-600",
+    success: "bg-emerald-50 text-emerald-600",
+    warning: "bg-amber-50 text-amber-600",
     info: "bg-blue-50 text-blue-600",
     live: "bg-red-50 text-red-600",
   };
 
   return (
     <span className={cn(
-      "inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider",
+      "inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider",
       styles[variant],
       className
     )}>
