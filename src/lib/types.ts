@@ -24,7 +24,6 @@ export interface Teacher {
   bio: string;
   is_live: boolean;
   tags: string[];
-  // Storefront specific fields
   longBio?: string;
   memberSince?: string;
   classesGiven?: number;
@@ -49,18 +48,58 @@ export interface Product {
   downloads?: number;
 }
 
-export interface ForumPost {
+export interface StudentProfile {
   id: string;
-  title: string;
-  author: string;
+  name: string;
+  avatar: string;
   region: string;
-  likes: number;
-  comments: number;
-  timestamp: string;
+  regionId: string;
+  country: string;
+  countryCode: string;
+  walletBalance: {
+    eth: string;
+    usd: string;
+    btc: string;
+    usdt: string;
+  };
+  stats: {
+    classesCompleted: number;
+    hoursLearned: number;
+    streak: number;
+  };
 }
 
-export interface TickerItem {
-  pair: string;
-  price: string;
-  change: string;
+export interface ClassSession {
+  id: string;
+  subject: string;
+  teacherId: string;
+  teacherName: string;
+  teacherAvatar: string;
+  startTime: string;
+  duration: number;
+  type: 'private' | 'group';
+  status: 'confirmed' | 'pending' | 'rescheduled';
+  paidAmount: string;
+}
+
+export interface Transaction {
+  id: string;
+  type: 'sent' | 'received' | 'payment';
+  description: string;
+  amount: string;
+  currency: string;
+  usdValue: string;
+  timestamp: string;
+  status: 'confirmed' | 'pending';
+  hash: string;
+}
+
+export interface MarketplaceOrder {
+  id: string;
+  category: string;
+  item: string;
+  store: string;
+  date: string;
+  amount: string;
+  status: string;
 }

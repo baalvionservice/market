@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare, Menu } from "lucide-react"
+import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare, Menu, Home, Bell } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 
@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 
 export const Navbar = () => {
   const pathname = usePathname();
+  const isStudentDashboard = pathname.startsWith('/student/dashboard');
 
   return (
     <nav className="fixed top-0 left-0 right-0 h-20 bg-[#0A0A0F]/80 backdrop-blur-2xl z-[100] px-8 border-b border-white/5">
@@ -40,17 +41,19 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Link href="/admin">
-            <NexusButton variant="ghost" size="sm" className={`font-bold hidden md:flex h-10 px-6 border border-white/5 ${pathname === '/admin' ? 'text-blue-400 bg-blue-500/10' : 'text-gray-500'}`}>
-              <LayoutDashboard className="w-4 h-4 mr-2" /> Admin
+          <Link href="/student/dashboard">
+            <NexusButton variant="ghost" size="sm" className={`font-bold hidden md:flex h-10 px-6 border border-white/5 ${isStudentDashboard ? 'text-blue-400 bg-blue-500/10' : 'text-gray-500'}`}>
+              <LayoutDashboard className="w-4 h-4 mr-2" /> {isStudentDashboard ? 'Dashboard' : 'Student Portal'}
             </NexusButton>
           </Link>
           
           <div className="h-10 w-10 rounded-full overflow-hidden border border-white/10 cursor-pointer hover:border-blue-500 transition-colors">
-            <Avatar className="h-full w-full">
-              <AvatarImage src="https://picsum.photos/seed/user-apple/200/200" />
-              <AvatarFallback>OP</AvatarFallback>
-            </Avatar>
+            <Link href="/student/dashboard">
+              <Avatar className="h-full w-full">
+                <AvatarImage src="https://picsum.photos/seed/aryan/200/200" />
+                <AvatarFallback>AM</AvatarFallback>
+              </Avatar>
+            </Link>
           </div>
 
           <button className="lg:hidden p-2 text-gray-500">
