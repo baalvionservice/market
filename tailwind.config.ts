@@ -64,14 +64,10 @@ export default {
       },
       borderRadius: {
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        xl: '0.5rem',
-        '2xl': '0.75rem',
-      },
-      backgroundImage: {
-        'gradient-primary': 'linear-gradient(to right, #22d3ee, #22c55e)',
-        'gradient-vip': 'linear-gradient(to right, #e11d48, #22d3ee)',
+        md: 'calc(var(--radius) - 1px)',
+        sm: 'calc(var(--radius) - 2px)',
+        xl: '0.375rem',
+        '2xl': '0.5rem',
       },
       keyframes: {
         'accordion-down': {
@@ -82,34 +78,21 @@ export default {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
-        scanline: {
-          '0%': { top: '0%' },
-          '100%': { top: '100%' },
-        },
-        pulse: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '.5' },
-        },
-        ticker: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
         'text-shimmer': {
           '0%': { backgroundPosition: '0% center' },
           '100%': { backgroundPosition: '200% center' },
         },
-        'shimmer-anim': {
-          '0%': { backgroundPosition: '0% center' },
-          '100%': { backgroundPosition: '200% center' },
+        'pulse-neon': {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.7', transform: 'scale(1.05)' },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'scanline': 'scanline 8s linear infinite',
-        'ticker': 'ticker 30s linear infinite',
         'text-shimmer': 'text-shimmer 3s linear infinite',
-        'shimmer-anim': 'shimmer-anim 3s linear infinite',
+        'pulse-neon': 'pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'ticker': 'ticker 30s linear infinite',
       },
     },
   },

@@ -1,47 +1,46 @@
-
 export const REGIONS = [
-  { id: 'na', name: 'North America', color: '#6C63FF', countries: ['USA', 'Canada', 'Mexico', 'Cuba', 'Jamaica', 'Panama', 'Bahamas'] },
-  { id: 'eu', name: 'Europe', color: '#00D4FF', countries: ['Germany', 'France', 'UK', 'Italy', 'Spain', 'Netherlands', 'Sweden'] },
-  { id: 'as', name: 'Asia', color: '#00E676', countries: ['Japan', 'China', 'South Korea', 'India', 'Thailand', 'Vietnam', 'Singapore'] },
-  { id: 'sa', name: 'South America', color: '#FFD600', countries: ['Brazil', 'Argentina', 'Chile', 'Colombia', 'Peru', 'Ecuador', 'Uruguay'] },
-  { id: 'af', name: 'Africa', color: '#FF6584', countries: ['Nigeria', 'Egypt', 'South Africa', 'Kenya', 'Morocco', 'Ghana', 'Ethiopia'] },
-  { id: 'oc', name: 'Oceania', color: '#FF3D57', countries: ['Australia', 'New Zealand', 'Fiji', 'Papua New Guinea', 'Samoa', 'Tonga', 'Vanuatu'] },
-  { id: 'me', name: 'Middle East', color: '#A0A0B8', countries: ['UAE', 'Saudi Arabia', 'Qatar', 'Israel', 'Jordan', 'Kuwait', 'Oman'] },
+  { id: 'na', name: 'North America', color: '#22c55e', countries: ['USA', 'Canada', 'Mexico', 'Panama'] },
+  { id: 'eu', name: 'Europe', color: '#22d3ee', countries: ['Germany', 'France', 'UK', 'Netherlands'] },
+  { id: 'as', name: 'Asia', color: '#f97316', countries: ['Japan', 'China', 'Singapore', 'Thailand'] },
+  { id: 'sa', name: 'South America', color: '#e11d48', countries: ['Brazil', 'Argentina', 'Chile', 'Colombia'] },
+  { id: 'af', name: 'Africa', color: '#ef4444', countries: ['Nigeria', 'Egypt', 'South Africa', 'Kenya'] },
+  { id: 'oc', name: 'Oceania', color: '#22c55e', countries: ['Australia', 'New Zealand', 'Fiji'] },
+  { id: 'me', name: 'Middle East', color: '#22d3ee', countries: ['UAE', 'Saudi Arabia', 'Qatar', 'Israel'] },
 ];
 
 export const TEACHERS = Array.from({ length: 343 }).map((_, i) => {
   const region = REGIONS[i % 7];
-  const country = region.countries[i % 7];
+  const country = region.countries[i % region.countries.length];
   return {
     id: `teacher-${i}`,
-    name: `Master ${['Satoshi', 'Ada', 'Vitalik', 'Grace', 'Alan', 'Linus'][i % 6]} ${i}`,
+    name: `Operator_${i}`,
     region: region.name,
     country: country,
-    subject: ['Blockchain Engineering', 'Quantum Computing', 'Global Markets', 'Deep Learning', 'Biotech Ethics'][i % 5],
-    price_crypto: (Math.random() * 0.5 + 0.01).toFixed(3),
-    currency: ['BTC', 'ETH', 'USDT'][i % 3],
+    subject: ['Cryptographic Defense', 'Zero-Day Research', 'Protocol Auditing', 'Deep Learning Ops', 'Network Exploitation'][i % 5],
+    price_crypto: (Math.random() * 0.5 + 0.05).toFixed(3),
+    currency: ['BTC', 'ETH', 'SOL'][i % 3],
     rating: (Math.random() * 1.5 + 3.5).toFixed(1),
     students_count: Math.floor(Math.random() * 5000 + 100),
-    avatar_url: `https://picsum.photos/seed/teacher-${i}/200/200`,
-    bio: "Global thought leader in emerging technologies and decentralized systems.",
-    is_live: Math.random() > 0.8
+    avatar_url: `https://picsum.photos/seed/operator-${i}/200/200`,
+    bio: "Specialized in sub-grid communication and high-frequency trade protocol security.",
+    is_live: Math.random() > 0.85
   };
 });
 
 export const PRODUCTS = Array.from({ length: 100 }).map((_, i) => ({
   id: `product-${i}`,
-  name: `Nexus ${['Elite Hoodie', 'Cyber Grains', 'Orbital Flight', 'Gala Token', 'Pure Gold'][i % 5]}`,
-  category: ['Clothing', 'Food', 'Travel', 'Events', 'Commodities'][i % 5],
-  price: (Math.random() * 1000 + 10).toFixed(2),
-  crypto_price: (Math.random() * 0.1 + 0.001).toFixed(4),
-  image_url: `https://picsum.photos/seed/product-${i}/600/400`,
+  name: `Nexus ${['Encryption Core', 'Encrypted Payload', 'Satellite Uplink', 'Node Access Token', 'Cold Storage V9'][i % 5]}`,
+  category: ['Software', 'Hardware', 'Bandwidth', 'Access', 'Security'][i % 5],
+  price: (Math.random() * 1000 + 50).toFixed(2),
+  crypto_price: (Math.random() * 0.1 + 0.005).toFixed(4),
+  image_url: `https://picsum.photos/seed/intel-${i}/600/400`,
   rating: (Math.random() * 2 + 3).toFixed(1)
 }));
 
 export const FORUM_POSTS = Array.from({ length: 50 }).map((_, i) => ({
   id: `post-${i}`,
-  title: `The future of ${['Trade', 'Education', 'Privacy', 'Economy'][i % 4]} in ${REGIONS[i % 7].name}`,
-  author: `User_${i}`,
+  title: `Protocol Analysis: ${['Quantum Threat', 'Node Rebalancing', 'Privacy Layers', 'Global Arbitrage'][i % 4]} in ${REGIONS[i % 7].name}`,
+  author: `Ghost_User_${i}`,
   region: REGIONS[i % 7].name,
   likes: Math.floor(Math.random() * 1000),
   comments: Math.floor(Math.random() * 200),

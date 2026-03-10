@@ -4,31 +4,31 @@
 
 @layer base {
   :root {
-    --background: 230 40% 3%;
+    --background: 230 60% 2%; /* Deep Black-Blue #020617ish */
     --foreground: 180 100% 90%;
-    --card: 230 40% 5%;
+    --card: 230 60% 4%;
     --card-foreground: 180 100% 90%;
-    --popover: 230 40% 5%;
+    --popover: 230 60% 4%;
     --popover-foreground: 180 100% 90%;
-    --primary: 190 100% 50%; /* Neon Cyan */
-    --primary-foreground: 230 40% 3%;
-    --secondary: 142 70% 45%; /* Neon Green */
-    --secondary-foreground: 230 40% 3%;
-    --tertiary: 348 100% 50%; /* Neon Magenta */
+    --primary: 142 70% 45%; /* Neon Green */
+    --primary-foreground: 230 60% 2%;
+    --secondary: 190 100% 50%; /* Cyan */
+    --secondary-foreground: 230 60% 2%;
+    --tertiary: 348 100% 50%; /* Magenta/Red Alert */
     --tertiary-foreground: 0 0% 100%;
-    --muted: 230 20% 15%;
-    --muted-foreground: 230 10% 60%;
-    --accent: 190 100% 50%;
-    --accent-foreground: 230 40% 3%;
+    --muted: 230 30% 10%;
+    --muted-foreground: 230 10% 50%;
+    --accent: 142 70% 45%;
+    --accent-foreground: 230 60% 2%;
     --destructive: 0 100% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 230 20% 15%;
-    --input: 230 20% 15%;
-    --ring: 190 100% 50%;
-    --radius: 0.25rem;
+    --border: 230 30% 15%;
+    --input: 230 30% 10%;
+    --ring: 142 70% 45%;
+    --radius: 0.25rem; /* Sharp 4px edges */
     
     --success: 142 70% 45%;
-    --warning: 48 100% 50%;
+    --warning: 38 92% 50%; /* Orange warning */
   }
 }
 
@@ -37,75 +37,98 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-code antialiased selection:bg-primary/40 selection:text-white;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/40 selection:text-white overflow-x-hidden;
     background-image: 
-      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-    background-size: 100% 4px, 3px 100%;
-    position: relative;
-  }
-  body::before {
-    content: " ";
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-    z-index: 9999;
-    pointer-events: none;
-    background-size: 100% 2px, 3px 100%;
+      radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.02), transparent),
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 100%, 100% 4px, 3px 100%;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-headline uppercase tracking-tighter italic;
+    @apply font-headline uppercase tracking-tight italic font-bold;
   }
 }
 
+/* Custom UI Effects */
 .terminal-box {
-  @apply bg-black/60 border border-primary/20 relative overflow-hidden;
-  box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.05);
+  @apply bg-black/80 border border-primary/20 relative overflow-hidden;
+  box-shadow: inset 0 0 30px rgba(34, 197, 94, 0.03);
 }
 
-.terminal-box::after {
+.terminal-box::before {
   content: "";
-  @apply absolute top-0 left-0 w-full h-[1px] bg-primary/40 animate-scanline;
+  @apply absolute top-0 left-0 w-full h-[1px] bg-primary/30 animate-scanline z-10 pointer-events-none;
+}
+
+.neon-border-green {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.2), inset 0 0 5px rgba(34, 197, 94, 0.1);
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.2), inset 0 0 5px rgba(34, 211, 238, 0.1);
+}
+
+.grid-bg-dense {
+  background-image: 
+    linear-gradient(to right, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .glitch-text {
-  @apply relative inline-block;
+  position: relative;
+  display: inline-block;
 }
 
-.glitch-text:hover {
-  animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
 }
 
-@keyframes glitch {
-  0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(-2px, -2px); }
-  60% { transform: translate(2px, 2px); }
-  80% { transform: translate(2px, -2px); }
-  100% { transform: translate(0); }
+.glitch-text:hover::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
 }
 
-.neon-glow-primary {
-  box-shadow: 0 0 15px theme('colors.primary.DEFAULT');
+.glitch-text:hover::after {
+  left: -2px;
+  text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+  animation: glitch-anim2 1s infinite linear alternate-reverse;
 }
 
-.neon-glow-secondary {
-  box-shadow: 0 0 15px theme('colors.secondary.DEFAULT');
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); }
+  20% { clip: rect(62px, 9999px, 42px, 0); }
+  40% { clip: rect(16px, 9999px, 78px, 0); }
+  60% { clip: rect(81px, 9999px, 13px, 0); }
+  80% { clip: rect(55px, 9999px, 34px, 0); }
+  100% { clip: rect(98px, 9999px, 67px, 0); }
 }
 
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-tertiary bg-[length:200%_auto] animate-text-shimmer;
+@keyframes glitch-anim2 {
+  0% { top: -1px; left: 1px; }
+  20% { top: -3px; left: -2px; }
+  40% { top: 2px; left: 2px; }
+  60% { top: -2px; left: -1px; }
+  80% { top: 1px; left: 3px; }
+  100% { top: 0; left: 0; }
 }
 
-.grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-  background-size: 50px 50px;
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-scanline {
+  animation: scanline 10s linear infinite;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -114,4 +137,8 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-text-shimmer;
 }
