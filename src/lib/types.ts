@@ -103,3 +103,49 @@ export interface MarketplaceOrder {
   amount: string;
   status: string;
 }
+
+export interface ForumThread {
+  id: string;
+  title: string;
+  preview: string;
+  author: {
+    name: string;
+    avatar: string;
+    role: 'Student' | 'Teacher' | 'Moderator' | 'Admin';
+    region: string;
+    country: string;
+  };
+  category: string;
+  regionId: string;
+  views: number;
+  replies: number;
+  likes: number;
+  timestamp: string;
+  isPinned?: boolean;
+  isVip?: boolean;
+  isSolved?: boolean;
+  isHot?: boolean;
+  tags: string[];
+}
+
+export interface ForumReply {
+  id: string;
+  threadId: string;
+  content: string;
+  author: {
+    name: string;
+    avatar: string;
+    role: 'Student' | 'Teacher' | 'Moderator' | 'Admin';
+    region: string;
+    country: string;
+    postsCount: number;
+    memberSince: string;
+  };
+  likes: number;
+  timestamp: string;
+  isBestAnswer?: boolean;
+  quote?: {
+    author: string;
+    text: string;
+  };
+}

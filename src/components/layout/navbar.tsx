@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare, Menu, Home, Bell } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
+import { NexusBadge } from "../ui/nexus-card"
 
 const NAV_ITEMS = [
   { name: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
@@ -12,7 +13,7 @@ const NAV_ITEMS = [
   { name: 'Intel', path: '/forums', icon: MessageSquare },
 ];
 
-export const Navbar = () => {
+export const Navbar = ({ isForum }: { isForum?: boolean }) => {
   const pathname = usePathname();
   const isStudentDashboard = pathname.startsWith('/student/dashboard');
 
@@ -23,7 +24,14 @@ export const Navbar = () => {
           <div className="w-10 h-10 rounded-xl nexus-gradient-bg flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
             <span className="font-bold text-[14px]">NX</span>
           </div>
-          <span className="font-bold text-[20px] tracking-tight text-white hidden sm:block">NEXUS</span>
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-[20px] tracking-tight text-white hidden sm:block uppercase">NEXUS</span>
+            {isForum && (
+              <NexusBadge variant="info" className="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-[9px] px-2 py-0.5">
+                INTEL
+              </NexusBadge>
+            )}
+          </div>
         </Link>
 
         <div className="hidden lg:flex items-center gap-2">
@@ -43,7 +51,7 @@ export const Navbar = () => {
         <div className="flex items-center gap-4">
           <Link href="/student/dashboard">
             <NexusButton variant="ghost" size="sm" className={`font-bold hidden md:flex h-10 px-6 border border-white/5 ${isStudentDashboard ? 'text-blue-400 bg-blue-500/10' : 'text-gray-500'}`}>
-              <LayoutDashboard className="w-4 h-4 mr-2" /> {isStudentDashboard ? 'Dashboard' : 'Student Portal'}
+              <LayoutDashboard className="w-4 h-4 mr-2" /> {isStudentDashboard ? 'Dashboard' : 'Portal'}
             </NexusButton>
           </Link>
           
