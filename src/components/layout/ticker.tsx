@@ -1,17 +1,18 @@
-
 "use client"
 
 import { TICKER_DATA } from "@/lib/mock-data"
 
 export const CryptoTicker = () => {
   return (
-    <div className="w-full bg-black/80 border-b border-white/5 py-2 overflow-hidden whitespace-nowrap z-50">
+    <div className="w-full bg-black/95 border-b border-primary/20 py-1 overflow-hidden whitespace-nowrap z-50 font-code relative">
+      <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
       <div className="flex animate-ticker hover:pause">
         {[...TICKER_DATA, ...TICKER_DATA].map((item, idx) => (
-          <div key={idx} className="inline-flex items-center mx-8 gap-3">
-            <span className="text-white font-mono text-xs font-bold">{item.pair}</span>
-            <span className="text-white/60 font-mono text-xs">{item.price}</span>
-            <span className={item.change.startsWith('+') ? 'text-success text-xs' : 'text-destructive text-xs'}>
+          <div key={idx} className="inline-flex items-center mx-12 gap-2">
+            <span className="text-white/40 text-[9px] font-bold uppercase tracking-widest">Node:</span>
+            <span className="text-primary text-[10px] font-bold">{item.pair}</span>
+            <span className="text-white text-[10px] font-bold">{item.price}</span>
+            <span className={item.change.startsWith('+') ? 'text-secondary text-[10px] font-bold' : 'text-tertiary text-[10px] font-bold'}>
               {item.change}
             </span>
           </div>
