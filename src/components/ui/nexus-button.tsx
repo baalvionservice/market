@@ -16,11 +16,11 @@ export const NexusButton = React.forwardRef<HTMLButtonElement, NexusButtonProps>
     const baseStyles = "relative inline-flex items-center justify-center font-body font-medium transition-all focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] rounded-full tracking-tight whitespace-nowrap";
     
     const variants = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
-      secondary: "bg-white/10 text-white hover:bg-white/15",
-      danger: "bg-destructive/10 text-destructive hover:bg-destructive/20",
-      outline: "bg-transparent border border-white/10 text-white/90 hover:bg-white/5",
-      ghost: "bg-transparent text-muted-foreground hover:text-white hover:bg-white/5",
+      primary: "bg-primary text-primary-foreground hover:bg-blue-600 shadow-sm",
+      secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200",
+      danger: "bg-red-50 text-red-600 hover:bg-red-100",
+      outline: "bg-transparent border border-gray-200 text-gray-700 hover:bg-gray-50",
+      ghost: "bg-transparent text-gray-500 hover:text-gray-900 hover:bg-gray-50",
     };
 
     const sizes = {
