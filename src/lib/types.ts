@@ -24,6 +24,15 @@ export interface Teacher {
   bio: string;
   is_live: boolean;
   tags: string[];
+  // Storefront specific fields
+  longBio?: string;
+  memberSince?: string;
+  classesGiven?: number;
+  hoursTaught?: number;
+  totalEarned?: string;
+  skills?: { name: string; level: number }[];
+  languages?: string[];
+  education?: { year: string; degree: string; institution: string }[];
 }
 
 export interface Product {
@@ -34,6 +43,10 @@ export interface Product {
   crypto_price: string;
   image_url: string;
   rating: string;
+  description?: string;
+  pages?: number;
+  hours?: number;
+  downloads?: number;
 }
 
 export interface ForumPost {

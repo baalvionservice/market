@@ -5,6 +5,7 @@ import { NexusButton } from "@/components/ui/nexus-button"
 import { Star, Users, ArrowRight, Globe } from "lucide-react"
 import { Teacher } from "@/lib/types"
 import { motion } from "framer-motion"
+import Link from "next/link"
 
 interface TeacherCardProps {
   teacher: Teacher;
@@ -19,41 +20,45 @@ export const TeacherCard = ({ teacher, className }: TeacherCardProps) => {
       className={className}
     >
       <NexusCard variant="base" className="p-0 overflow-hidden border-white/5 bg-white/[0.02] group transition-all duration-500 hover:border-blue-500/30">
-        <div className="relative h-60 bg-gray-900/50">
-          <img 
-            src={teacher.avatar_url} 
-            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
-            alt={teacher.name}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] to-transparent opacity-80" />
-          
-          <div className="absolute top-4 left-4 flex gap-2">
-            {teacher.is_live && (
-              <NexusBadge variant="live" className="bg-black/60 backdrop-blur-md border border-red-500/20">
-                LIVE
+        <Link href={`/education/teacher/${teacher.id}`}>
+          <div className="relative h-60 bg-gray-900/50 cursor-pointer overflow-hidden">
+            <img 
+              src={teacher.avatar_url} 
+              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+              alt={teacher.name}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] to-transparent opacity-80" />
+            
+            <div className="absolute top-4 left-4 flex gap-2">
+              {teacher.is_live && (
+                <NexusBadge variant="live" className="bg-black/60 backdrop-blur-md border border-red-500/20">
+                  LIVE
+                </NexusBadge>
+              )}
+              <NexusBadge variant="info" className="bg-black/60 backdrop-blur-md border border-blue-500/20">
+                {teacher.regionId.toUpperCase()}
               </NexusBadge>
-            )}
-            <NexusBadge variant="info" className="bg-black/60 backdrop-blur-md border border-blue-500/20">
-              {teacher.regionId.toUpperCase()}
-            </NexusBadge>
-          </div>
-          
-          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">{getFlagEmoji(teacher.countryCode)}</span>
-              <span className="text-xs font-bold text-white/70 uppercase tracking-widest">{teacher.country}</span>
+            </div>
+            
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">{getFlagEmoji(teacher.countryCode)}</span>
+                <span className="text-xs font-bold text-white/70 uppercase tracking-widest">{teacher.country}</span>
+              </div>
             </div>
           </div>
-        </div>
+        </Link>
         
         <div className="p-6">
           <div className="flex justify-between items-start mb-3">
-            <div>
-              <div className="text-[10px] font-bold text-blue-500 mb-1 uppercase tracking-widest">{teacher.subject}</div>
-              <h4 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">
-                {teacher.name}
-              </h4>
-            </div>
+            <Link href={`/education/teacher/${teacher.id}`}>
+              <div className="cursor-pointer">
+                <div className="text-[10px] font-bold text-blue-500 mb-1 uppercase tracking-widest">{teacher.subject}</div>
+                <h4 className="text-lg font-bold text-white group-hover:text-blue-400 transition-colors">
+                  {teacher.name}
+                </h4>
+              </div>
+            </Link>
             <div className="flex items-center gap-1.5 text-xs font-bold bg-white/5 px-2 py-1 rounded-md">
               <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" /> 
               {teacher.rating}
@@ -88,12 +93,16 @@ export const TeacherCard = ({ teacher, className }: TeacherCardProps) => {
               </div>
             </div>
             <div className="flex gap-2">
-              <NexusButton variant="outline" size="sm" className="h-8 px-3 text-[11px] font-bold border-white/10 hover:bg-white/5">
-                Profile
-              </NexusButton>
-              <NexusButton variant="primary" size="sm" className="h-8 px-3 text-[11px] font-bold nexus-gradient-bg">
-                Book
-              </NexusButton>
+              <Link href={`/education/teacher/${teacher.id}`}>
+                <NexusButton variant="outline" size="sm" className="h-8 px-3 text-[11px] font-bold border-white/10 hover:bg-white/5">
+                  Profile
+                </NexusButton>
+              </Link>
+              <Link href={`/education/teacher/${teacher.id}?tab=booking`}>
+                <NexusButton variant="primary" size="sm" className="h-8 px-3 text-[11px] font-bold nexus-gradient-bg">
+                  Book
+                </NexusButton>
+              </Link>
             </div>
           </div>
         </div>
@@ -103,6 +112,7 @@ export const TeacherCard = ({ teacher, className }: TeacherCardProps) => {
 }
 
 function getFlagEmoji(countryCode: string) {
+  if (!countryCode) return "🌍";
   const codePoints = countryCode
     .toUpperCase()
     .split('')
