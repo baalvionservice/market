@@ -11,12 +11,12 @@ interface NexusCardProps {
 
 export const NexusCard = ({ children, className, variant = 'base' }: NexusCardProps) => {
   const variants = {
-    base: "bg-card/40 border border-white/5 p-8 rounded-2xl shadow-sm backdrop-blur-md hover:border-white/10 transition-all duration-300",
-    stats: "bg-card/40 border border-white/5 p-6 rounded-2xl flex items-center gap-5 backdrop-blur-md",
-    header: "bg-background/80 border-b border-white/5 p-4 backdrop-blur-xl sticky top-0 z-50",
-    sidebar: "bg-card/30 border border-white/5 p-5 rounded-xl backdrop-blur-md",
-    teacher: "bg-card/40 border border-white/5 rounded-2xl overflow-hidden backdrop-blur-md group hover:border-primary/20 transition-all duration-500",
-    product: "bg-card/40 border border-white/5 rounded-2xl overflow-hidden backdrop-blur-md group hover:border-primary/20 transition-all duration-500",
+    base: "bg-[#0b0b11] border border-white/[0.03] p-8 rounded-2xl shadow-2xl transition-all duration-500",
+    stats: "bg-[#0b0b11] border border-white/[0.03] p-8 rounded-2xl flex flex-col gap-2",
+    header: "bg-background/80 border-b border-white/[0.03] p-4 backdrop-blur-xl sticky top-0 z-50",
+    sidebar: "bg-[#0b0b11] border border-white/[0.03] p-5 rounded-xl",
+    teacher: "bg-[#0b0b11] border border-white/[0.03] rounded-[24px] overflow-hidden group hover:border-white/10 transition-all duration-700",
+    product: "bg-[#0b0b11] border border-white/[0.03] rounded-[24px] overflow-hidden group hover:border-white/10 transition-all duration-700",
   };
 
   return (
@@ -36,8 +36,8 @@ export const NexusBadge = ({
   className?: string;
 }) => {
   const styles = {
-    default: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-muted text-muted-foreground",
-    success: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-primary/10 text-primary",
+    default: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-muted-foreground",
+    success: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-green-500/10 text-green-400",
     warning: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-orange-500/10 text-orange-400",
     error: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-destructive/10 text-destructive",
     info: "px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/10 text-blue-400",

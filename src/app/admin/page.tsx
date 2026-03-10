@@ -11,165 +11,156 @@ import {
   ResponsiveContainer,
   AreaChart,
   Area,
-  Cell,
-  PieChart,
-  Pie
 } from "recharts"
 import { 
   Shield, 
   Activity,
   Zap,
-  Globe,
   Database,
-  Terminal,
+  ArrowUpRight,
 } from "lucide-react"
 
 const NETWORK_LOAD = [
-  { name: '00:00', load: 42, threads: 120 },
-  { name: '04:00', load: 38, threads: 98 },
-  { name: '08:00', load: 76, threads: 245 },
-  { name: '12:00', load: 89, threads: 312 },
-  { name: '16:00', load: 62, threads: 189 },
-  { name: '20:00', load: 94, threads: 401 },
-  { name: '23:59', load: 71, threads: 280 },
-];
-
-const REGIONAL_NODES = [
-  { name: 'North America', value: 45, color: '#3b82f6' },
-  { name: 'Europe', value: 30, color: '#6366f1' },
-  { name: 'Asia Pacific', value: 15, color: '#10b981' },
-  { name: 'Others', value: 10, color: '#f59e0b' },
+  { name: 'Mon', load: 42 },
+  { name: 'Tue', load: 38 },
+  { name: 'Wed', load: 76 },
+  { name: 'Thu', load: 89 },
+  { name: 'Fri', load: 62 },
+  { name: 'Sat', load: 94 },
+  { name: 'Sun', load: 71 },
 ];
 
 export default function AdminDashboard() {
   return (
-    <div className="min-h-screen bg-background font-body">
+    <div className="min-h-screen bg-background font-body text-white">
       <Navbar />
       
-      <main className="container mx-auto pt-40 pb-20 px-10">
-        <header className="mb-16 flex flex-col md:flex-row md:items-center justify-between gap-10">
+      <main className="container mx-auto pt-32 pb-20 px-6 max-w-7xl">
+        <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <NexusBadge variant="success">Systems Operational</NexusBadge>
-              <NexusBadge variant="default">v9.4.2</NexusBadge>
-            </div>
-            <h1 className="text-5xl font-headline font-bold mb-2">Command Center</h1>
-            <p className="text-muted-foreground text-lg font-light">Real-time oversight of global infrastructure.</p>
+            <h1 className="text-3xl font-medium mb-2 tracking-tight">Command Center</h1>
+            <p className="text-muted-foreground text-[15px]">Oversight of global cryptographic infrastructure.</p>
           </div>
-          <div className="flex gap-4">
-            <NexusButton variant="outline">Activity Logs</NexusButton>
-            <NexusButton variant="primary">Security Actions</NexusButton>
+          <div className="flex gap-3">
+            <NexusButton variant="outline" size="sm">System Logs</NexusButton>
+            <NexusButton variant="primary" size="sm">Security Audit</NexusButton>
           </div>
         </header>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {[
-            { label: 'Throughput', value: '1.24 TB/s', icon: Zap, status: '+2.4%' },
-            { label: 'Active Nodes', value: '42,891', icon: Activity, status: '+12%' },
-            { label: 'Ledger Value', value: '942.8 BTC', icon: Database, status: '+0.4%' },
-            { label: 'Integrity', value: '99.98%', icon: Shield, status: 'Nominal' },
+            { label: 'Throughput', value: '1.24 TB/s', icon: Zap, growth: '+2.4%' },
+            { label: 'Active Nodes', value: '42,891', icon: Activity, growth: '+12.1%' },
+            { label: 'Network Value', value: '942.8 BTC', icon: Database, growth: '+0.4%' },
+            { label: 'System Integrity', value: '99.98%', icon: Shield, growth: 'Steady' },
           ].map((stat, i) => (
             <NexusCard key={i} variant="stats">
-              <div className="p-3 bg-primary/5 rounded-2xl text-primary">
-                <stat.icon className="w-6 h-6" />
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2 bg-white/5 rounded-lg text-muted-foreground">
+                  <stat.icon className="w-4 h-4" />
+                </div>
+                <span className="text-[11px] font-medium text-green-400 flex items-center">
+                  {stat.growth} <ArrowUpRight className="w-3 h-3 ml-0.5" />
+                </span>
               </div>
-              <div>
-                <div className="text-sm font-medium text-muted-foreground mb-1">{stat.label}</div>
-                <div className="text-2xl font-bold">{stat.value}</div>
-              </div>
+              <div className="text-[13px] text-muted-foreground mb-1">{stat.label}</div>
+              <div className="text-2xl font-semibold tracking-tight">{stat.value}</div>
             </NexusCard>
           ))}
         </div>
 
         {/* Analytics Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-          <NexusCard className="lg:col-span-2">
-            <h3 className="text-xl font-semibold mb-10">Network Traffic Analysis</h3>
-            <div className="h-[340px] w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <NexusCard className="lg:col-span-2 p-10">
+            <div className="flex items-center justify-between mb-10">
+              <h3 className="text-lg font-medium tracking-tight">Network Activity</h3>
+              <NexusBadge>Weekly Overview</NexusBadge>
+            </div>
+            <div className="h-[300px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={NETWORK_LOAD}>
                   <defs>
                     <linearGradient id="colorLoad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.2}/>
+                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.1}/>
                       <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.02)" vertical={false} />
-                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} dy={10} />
-                  <YAxis stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} dx={-10} />
+                  <XAxis dataKey="name" stroke="rgba(255,255,255,0.2)" fontSize={11} tickLine={false} axisLine={false} dy={10} />
+                  <YAxis stroke="rgba(255,255,255,0.2)" fontSize={11} tickLine={false} axisLine={false} dx={-10} />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#0b0b11', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px' }}
+                    contentStyle={{ backgroundColor: '#0b0b11', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px', fontSize: '12px' }}
+                    itemStyle={{ color: '#fff' }}
                   />
-                  <Area type="monotone" dataKey="load" stroke="#3b82f6" strokeWidth={2} fill="url(#colorLoad)" />
+                  <Area type="monotone" dataKey="load" stroke="#3b82f6" strokeWidth={1.5} fill="url(#colorLoad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
           </NexusCard>
 
-          <NexusCard>
-            <h3 className="text-xl font-semibold mb-10">Regional Distribution</h3>
-            <div className="h-[240px] w-full relative mb-10">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={REGIONAL_NODES} innerRadius={70} outerRadius={90} paddingAngle={8} dataKey="value" stroke="none">
-                    {REGIONAL_NODES.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-3xl font-bold">343</span>
-                <span className="text-xs text-muted-foreground font-medium">Nodes</span>
-              </div>
-            </div>
-            <div className="space-y-4">
-              {REGIONAL_NODES.map((node, i) => (
-                <div key={i} className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: node.color }} />
-                    <span className="text-muted-foreground font-medium">{node.name}</span>
+          <NexusCard className="p-10">
+            <h3 className="text-lg font-medium tracking-tight mb-8">System Health</h3>
+            <div className="space-y-6">
+              {[
+                { name: 'Authentication Layer', status: 'Optimal', val: 98 },
+                { name: 'Ledger Synchronization', status: 'Steady', val: 84 },
+                { name: 'Regional Gateways', status: 'Optimal', val: 92 },
+              ].map((item, i) => (
+                <div key={i}>
+                  <div className="flex justify-between text-[13px] mb-2">
+                    <span className="text-muted-foreground">{item.name}</span>
+                    <span className="text-white font-medium">{item.status}</span>
                   </div>
-                  <span className="font-bold">{node.value}%</span>
+                  <div className="h-1 bg-white/5 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-blue-500 rounded-full transition-all duration-1000" 
+                      style={{ width: `${item.val}%` }} 
+                    />
+                  </div>
                 </div>
               ))}
+            </div>
+            <div className="mt-12 pt-12 border-t border-white/5">
+              <p className="text-[12px] text-muted-foreground leading-relaxed">
+                All systems reporting nominal status. Next scheduled audit in 4h 12m.
+              </p>
             </div>
           </NexusCard>
         </div>
 
         {/* Recent Events */}
-        <NexusCard>
-          <div className="flex items-center justify-between mb-10">
-            <h3 className="text-xl font-semibold">Security Events</h3>
-            <NexusButton variant="ghost" size="sm">Export CSV</NexusButton>
+        <NexusCard className="p-0 overflow-hidden">
+          <div className="px-10 py-8 border-b border-white/5 flex items-center justify-between">
+            <h3 className="text-lg font-medium tracking-tight">Global Event Stream</h3>
+            <NexusButton variant="ghost" size="sm">Download Report</NexusButton>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-b border-white/5 text-muted-foreground font-medium">
-                  <th className="pb-4 px-2">Timestamp</th>
-                  <th className="pb-4 px-2">Source</th>
-                  <th className="pb-4 px-2">Action</th>
-                  <th className="pb-4 px-2">Status</th>
-                  <th className="pb-4 px-2 text-right">Value</th>
+                <tr className="text-muted-foreground font-medium border-b border-white/5 bg-white/[0.01]">
+                  <th className="py-4 px-10">Timestamp</th>
+                  <th className="py-4 px-10">Source Node</th>
+                  <th className="py-4 px-10">Operation</th>
+                  <th className="py-4 px-10">Status</th>
+                  <th className="py-4 px-10 text-right">Throughput</th>
                 </tr>
               </thead>
-              <tbody className="font-light">
+              <tbody className="text-white/80">
                 {[
-                  { time: '14:42:01', src: 'Node X92', action: 'Order Settlement', status: 'Verified', load: '0.450 BTC' },
-                  { time: '14:41:58', src: 'User Auth', action: 'Session Encrypted', status: 'Secured', load: 'AES-256' },
-                  { time: '14:41:52', src: 'Hub SA-12', action: 'Cluster Sync', status: 'Active', load: '12.4 MB/s' },
-                  { time: '14:41:45', src: 'System Core', action: 'Load Balance', status: 'Completed', load: 'Optimal' },
+                  { time: '14:42:01', src: 'Node X-92', action: 'Settlement', status: 'Verified', load: '0.450 BTC' },
+                  { time: '14:41:58', src: 'Auth Service', action: 'Encryption', status: 'Secured', load: 'AES-256' },
+                  { time: '14:41:52', src: 'Hub SA-12', action: 'Sync', status: 'Active', load: '12.4 MB/s' },
+                  { time: '14:41:45', src: 'Core Network', action: 'Balancing', status: 'Optimal', load: 'Nominal' },
                 ].map((row, i) => (
-                  <tr key={i} className="border-b border-white/5 hover:bg-white/[0.02] transition-colors">
-                    <td className="py-5 px-2 text-muted-foreground">{row.time}</td>
-                    <td className="py-5 px-2 font-medium">{row.src}</td>
-                    <td className="py-5 px-2 text-muted-foreground">{row.action}</td>
-                    <td className="py-5 px-2">
+                  <tr key={i} className="border-b border-white/5 hover:bg-white/[0.01] transition-colors">
+                    <td className="py-5 px-10 text-muted-foreground">{row.time}</td>
+                    <td className="py-5 px-10 font-medium">{row.src}</td>
+                    <td className="py-5 px-10">{row.action}</td>
+                    <td className="py-5 px-10">
                       <NexusBadge variant={row.status === 'Verified' ? 'success' : 'info'}>{row.status}</NexusBadge>
                     </td>
-                    <td className="py-5 px-2 text-right font-medium">{row.load}</td>
+                    <td className="py-5 px-10 text-right font-mono text-muted-foreground">{row.load}</td>
                   </tr>
                 ))}
               </tbody>
