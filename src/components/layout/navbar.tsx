@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare } from "lucide-react"
+import { LayoutDashboard, ShoppingBag, BookOpen, MessageSquare, Menu } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 
@@ -16,13 +16,13 @@ export const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 h-20 apple-blur z-[100] px-8">
+    <nav className="fixed top-0 left-0 right-0 h-20 bg-[#0A0A0F]/80 backdrop-blur-2xl z-[100] px-8 border-b border-white/5">
       <div className="container mx-auto max-w-7xl h-full flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/10">
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-10 h-10 rounded-xl nexus-gradient-bg flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
             <span className="font-bold text-[14px]">NX</span>
           </div>
-          <span className="font-bold text-[20px] tracking-tight text-gray-900 hidden sm:block">NEXUS</span>
+          <span className="font-bold text-[20px] tracking-tight text-white hidden sm:block">NEXUS</span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-2">
@@ -30,8 +30,8 @@ export const Navbar = () => {
             <Link 
               key={item.name}
               href={item.path} 
-              className={`px-6 py-2 rounded-full text-[14px] font-semibold transition-all ${
-                pathname === item.path ? 'text-blue-600 bg-blue-50' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-50'
+              className={`px-6 py-2 rounded-full text-[13px] font-bold uppercase tracking-widest transition-all ${
+                pathname === item.path ? 'text-blue-400 bg-blue-500/10' : 'text-gray-500 hover:text-white hover:bg-white/5'
               }`}
             >
               {item.name}
@@ -41,17 +41,21 @@ export const Navbar = () => {
 
         <div className="flex items-center gap-4">
           <Link href="/admin">
-            <NexusButton variant="ghost" size="sm" className={`font-bold ${pathname === '/admin' ? 'text-blue-600 bg-blue-50' : 'text-gray-500'}`}>
+            <NexusButton variant="ghost" size="sm" className={`font-bold hidden md:flex h-10 px-6 border border-white/5 ${pathname === '/admin' ? 'text-blue-400 bg-blue-500/10' : 'text-gray-500'}`}>
               <LayoutDashboard className="w-4 h-4 mr-2" /> Admin
             </NexusButton>
           </Link>
           
-          <div className="h-10 w-10 rounded-full overflow-hidden border border-gray-100 cursor-pointer hover:border-blue-500 transition-colors">
+          <div className="h-10 w-10 rounded-full overflow-hidden border border-white/10 cursor-pointer hover:border-blue-500 transition-colors">
             <Avatar className="h-full w-full">
               <AvatarImage src="https://picsum.photos/seed/user-apple/200/200" />
               <AvatarFallback>OP</AvatarFallback>
             </Avatar>
           </div>
+
+          <button className="lg:hidden p-2 text-gray-500">
+            <Menu className="w-6 h-6" />
+          </button>
         </div>
       </div>
     </nav>

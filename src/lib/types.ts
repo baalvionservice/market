@@ -2,22 +2,28 @@ export interface Region {
   id: string;
   name: string;
   color: string;
-  countries: string[];
+  icon: string;
+  desc?: string;
 }
 
 export interface Teacher {
   id: string;
   name: string;
   region: string;
+  regionId: string;
   country: string;
+  countryCode: string;
   subject: string;
   price_crypto: string;
+  price_usd: string;
   currency: string;
   rating: string;
+  reviewCount: number;
   students_count: number;
   avatar_url: string;
   bio: string;
   is_live: boolean;
+  tags: string[];
 }
 
 export interface Product {

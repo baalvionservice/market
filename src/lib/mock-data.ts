@@ -1,48 +1,255 @@
-export const REGIONS = [
-  { id: 'na', name: 'North America', color: '#3b82f6', countries: ['USA', 'Canada', 'Mexico', 'Panama'] },
-  { id: 'eu', name: 'Europe', color: '#6366f1', countries: ['Germany', 'France', 'UK', 'Netherlands'] },
-  { id: 'as', name: 'Asia', color: '#10b981', countries: ['Japan', 'China', 'Singapore', 'Thailand'] },
-  { id: 'sa', name: 'South America', color: '#f59e0b', countries: ['Brazil', 'Argentina', 'Chile', 'Colombia'] },
-  { id: 'af', name: 'Africa', color: '#ef4444', countries: ['Nigeria', 'Egypt', 'South Africa', 'Kenya'] },
-  { id: 'oc', name: 'Oceania', color: '#14b8a6', countries: ['Australia', 'New Zealand', 'Fiji'] },
-  { id: 'me', name: 'Middle East', color: '#8b5cf6', countries: ['UAE', 'Saudi Arabia', 'Qatar', 'Israel'] },
+import { Teacher, Region } from "./types";
+
+export const REGIONS_DATA: Region[] = [
+  { id: 'eap', name: "East Asia & Pacific", icon: "🌏", color: "#00D4FF" },
+  { id: 'eca', name: "Europe & Central Asia", icon: "🌍", color: "#6C63FF" },
+  { id: 'lac', name: "Latin America", icon: "🌎", color: "#FF6584" },
+  { id: 'men', name: "Middle East & N. Africa", icon: "🕌", color: "#FFD600" },
+  { id: 'nam', name: "North America", icon: "🗽", color: "#00E676" },
+  { id: 'sas', name: "South Asia", icon: "🌿", color: "#FF9500" },
+  { id: 'ssa', name: "Sub-Saharan Africa", icon: "🌍", color: "#A855F7" },
 ];
 
-export const TEACHERS = Array.from({ length: 343 }).map((_, i) => {
-  const region = REGIONS[i % 7];
-  const country = region.countries[i % region.countries.length];
-  
-  // Deterministic values based on index to prevent hydration mismatch
-  const ratingVal = (3.8 + (i * 0.13) % 1.2).toFixed(1);
-  const studentsVal = 100 + (i * 47) % 15000;
-  const priceVal = (0.05 + (i * 0.007) % 0.5).toFixed(3);
-  
-  return {
-    id: `teacher-${i}`,
-    name: `Operator_${1000 + i}`,
-    region: region.name,
-    country: country,
-    subject: ['Cryptographic Defense', 'Zero-Day Research', 'Protocol Auditing', 'Deep Learning Ops', 'Network Exploitation'][i % 5],
-    price_crypto: priceVal,
-    currency: ['BTC', 'ETH', 'SOL'][i % 3],
-    rating: ratingVal,
-    students_count: studentsVal,
-    avatar_url: `https://picsum.photos/seed/operator-${i}/200/200`,
-    bio: "Specialized in sub-grid communication and high-frequency trade protocol security.",
-    is_live: i % 12 === 0
-  };
-});
+export const TEACHERS: Teacher[] = [
+  {
+    id: 'yuki-tanaka',
+    name: 'Yuki Tanaka',
+    region: 'East Asia & Pacific',
+    regionId: 'eap',
+    country: 'Japan',
+    countryCode: 'JP',
+    subject: 'Mathematics',
+    price_crypto: '0.02',
+    price_usd: '58',
+    currency: 'ETH',
+    rating: '4.9',
+    reviewCount: 128,
+    students_count: 1240,
+    avatar_url: 'https://picsum.photos/seed/yuki/200/200',
+    bio: 'Specialized in high-level calculus and competitive math strategies.',
+    is_live: true,
+    tags: ['Calculus', 'Algebra', 'Competitive']
+  },
+  {
+    id: 'sofia-rossi',
+    name: 'Sofia Rossi',
+    region: 'Europe & Central Asia',
+    regionId: 'eca',
+    country: 'Italy',
+    countryCode: 'IT',
+    subject: 'Physics',
+    price_crypto: '0.018',
+    price_usd: '52',
+    currency: 'ETH',
+    rating: '4.9',
+    reviewCount: 94,
+    students_count: 850,
+    avatar_url: 'https://picsum.photos/seed/sofia/200/200',
+    bio: 'Quantum mechanics researcher with a passion for simplified physics education.',
+    is_live: false,
+    tags: ['Quantum', 'Mechanics', 'General Physics']
+  },
+  {
+    id: 'amir-hassan',
+    name: 'Amir Hassan',
+    region: 'Middle East & N. Africa',
+    regionId: 'men',
+    country: 'Egypt',
+    countryCode: 'EG',
+    subject: 'Arabic',
+    price_crypto: '20',
+    price_usd: '20',
+    currency: 'USDT',
+    rating: '5.0',
+    reviewCount: 210,
+    students_count: 3400,
+    avatar_url: 'https://picsum.photos/seed/amir/200/200',
+    bio: 'Native speaker with 10+ years experience in Modern Standard Arabic.',
+    is_live: true,
+    tags: ['MSA', 'Conversation', 'Literature']
+  },
+  {
+    id: 'james-wright',
+    name: 'James Wright',
+    region: 'North America',
+    regionId: 'nam',
+    country: 'USA',
+    countryCode: 'US',
+    subject: 'Coding',
+    price_crypto: '0.03',
+    price_usd: '85',
+    currency: 'ETH',
+    rating: '4.9',
+    reviewCount: 342,
+    students_count: 5600,
+    avatar_url: 'https://picsum.photos/seed/james/200/200',
+    bio: 'Full-stack engineer specializing in Next.js and Blockchain architecture.',
+    is_live: false,
+    tags: ['React', 'Next.js', 'Solidity']
+  },
+  {
+    id: 'priya-sharma',
+    name: 'Priya Sharma',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
+    countryCode: 'IN',
+    subject: 'Chemistry',
+    price_crypto: '12',
+    price_usd: '12',
+    currency: 'USDT',
+    rating: '4.9',
+    reviewCount: 156,
+    students_count: 2300,
+    avatar_url: 'https://picsum.photos/seed/priya/200/200',
+    bio: 'Expert in Organic Chemistry and laboratory protocol training.',
+    is_live: false,
+    tags: ['Organic', 'Inorganic', 'Exam Prep']
+  },
+  {
+    id: 'carlos-mendez',
+    name: 'Carlos Mendez',
+    region: 'Latin America',
+    regionId: 'lac',
+    country: 'Mexico',
+    countryCode: 'MX',
+    subject: 'Spanish',
+    price_crypto: '15',
+    price_usd: '15',
+    currency: 'USDT',
+    rating: '4.9',
+    reviewCount: 88,
+    students_count: 1100,
+    avatar_url: 'https://picsum.photos/seed/carlos/200/200',
+    bio: 'Interactive Spanish lessons focused on conversational fluency.',
+    is_live: false,
+    tags: ['Conversational', 'Business Spanish']
+  },
+  {
+    id: 'emily-chen',
+    name: 'Emily Chen',
+    region: 'North America',
+    regionId: 'nam',
+    country: 'Canada',
+    countryCode: 'CA',
+    subject: 'Data Science',
+    price_crypto: '0.025',
+    price_usd: '72',
+    currency: 'ETH',
+    rating: '4.8',
+    reviewCount: 112,
+    students_count: 1800,
+    avatar_url: 'https://picsum.photos/seed/emily/200/200',
+    bio: 'Former data scientist at major tech firm helping students master Python and ML.',
+    is_live: true,
+    tags: ['Python', 'Machine Learning', 'SQL']
+  },
+  {
+    id: 'dmitri-volkov',
+    name: 'Dmitri Volkov',
+    region: 'Europe & Central Asia',
+    regionId: 'eca',
+    country: 'Russia',
+    countryCode: 'RU',
+    subject: 'Mathematics',
+    price_crypto: '22',
+    price_usd: '22',
+    currency: 'USDT',
+    rating: '4.7',
+    reviewCount: 65,
+    students_count: 940,
+    avatar_url: 'https://picsum.photos/seed/dmitri/200/200',
+    bio: 'Focusing on complex analysis and mathematical logic.',
+    is_live: true,
+    tags: ['Logic', 'Analysis']
+  },
+  {
+    id: 'wei-chen',
+    name: 'Wei Chen',
+    region: 'East Asia & Pacific',
+    regionId: 'eap',
+    country: 'China',
+    countryCode: 'CN',
+    subject: 'Mandarin',
+    price_crypto: '18',
+    price_usd: '18',
+    currency: 'USDT',
+    rating: '4.8',
+    reviewCount: 145,
+    students_count: 2100,
+    avatar_url: 'https://picsum.photos/seed/wei/200/200',
+    bio: 'HSK preparation specialist and business Mandarin coach.',
+    is_live: false,
+    tags: ['HSK', 'Business']
+  },
+  {
+    id: 'isabella-costa',
+    name: 'Isabella Costa',
+    region: 'Latin America',
+    regionId: 'lac',
+    country: 'Brazil',
+    countryCode: 'BR',
+    subject: 'Portuguese',
+    price_crypto: '0.015',
+    price_usd: '43',
+    currency: 'ETH',
+    rating: '4.8',
+    reviewCount: 76,
+    students_count: 650,
+    avatar_url: 'https://picsum.photos/seed/isabella/200/200',
+    bio: 'Native Portuguese speaker specializing in Brazilian culture and dialect.',
+    is_live: false,
+    tags: ['Brazilian', 'Culture']
+  },
+  {
+    id: 'layla-al-rashid',
+    name: 'Layla Al-Rashid',
+    region: 'Middle East & N. Africa',
+    regionId: 'men',
+    country: 'Saudi Arabia',
+    countryCode: 'SA',
+    subject: 'Islamic Studies',
+    price_crypto: '25',
+    price_usd: '25',
+    currency: 'USDT',
+    rating: '4.9',
+    reviewCount: 198,
+    students_count: 2800,
+    avatar_url: 'https://picsum.photos/seed/layla/200/200',
+    bio: 'PhD in Theology offering deep insights into Islamic history and philosophy.',
+    is_live: false,
+    tags: ['History', 'Philosophy']
+  },
+  {
+    id: 'rahul-patel',
+    name: 'Rahul Patel',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
+    countryCode: 'IN',
+    subject: 'Physics',
+    price_crypto: '0.012',
+    price_usd: '35',
+    currency: 'ETH',
+    rating: '4.8',
+    reviewCount: 124,
+    students_count: 1500,
+    avatar_url: 'https://picsum.photos/seed/rahul/200/200',
+    bio: 'Simplifying thermodynamics and optics for high school and college students.',
+    is_live: false,
+    tags: ['Thermodynamics', 'Optics']
+  }
+];
 
 export const PRODUCTS = Array.from({ length: 100 }).map((_, i) => {
-  // Deterministic values
   const priceVal = (120 + (i * 15.5) % 2500).toFixed(2);
   const cryptoVal = (0.005 + (i * 0.0013) % 0.15).toFixed(4);
   const ratingVal = (4.0 + (i * 0.09) % 1.0).toFixed(1);
 
   return {
     id: `product-${i}`,
-    name: `Nexus ${['Encryption Core', 'Encrypted Payload', 'Satellite Uplink', 'Node Access Token', 'Cold Storage V9'][i % 5]}`,
-    category: ['Software', 'Hardware', 'Bandwidth', 'Access', 'Security'][i % 5],
+    name: `Nexus ${['Encryption Core', 'Encrypted Payload', 'Satellite Uplink', 'Node Access Token', 'Cold Storage V9'][ i % 5 ]}`,
+    category: ['Software', 'Hardware', 'Bandwidth', 'Access', 'Security'][ i % 5 ],
     price: priceVal,
     crypto_price: cryptoVal,
     image_url: `https://picsum.photos/seed/intel-${i}/600/400`,
@@ -50,14 +257,13 @@ export const PRODUCTS = Array.from({ length: 100 }).map((_, i) => {
   };
 });
 
-// Fixed base timestamp for deterministic dates (Jan 1, 2024)
 const BASE_TIMESTAMP = 1704067200000;
 
 export const FORUM_POSTS = Array.from({ length: 50 }).map((_, i) => ({
   id: `post-${i}`,
-  title: `Protocol Analysis: ${['Quantum Threat', 'Node Rebalancing', 'Privacy Layers', 'Global Arbitrage'][i % 4]} in ${REGIONS[i % 7].name}`,
+  title: `Protocol Analysis: ${['Quantum Threat', 'Node Rebalancing', 'Privacy Layers', 'Global Arbitrage'][ i % 4 ]} in ${REGIONS_DATA[ i % 7 ].name}`,
   author: `Ghost_User_${100 + i}`,
-  region: REGIONS[i % 7].name,
+  region: REGIONS_DATA[ i % 7 ].name,
   likes: (i * 85) % 1200,
   comments: (i * 12) % 350,
   timestamp: new Date(BASE_TIMESTAMP - i * 86400000).toISOString()
