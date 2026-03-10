@@ -2,7 +2,7 @@
 "use client"
 
 import Link from "next/link"
-import { Wallet, Bell, Search, Menu, User } from "lucide-react"
+import { Wallet, Bell, Search, Menu, User, Shield } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 
@@ -18,7 +18,10 @@ export const Navbar = () => {
         <Link href="/education" className="text-sm font-medium hover:text-primary transition-colors">Education</Link>
         <Link href="/marketplace" className="text-sm font-medium hover:text-primary transition-colors">Marketplace</Link>
         <Link href="/forums" className="text-sm font-medium hover:text-primary transition-colors">Forums</Link>
-        <Link href="/design-system" className="text-sm font-medium text-tertiary hover:opacity-80 transition-colors">Design System</Link>
+        <Link href="/admin" className="text-sm font-medium text-success hover:opacity-80 transition-all flex items-center gap-1.5">
+          <Shield className="w-3.5 h-3.5" /> Command
+        </Link>
+        <Link href="/design-system" className="text-sm font-medium text-tertiary hover:opacity-80 transition-colors">System</Link>
       </div>
 
       <div className="ml-auto flex items-center gap-4">
@@ -40,7 +43,7 @@ export const Navbar = () => {
               <AvatarImage src="https://picsum.photos/seed/user/100/100" />
               <AvatarFallback>UN</AvatarFallback>
             </Avatar>
-            <span className="absolute bottom-0 right-0 w-3 h-3 bg-success border-2 border-background rounded-full" />
+            <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-background rounded-full" />
           </div>
           <NexusButton variant="icon" className="lg:hidden">
             <Menu className="w-6 h-6" />
