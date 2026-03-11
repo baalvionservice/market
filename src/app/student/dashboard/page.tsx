@@ -24,7 +24,8 @@ import {
   TrendingUp,
   MessageSquare,
   Package,
-  Trophy
+  Trophy,
+  Calendar
 } from "lucide-react"
 import { 
   BarChart, 
