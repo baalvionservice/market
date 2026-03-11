@@ -139,8 +139,8 @@ function TerminalPanel({ stats }: { stats: any }) {
       <div className="p-6 h-[320px] font-mono text-[13px] space-y-2 overflow-y-auto no-scrollbar">
         {lines.map((line, i) => (
           <div key={i} className={cn(
-            line.startsWith('>') ? "text-text-muted" : 
-            line.includes('✓') ? "text-brand-green" : "text-text-secondary"
+            line && line.startsWith('>') ? "text-text-muted" : 
+            line && line.includes('✓') ? "text-brand-green" : "text-text-secondary"
           )}>
             {line}
           </div>
