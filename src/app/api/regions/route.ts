@@ -1,7 +1,6 @@
-
 import { NextResponse } from 'next/server';
-import { REGIONS } from '@/lib/api-mock';
+    import { REGIONS } from '@/data/mockData';
 
-export async function GET() {
-  return NextResponse.json(REGIONS);
-}
+    export async function GET() {
+      return NextResponse.json(REGIONS);
+    }
