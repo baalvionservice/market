@@ -7,7 +7,7 @@ import { ListingCard, Badge } from "@/components/ui/ListingCard"
 import { AppButton } from "@/components/ui/AppButton"
 import { TeacherCard } from "@/components/education/teacher-card"
 import { TEACHERS, REGIONS_DATA } from "@/lib/mock-data"
-import { Search, Filter, Globe, Zap, ChevronRight, Star, Users } from "lucide-react"
+import { Search, Filter, Globe, Zap, ChevronRight, Star, Users, ShieldAlert } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 
@@ -17,13 +17,14 @@ const WATCHING_BASE = 10;
 const WATCHING_RANGE = 50;
 const ANIMATION_STAGGER = 0.05;
 
-const SUBJECTS = [
-  { icon: "📐", name: "Mathematics", count: 48 },
-  { icon: "⚗️", name: "Chemistry", count: 35 },
-  { icon: "💻", name: "Coding", count: 52 },
-  { icon: "🌍", name: "Languages", count: 67 },
-  { icon: "📊", name: "Data Science", count: 29 },
-  { icon: "🎨", name: "Design", count: 24 },
+const FRAUD_CATEGORIES = [
+  { icon: "1️⃣", name: "Card-Not-Present (CNP) Fraud", desc: "Card details used for online or phone purchases where physical card is not required." },
+  { icon: "2️⃣", name: "Skimming Fraud", desc: "Hidden devices copy data from cards used at ATMs or POS machines." },
+  { icon: "3️⃣", name: "Account Takeover", desc: "Unauthorized access to bank or payment accounts for illegal transactions." },
+  { icon: "4️⃣", name: "Identity Fraud", desc: "Stolen identity information used to open new fraudulent credit lines." },
+  { icon: "5️⃣", name: "Lost or Stolen Card Fraud", desc: "A physical card is compromised and used before it can be neutralized." },
+  { icon: "6️⃣", name: "Merchant Data Breach", desc: "Direct theft of cardholder data from vulnerable company databases." },
+  { icon: "7️⃣", name: "Social Engineering / Phishing", desc: "Victims tricked into revealing sensitive details via fraudulent comms." },
 ];
 
 export default function EducationPage() {
@@ -126,10 +127,10 @@ export default function EducationPage() {
 
       <div className="border-y border-brand-border bg-brand-void py-6 overflow-hidden relative">
         <div className="flex items-center gap-8 animate-ticker whitespace-nowrap">
-          {[...TEACHERS, ...TEACHERS].filter(t => t.is_live).map((t, i) => (
+          {[...TEACHERS, ...TEACHERS].filter(t => t.isLive).map((t, i) => (
             <div key={`${t.id}-${i}`} className="flex items-center gap-4 px-8 border-r border-brand-border">
               <div className="relative">
-                <img src={t.avatar_url} className="w-10 h-10 rounded-md object-cover border border-brand-border" alt={t.name} />
+                <img src={t.avatar} className="w-10 h-10 rounded-md object-cover border border-brand-border" alt={t.name} />
                 <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-brand-green rounded-full border-2 border-brand-void" />
               </div>
               <div>
@@ -264,22 +265,28 @@ export default function EducationPage() {
       <section className="py-32 bg-brand-void border-y border-brand-border">
         <div className="container mx-auto px-6">
           <div className="text-center mb-20">
-            <h2 className="text-4xl font-bold mb-4 font-display">What Do You Want to Learn?</h2>
-            <p className="text-text-secondary">Master specialized protocols with world-class practitioners.</p>
+            <h2 className="text-4xl font-bold mb-4 font-display">Common Card-Related Fraud Categories (Awareness)</h2>
+            <p className="text-text-secondary max-w-2xl mx-auto">Operational intelligence regarding global financial security risks and trade integrity.</p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {SUBJECTS.map((sub) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {FRAUD_CATEGORIES.map((fraud, idx) => (
               <motion.div 
-                key={sub.name}
+                key={idx}
                 whileHover={{ y: -4 }}
-                className="group cursor-pointer"
-                onClick={() => setSelectedSubject(sub.name)}
+                className="group h-full"
               >
-                <ListingCard className="p-8 text-center bg-brand-surface border-brand-border group-hover:border-brand-green transition-all">
-                  <div className="text-4xl mb-6">{sub.icon}</div>
-                  <h4 className="text-lg font-bold mb-2 text-text-primary group-hover:text-brand-green transition-colors">{sub.name}</h4>
-                  <div className="text-[10px] font-bold text-text-muted uppercase tracking-widest font-mono">{sub.count} Teachers</div>
+                <ListingCard className="p-8 h-full bg-brand-surface border-brand-border group-hover:border-semantic-error transition-all flex flex-col space-y-4">
+                  <div className="text-4xl mb-2">{fraud.icon}</div>
+                  <h4 className="text-lg font-bold text-white group-hover:text-semantic-error transition-colors">{fraud.name}</h4>
+                  <p className="text-xs text-text-secondary leading-relaxed flex-1">
+                    {fraud.desc}
+                  </p>
+                  <div className="pt-4 border-t border-brand-border mt-auto">
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-text-muted uppercase tracking-widest">
+                      <ShieldAlert className="w-3.5 h-3.5" /> Security Protocol Node
+                    </div>
+                  </div>
                 </ListingCard>
               </motion.div>
             ))}
