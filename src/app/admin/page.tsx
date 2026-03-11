@@ -1,136 +1,184 @@
 "use client"
 
-import { Navbar } from "@/components/layout/navbar"
-import { NexusCard, NexusBadge } from "@/components/ui/nexus-card"
-import { NexusButton } from "@/components/ui/nexus-button"
+import React from 'react'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-} from "recharts"
-import { 
-  ShieldCheck, 
+  ShieldAlert, 
+  Globe, 
+  MapPin, 
+  GraduationCap, 
+  ShoppingBag, 
+  MessageSquare, 
+  User,
+  ChevronRight,
   Activity,
-  Zap,
-  Globe,
-  ArrowUpRight,
-  RefreshCcw
-} from "lucide-react"
+  Lock,
+  Terminal as TerminalIcon
+} from 'lucide-react'
+import { Navbar } from "@/components/layout/navbar"
+import { ListingCard, Badge } from "@/components/ui/ListingCard"
+import { AppButton } from "@/components/ui/AppButton"
+import { cn } from "@/lib/utils"
 
-const DATA = [
-  { name: 'Mon', load: 42 },
-  { name: 'Tue', load: 38 },
-  { name: 'Wed', load: 65 },
-  { name: 'Thu', load: 78 },
-  { name: 'Fri', load: 58 },
-  { name: 'Sat', load: 84 },
-  { name: 'Sun', load: 72 },
+const ADMIN_NODES = [
+  {
+    level: 5,
+    title: "Super Admin",
+    desc: "Global platform infrastructure, financial protocols, and core system oversight.",
+    path: "/admin/super",
+    icon: ShieldAlert,
+    color: "text-semantic-error",
+    clearance: "Level 5 - Universal",
+    stats: "Total Nodes: 42,891"
+  },
+  {
+    level: 4,
+    title: "Regional Admin",
+    desc: "Management of regional clusters, macro-analytics, and multi-country logistics.",
+    path: "/admin/region",
+    icon: Globe,
+    color: "text-brand-green",
+    clearance: "Level 4 - Regional",
+    stats: "7 Global Clusters"
+  },
+  {
+    level: 3,
+    title: "Country Admin",
+    desc: "Localized node oversight, local teacher vetting, and regional revenue auditing.",
+    path: "/admin/country",
+    icon: MapPin,
+    color: "text-semantic-info",
+    clearance: "Level 3 - Localized",
+    stats: "Node: India (Active)"
+  },
+  {
+    level: 3,
+    title: "Teacher Terminal",
+    desc: "Live session management, student mentorship, and education material sales.",
+    path: "/admin/teacher",
+    icon: GraduationCap,
+    color: "text-semantic-crypto",
+    clearance: "Level 3 - Operator",
+    stats: "1,240 Students"
+  },
+  {
+    level: 2,
+    title: "Seller Command",
+    desc: "Marketplace inventory, order processing, and trade reputation management.",
+    path: "/admin/seller",
+    icon: ShoppingBag,
+    color: "text-brand-green",
+    clearance: "Level 2 - Merchant",
+    stats: "47 Active Products"
+  },
+  {
+    level: 2,
+    title: "Forum Moderator",
+    desc: "Community integrity oversight, content auditing, and user dispute resolution.",
+    path: "/admin/forum",
+    icon: MessageSquare,
+    color: "text-semantic-info",
+    clearance: "Level 2 - Integrity",
+    stats: "18 Pending Reports"
+  },
+  {
+    level: 1,
+    title: "Student Dashboard",
+    desc: "Personal learning progress, crypto wallet management, and trade history.",
+    path: "/admin/student",
+    icon: User,
+    color: "text-white",
+    clearance: "Level 1 - Member",
+    stats: "Level 7 Learner"
+  }
 ];
 
-export default function AdminDashboard() {
+export default function AdminHub() {
   return (
-    <div className="min-h-screen bg-background text-gray-900">
+    <div className="min-h-screen bg-brand-base text-text-primary">
       <Navbar />
       
-      <main className="container mx-auto pt-40 pb-32 px-8 max-w-7xl">
-        <header className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight mb-2">Command Center</h1>
-            <p className="text-gray-500 text-lg font-medium">Global infrastructure and node oversight.</p>
-          </div>
-          <div className="flex gap-3">
-            <NexusButton variant="outline">
-              <RefreshCcw className="w-4 h-4 mr-2" /> Sync
-            </NexusButton>
-            <NexusButton>Deploy Update</NexusButton>
-          </div>
+      <main className="container max-w-7xl mx-auto pt-44 pb-32 px-6">
+        <header className="mb-20 space-y-6">
+          <Badge variant="success" className="px-4 py-1">ADMINISTRATIVE HUB</Badge>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight font-display uppercase italic">
+            Command <span className="text-brand-green">Nodes.</span>
+          </h1>
+          <p className="text-text-secondary text-xl max-w-2xl leading-relaxed">
+            Select an operational node to access specialized administrative controls. 
+            All actions within these terminals are encrypted and logged.
+          </p>
         </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {[
-            { label: 'Throughput', value: '1.24 TB/s', icon: Zap, growth: '+2.4%' },
-            { label: 'Nodes', value: '42,891', icon: Activity, growth: '+12.1%' },
-            { label: 'Coverage', value: '94.2%', icon: Globe, growth: '+0.4%' },
-            { label: 'Security', value: 'Optimal', icon: ShieldCheck, growth: 'Stable' },
-          ].map((stat, i) => (
-            <NexusCard key={i} variant="stats">
-              <div className="flex items-center justify-between mb-6">
-                <div className="p-2.5 bg-gray-50 rounded-xl text-gray-500">
-                  <stat.icon className="w-5 h-5" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {ADMIN_NODES.map((node, idx) => (
+            <Link key={node.path} href={node.path}>
+              <ListingCard 
+                className="group h-full flex flex-col p-8 border-brand-border bg-brand-surface hover:border-brand-green transition-all relative overflow-hidden"
+                index={idx}
+              >
+                <div className="flex justify-between items-start mb-8">
+                  <div className={cn("p-3 rounded bg-brand-void border border-brand-border group-hover:border-brand-green transition-colors", node.color)}>
+                    <node.icon className="w-6 h-6" />
+                  </div>
+                  <div className="text-right">
+                    <div className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Clearance</div>
+                    <div className="text-[11px] font-bold text-white font-mono">{node.clearance}</div>
+                  </div>
                 </div>
-                <NexusBadge variant="info">{stat.growth}</NexusBadge>
-              </div>
-              <div className="text-[12px] text-gray-400 font-bold uppercase tracking-wider mb-1">{stat.label}</div>
-              <div className="text-2xl font-bold text-gray-900">{stat.value}</div>
-            </NexusCard>
+
+                <div className="flex-1 space-y-3 mb-8">
+                  <h3 className="text-2xl font-bold text-white group-hover:text-brand-green transition-colors font-display">
+                    {node.title}
+                  </h3>
+                  <p className="text-sm text-text-secondary leading-relaxed font-medium">
+                    {node.desc}
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-brand-border flex items-center justify-between mt-auto">
+                  <div className="flex flex-col">
+                    <span className="text-[9px] font-bold text-text-muted uppercase tracking-widest">Active Metric</span>
+                    <span className="text-xs font-bold text-white font-mono">{node.stats}</span>
+                  </div>
+                  <div className="w-8 h-8 rounded bg-brand-void border border-brand-border flex items-center justify-center group-hover:bg-brand-green group-hover:text-brand-void transition-all">
+                    <ChevronRight className="w-4 h-4" />
+                  </div>
+                </div>
+              </ListingCard>
+            </Link>
           ))}
+
+          {/* System Status Tile */}
+          <ListingCard className="p-8 bg-brand-green/5 border-brand-green/20 flex flex-col justify-center items-center text-center space-y-6">
+            <div className="w-16 h-16 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green">
+              <Activity className="w-8 h-8 animate-pulse" />
+            </div>
+            <div>
+              <h4 className="font-bold text-brand-green uppercase tracking-[0.2em] text-sm">System Status</h4>
+              <p className="text-text-muted text-xs font-mono mt-2 uppercase tracking-widest">All nodes operational</p>
+            </div>
+            <div className="flex gap-2">
+              <div className="w-1 h-1 rounded-full bg-brand-green" />
+              <div className="w-1 h-1 rounded-full bg-brand-green" />
+              <div className="w-1 h-1 rounded-full bg-brand-green" />
+            </div>
+          </ListingCard>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-          <NexusCard className="lg:col-span-2">
-            <div className="flex items-center justify-between mb-10">
-              <h3 className="text-xl font-bold">Network Activity</h3>
-              <div className="flex gap-1.5 p-1 bg-gray-50 rounded-full">
-                {['24H', '7D', '30D'].map(t => (
-                  <button key={t} className={`px-4 py-1.5 rounded-full text-[11px] font-bold transition-all ${
-                    t === '7D' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400 hover:text-gray-600'
-                  }`}>{t}</button>
-                ))}
-              </div>
-            </div>
-            <div className="h-[350px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={DATA}>
-                  <defs>
-                    <linearGradient id="colorLoad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.08}/>
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
-                  <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} dy={10} />
-                  <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} axisLine={false} />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#fff', border: '1px solid #f1f5f9', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}
-                  />
-                  <Area type="monotone" dataKey="load" stroke="#3b82f6" strokeWidth={2.5} fill="url(#colorLoad)" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </NexusCard>
-
-          <NexusCard>
-            <h3 className="text-xl font-bold mb-8">System Health</h3>
-            <div className="space-y-8">
-              {[
-                { name: 'Gateway', status: 'Optimal', val: 98 },
-                { name: 'Sync Core', status: 'Stable', val: 84 },
-                { name: 'Auth Node', status: 'Optimal', val: 92 },
-              ].map((item, i) => (
-                <div key={i}>
-                  <div className="flex justify-between text-[13px] mb-2 font-bold">
-                    <span className="text-gray-400">{item.name}</span>
-                    <span className="text-gray-900">{item.status}</span>
-                  </div>
-                  <div className="h-1.5 bg-gray-50 rounded-full overflow-hidden">
-                    <div 
-                      className="h-full bg-blue-600 transition-all duration-1000" 
-                      style={{ width: `${item.val}%` }} 
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-12 pt-8 border-t border-gray-50 text-[13px] text-gray-400 leading-relaxed">
-              Scheduled maintenance protocol 42-X in 4h 12m. No downtime expected.
-            </div>
-          </NexusCard>
-        </div>
+        {/* Access Warning */}
+        <footer className="mt-20 pt-12 border-t border-brand-border">
+          <div className="flex items-start gap-4 p-6 bg-semantic-error/5 border border-semantic-error/20 rounded-lg">
+            <Lock className="w-5 h-5 text-semantic-error shrink-0" />
+            <p className="text-xs text-text-secondary leading-relaxed font-medium uppercase tracking-tight">
+              Unauthorized access to command nodes level 3 and above is strictly prohibited. 
+              By entering these terminals, you acknowledge the usage of encrypted protocol tracking. 
+              Logout of all nodes when session is concluded.
+            </p>
+          </div>
+        </footer>
       </main>
     </div>
-  );
+  )
 }
