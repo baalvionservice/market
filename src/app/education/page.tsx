@@ -11,13 +11,11 @@ import { Search, Filter, Globe, Zap, ChevronRight, Star, Users } from "lucide-re
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 
-// Constants for UI configuration
 const INITIAL_VISIBLE_COUNT = 12;
 const LOAD_MORE_INCREMENT = 8;
 const WATCHING_BASE = 10;
 const WATCHING_RANGE = 50;
-const GROWTH_BASE = 5;
-const GROWTH_RANGE = 20;
+const ANIMATION_STAGGER = 0.05;
 
 const SUBJECTS = [
   { icon: "📐", name: "Mathematics", count: 48 },
@@ -35,12 +33,10 @@ export default function EducationPage() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT)
   const [hasMounted, setHasMounted] = useState(false)
 
-  // Defer random UI elements until after hydration to prevent mismatches
   useEffect(() => {
     setHasMounted(true)
   }, [])
 
-  // Event Handlers
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
   };
@@ -59,7 +55,6 @@ export default function EducationPage() {
     setSelectedSubject("all");
   };
 
-  // Filtering Logic
   const filteredTeachers = useMemo(() => {
     return TEACHERS.filter(teacher => {
       const matchesSearch = 
@@ -80,7 +75,6 @@ export default function EducationPage() {
     <div className="min-h-screen bg-brand-base text-text-primary selection:bg-brand-green/20 selection:text-brand-green">
       <Navbar />
 
-      {/* Hero Section */}
       <section className="relative pt-44 pb-32 overflow-hidden bg-brand-void">
         <div className="container mx-auto px-6 relative z-10 text-center max-w-4xl">
           <motion.div
@@ -130,7 +124,6 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* Live Now Ticker */}
       <div className="border-y border-brand-border bg-brand-void py-6 overflow-hidden relative">
         <div className="flex items-center gap-8 animate-ticker whitespace-nowrap">
           {[...TEACHERS, ...TEACHERS].filter(t => t.is_live).map((t, i) => (
@@ -151,10 +144,8 @@ export default function EducationPage() {
         </div>
       </div>
 
-      {/* Main Browse Section */}
       <section className="py-32 container mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-16">
-          {/* Sidebar Filters */}
           <aside className="lg:w-72 shrink-0">
             <div className="sticky top-32 space-y-12">
               <div>
@@ -217,7 +208,6 @@ export default function EducationPage() {
             </div>
           </aside>
 
-          {/* Teacher Grid */}
           <div className="flex-1">
             <div className="flex items-center justify-between mb-12">
               <h2 className="text-2xl font-bold flex items-center gap-3">
@@ -271,7 +261,6 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* Subjects Catalog */}
       <section className="py-32 bg-brand-void border-y border-brand-border">
         <div className="container mx-auto px-6">
           <div className="text-center mb-20">
