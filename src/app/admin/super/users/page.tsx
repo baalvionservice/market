@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState } from "react"
@@ -19,6 +18,7 @@ import { NexusCard, NexusBadge } from "@/components/ui/nexus-card"
 import { NexusButton } from "@/components/ui/nexus-button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 const MOCK_USERS = Array.from({ length: 20 }).map((_, i) => ({
   id: `USR-${1000 + i}`,

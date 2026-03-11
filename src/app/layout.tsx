@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/language-context";
 import { NotificationProvider } from "@/context/notification-context";
@@ -9,10 +9,11 @@ import { CryptoTicker } from "@/components/layout/ticker";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "Market Underworld | Global Market Knowledge Network",
-  description: "A hidden network for market knowledge and elite exchange.",
+  title: "Market Underworld | The underground marketplace where the world trades.",
+  description: "A secure intelligence network for global knowledge exchange and trade.",
 };
 
 export default function RootLayout({
@@ -21,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="light" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans bg-white text-black antialiased`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-[hsl(var(--bg-base))] text-[hsl(var(--text-primary))] antialiased`}>
         <LanguageProvider>
           <NotificationProvider>
             <CryptoTicker />

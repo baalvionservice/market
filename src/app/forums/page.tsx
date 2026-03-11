@@ -1,7 +1,8 @@
 import { Navbar } from "@/components/layout/navbar";
-import { ListingCard, AppBadge } from "@/components/ui/listing-card";
+import { Footer } from "@/components/layout/footer";
+import { NexusCard, NexusBadge } from "@/components/ui/nexus-card";
 import { Region } from "@/lib/types";
-import { Globe, Users, MessageSquare, ChevronRight } from "lucide-react";
+import { Users, MessageSquare, ChevronRight, Hash } from "lucide-react";
 import Link from "next/link";
 import { REGIONS } from "@/lib/api-mock";
 
@@ -9,33 +10,38 @@ export default async function ForumsOverview() {
   const regions = REGIONS;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[hsl(var(--bg-base))]">
       <Navbar />
-      <main className="container max-w-7xl mx-auto px-6 pt-40 pb-20">
-        <header className="mb-20">
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-black mb-6">Regional Intelligence</h1>
-          <p className="text-xl text-gray-500 max-w-2xl">Connect with localized professional networks and specialized discussion nodes.</p>
+      <main className="container max-w-[1440px] mx-auto px-6 pt-44 pb-32">
+        <header className="mb-20 space-y-6">
+          <div className="flex items-center gap-3 text-[hsl(var(--info))] font-bold text-[12px] uppercase tracking-[0.2em]">
+            <Hash className="w-4 h-4" /> COMMUNITY INTELLIGENCE
+          </div>
+          <h1 className="text-6xl md:text-7xl font-bold tracking-tight text-white">Regional <span className="text-[hsl(var(--info))]">Nodes.</span></h1>
+          <p className="text-xl text-[hsl(var(--text-secondary))] max-w-2xl">Connect with localized professional networks and specialized discussion nodes.</p>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {regions.map((reg, i) => (
             <Link key={reg.id} href={`/forums/${reg.id}`}>
-              <div className="bg-gray-50 border border-black/[0.05] shadow-sm transition-all duration-300 hover:bg-gray-100 hover:shadow-md p-10 rounded-3xl group cursor-pointer flex flex-col h-full">
-                <div className="text-5xl mb-8 group-hover:scale-110 transition-transform inline-block">{reg.icon}</div>
-                <h2 className="text-2xl font-bold mb-4 text-black">{reg.name}</h2>
-                <p className="text-gray-500 text-sm leading-relaxed mb-10 flex-1">{reg.description}</p>
-                <div className="flex items-center justify-between pt-8 border-t border-black/[0.05] mt-auto">
-                  <div className="flex items-center gap-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                    <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 42 Nodes</span>
-                    <span className="flex items-center gap-1.5"><MessageSquare className="w-3.5 h-3.5" /> 156 Threads</span>
+              <div className="mu-card group h-full flex flex-col p-10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-8 text-6xl opacity-10 group-hover:scale-110 transition-transform">{reg.icon}</div>
+                <div className="text-5xl mb-8">{reg.icon}</div>
+                <h2 className="text-3xl font-bold mb-4 text-white">{reg.name}</h2>
+                <p className="text-[hsl(var(--text-secondary))] text-sm leading-relaxed mb-10 flex-1">{reg.description}</p>
+                <div className="flex items-center justify-between pt-8 border-t border-[hsl(var(--bg-border))] mt-auto">
+                  <div className="flex items-center gap-6 mono text-[11px] font-bold text-[hsl(var(--text-muted))] uppercase tracking-widest">
+                    <span className="flex items-center gap-2"><Users className="w-4 h-4" /> 42 Nodes</span>
+                    <span className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /> 156 Threads</span>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-blue-600 transition-colors" />
+                  <ChevronRight className="w-5 h-5 text-[hsl(var(--text-muted))] group-hover:text-white transition-colors" />
                 </div>
               </div>
             </Link>
           ))}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

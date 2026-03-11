@@ -8,17 +8,19 @@ interface NexusCardProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  variant?: 'base' | 'stats';
 }
 
-export const NexusCard = ({ children, className, delay = 0 }: NexusCardProps) => {
+export const NexusCard = ({ children, className, delay = 0, variant = 'base' }: NexusCardProps) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: 0.25, delay, ease: "easeOut" }}
       className={cn(
-        "rounded-3xl apple-card p-8",
+        "mu-card",
+        variant === 'stats' && "border-l-[3px] border-l-[hsl(var(--green-neon))] rounded-t-none",
         className
       )}
     >
@@ -29,17 +31,17 @@ export const NexusCard = ({ children, className, delay = 0 }: NexusCardProps) =>
 
 export const NexusBadge = ({ children, variant = 'default', className }: { children: React.ReactNode, variant?: string, className?: string }) => {
   const variants: Record<string, string> = {
-    default: "bg-gray-100 text-gray-600",
-    info: "bg-blue-50 text-blue-600",
-    success: "bg-green-50 text-green-600",
-    warning: "bg-orange-50 text-orange-600",
-    vip: "bg-black text-white",
-    live: "bg-red-50 text-red-600",
+    default: "bg-[hsl(var(--bg-elevated))] text-[hsl(var(--text-secondary))]",
+    info: "bg-blue-500/10 text-blue-400 border border-blue-500/20",
+    success: "bg-[hsl(var(--green-subtle))] text-[hsl(var(--green-neon))] border border-[hsl(var(--green-border))]",
+    warning: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+    vip: "bg-white text-black",
+    live: "bg-red-500 text-white font-bold",
   }
 
   return (
     <span className={cn(
-      "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
+      "px-2 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-widest",
       variants[variant] || variants.default,
       className
     )}>

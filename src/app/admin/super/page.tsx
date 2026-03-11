@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from "react"
@@ -34,6 +33,7 @@ import {
 } from "recharts"
 import { motion, AnimatePresence } from "framer-motion"
 import { REGIONS_DATA } from "@/lib/mock-data"
+import { cn } from "@/lib/utils";
 
 const REVENUE_DATA = Array.from({ length: 30 }).map((_, i) => ({
   name: `Day ${i + 1}`,
@@ -74,7 +74,7 @@ export default function SuperAdminDashboard() {
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div>
           <h1 className="text-4xl font-bold tracking-tight mb-2">Command Center</h1>
-          <p className="text-gray-500 font-medium">Real-time oversight of the NEXUS global infrastructure.</p>
+          <p className="text-gray-500 font-medium">Real-time oversight of the Market Underworld global infrastructure.</p>
         </div>
         <div className="flex items-center gap-4">
           <NexusButton variant="outline" className="border-white/5 h-12 px-6 text-gray-400 font-bold">
