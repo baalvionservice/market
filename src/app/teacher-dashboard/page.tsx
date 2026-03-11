@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
 import { Zap, Users, CreditCard, MessageSquare, Plus, ArrowUpRight, Play, Clock, TrendingUp } from 'lucide-react';
