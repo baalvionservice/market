@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -23,7 +22,7 @@ export const Navbar = () => {
       <div className="container max-w-7xl h-14 nexus-glass rounded-full px-6 flex items-center justify-between pointer-events-auto shadow-2xl">
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-lg nexus-gradient-bg flex items-center justify-center text-white font-bold">MU</div>
-          <span className="font-bold text-lg tracking-tight nexus-gradient-text uppercase hidden sm:block">Market Underworld</span>
+          <span className="font-bold text-lg tracking-tight nexus-gradient-text uppercase hidden sm:block text-white">Market Underworld</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-1">

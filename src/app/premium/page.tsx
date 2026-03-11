@@ -1,19 +1,12 @@
-
 import { Navbar } from "@/components/layout/navbar";
 import { NexusCard } from "@/components/ui/nexus-card";
 import { NexusButton } from "@/components/ui/nexus-button";
-import { PremiumPlan } from "@/lib/types";
 import { Check, ShieldCheck, Zap, Globe, Lock } from "lucide-react";
 import { PREMIUM_PLANS } from "@/lib/api-mock";
 import { cn } from "@/lib/utils";
 
-async function getPlans() {
-  // Directly return mock data
-  return PREMIUM_PLANS;
-}
-
 export default async function PremiumPage() {
-  const plans = await getPlans();
+  const plans = PREMIUM_PLANS;
 
   return (
     <div className="min-h-screen">
@@ -23,7 +16,7 @@ export default async function PremiumPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] nexus-gradient-bg opacity-[0.03] blur-[150px] -z-10" />
         
         <header className="text-center max-w-3xl mx-auto space-y-6 mb-24">
-          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-tight">
+          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-tight text-white">
             Elevate Your <span className="nexus-gradient-text italic">Position</span>
           </h1>
           <p className="text-xl text-muted-foreground">Access elite intelligence channels, priority market visibility, and dedicated professional nodes.</p>
@@ -39,14 +32,14 @@ export default async function PremiumPage() {
               )}
             >
               {plan.recommended && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white">
                   Recommended Configuration
                 </div>
               )}
               <div className="space-y-2 mb-10">
-                <h3 className="text-2xl font-bold uppercase italic">{plan.name}</h3>
+                <h3 className="text-2xl font-bold uppercase italic text-white">{plan.name}</h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-black tracking-tighter">{plan.price}</span>
+                  <span className="text-4xl font-black tracking-tighter text-white">{plan.price}</span>
                   {plan.price !== 'Free' && <span className="text-xs text-muted-foreground uppercase font-bold">/ cycle</span>}
                 </div>
               </div>
@@ -73,7 +66,7 @@ export default async function PremiumPage() {
             <ShieldCheck className="w-64 h-64 text-white" />
           </div>
           <div className="space-y-8 relative z-10">
-            <h2 className="text-4xl font-black uppercase tracking-tight italic">Why acquire <br/>Elite Status?</h2>
+            <h2 className="text-4xl font-black uppercase tracking-tight italic text-white">Why acquire <br/>Elite Status?</h2>
             <div className="space-y-6">
               {[
                 { icon: Lock, title: 'Private Market Access', desc: 'Unlock unlisted project collaborations and trade signals.' },
@@ -85,14 +78,14 @@ export default async function PremiumPage() {
                     <item.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-lg mb-1">{item.title}</h4>
+                    <h4 className="font-bold text-lg mb-1 text-white">{item.title}</h4>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <div className="nexus-glass rounded-2xl p-8 space-y-6">
+          <div className="nexus-glass rounded-2xl p-8 space-y-6 border border-white/10">
             <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
               <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Live Node Activity</p>
               <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
@@ -103,7 +96,7 @@ export default async function PremiumPage() {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-muted" />
               <div>
-                <p className="text-xs font-bold uppercase">Node #8472</p>
+                <p className="text-xs font-bold uppercase text-white">Node #8472</p>
                 <p className="text-[10px] text-muted-foreground">Strategic Researcher</p>
               </div>
             </div>
