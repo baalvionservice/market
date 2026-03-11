@@ -178,7 +178,7 @@ export default function HomePage() {
               <TrustItem icon={<ShoppingBag className="w-5 h-5" />} text="Earn cashback in ETH" />
             </div>
 
-            <Link href="/admin/student/wallet">
+            <Link href="/student/dashboard/wallet">
               <button className="btn-primary mt-4">Open Wallet →</button>
             </Link>
           </div>
@@ -288,6 +288,7 @@ function TerminalPanel({ variant = "live" }: { variant?: "live" | "wallet" }) {
   const activeLines = variant === "live" ? liveLines : walletLines;
 
   useEffect(() => {
+    setLines([]);
     let currentLine = 0;
     const interval = setInterval(() => {
       if (currentLine < activeLines.length) {
@@ -315,9 +316,9 @@ function TerminalPanel({ variant = "live" }: { variant?: "live" | "wallet" }) {
       <div className="p-6 h-[320px] mono text-[13px] space-y-2 overflow-y-auto no-scrollbar">
         {lines.map((line, i) => (
           <div key={i} className={cn(
-            line.startsWith('>') ? "text-[hsl(var(--text-muted))]" : 
-            line.includes('✓') || line.includes('+') ? "text-[hsl(var(--green-neon))]" : 
-            line.includes('⭐') || line.includes('-') ? "text-white" : "text-[hsl(var(--text-secondary))]"
+            line?.startsWith('>') ? "text-[hsl(var(--text-muted))]" : 
+            (line?.includes('✓') || line?.includes('+')) ? "text-[hsl(var(--green-neon))]" : 
+            (line?.includes('⭐') || line?.includes('-')) ? "text-white" : "text-[hsl(var(--text-secondary))]"
           )}>
             {line}
             {line === "> _" && <span className="animate-cursor ml-1">_</span>}
