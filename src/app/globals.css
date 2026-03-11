@@ -4,110 +4,47 @@
 
 @layer base {
   :root {
-    --bg-void: 0 0% 0%;
-    --bg-base: 225 18% 5%;
-    --bg-surface: 220 17% 8%;
-    --bg-elevated: 220 16% 11%;
-    --bg-overlay: 220 16% 15%;
-    --bg-border: 220 16% 18%;
-    --bg-highlight: 220 16% 21%;
-
-    --green-neon: 111 100% 54%;
-    --green-dim: 111 100% 25%;
-    
-    --text-primary: 0 0% 100%;
-    --text-secondary: 220 15% 82%;
-    --text-muted: 220 10% 46%;
-    --text-ghost: 220 10% 28%;
-
-    --success: 111 100% 54%;
-    --error: 0 84% 60%;
-    --warning: 38 92% 50%;
-    --info: 217 91% 60%;
-    --crypto: 33 94% 54%;
-
-    --radius: 8px;
-    --font-space: 'Space Grotesk', sans-serif;
-    --font-inter: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --background: 225 18% 5%;
+    --foreground: 0 0% 100%;
+    --border: 220 16% 18%;
   }
 
-  .dark {
-    --background: var(--bg-base);
-    --foreground: var(--text-primary);
-    --card: var(--bg-surface);
-    --card-foreground: var(--text-primary);
-    --popover: var(--bg-elevated);
-    --popover-foreground: var(--text-primary);
-    --primary: var(--green-neon);
-    --primary-foreground: 0 0% 0%;
-    --secondary: var(--bg-elevated);
-    --secondary-foreground: var(--text-primary);
-    --muted: var(--bg-border);
-    --muted-foreground: var(--text-muted);
-    --accent: var(--green-neon);
-    --accent-foreground: 0 0% 0%;
-    --destructive: var(--error);
-    --destructive-foreground: 0 0% 100%;
-    --border: var(--bg-border);
-    --input: var(--bg-base);
-    --ring: var(--green-neon);
-  }
-}
-
-@layer base {
   * {
-    @apply border-border;
+    @apply border-brand-border;
   }
+
   body {
-    background-color: hsl(var(--bg-base));
-    color: hsl(var(--text-primary));
-    font-family: var(--font-inter);
-    @apply antialiased;
+    @apply bg-brand-base text-text-primary antialiased selection:bg-brand-green/20 selection:text-brand-green;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+
   h1, h2, h3 {
-    font-family: var(--font-space);
-    @apply tracking-tight;
-  }
-  .mono {
-    font-family: var(--font-mono);
+    @apply font-display tracking-tight;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-[hsl(var(--green-neon))] text-black font-semibold rounded-[6px] px-6 h-11 transition-all hover:bg-[hsl(var(--green-dim))] active:scale-[0.98] disabled:opacity-50;
+    @apply bg-brand-green text-brand-void font-semibold transition-all active:scale-[0.98] hover:bg-brand-green-dim disabled:bg-brand-overlay disabled:text-text-ghost;
   }
+
   .btn-secondary {
-    @apply bg-transparent text-white border border-[hsl(var(--bg-border))] font-medium rounded-[6px] px-6 h-11 transition-all hover:border-[hsl(var(--green-neon))] hover:text-[hsl(var(--green-neon))] active:scale-[0.98];
+    @apply bg-transparent border border-brand-border text-text-primary transition-all hover:border-brand-green hover:text-brand-green active:scale-[0.98];
   }
+
   .mu-card {
-    @apply bg-[hsl(var(--bg-surface))] border border-[hsl(var(--bg-border))] rounded-[8px] p-6 transition-all hover:border-[hsl(var(--green-neon))];
+    @apply bg-brand-surface border border-brand-border transition-all duration-150 hover:border-brand-green;
   }
-  .terminal-text {
-    @apply font-mono text-[hsl(var(--text-secondary))];
+
+  .mono-data {
+    @apply font-mono tracking-tight;
   }
 }
 
-@keyframes cursor-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.animate-cursor {
-  animation: cursor-blink 1s step-end infinite;
-}
-
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-ticker {
-  display: inline-flex;
-  animation: ticker 30s linear infinite;
-}
-
-.animate-ticker:hover {
-  animation-play-state: paused;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

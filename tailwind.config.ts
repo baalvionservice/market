@@ -1,6 +1,6 @@
-import type {Config} from 'tailwindcss';
+import type {Config} from 'next-config';
 
-export default {
+const config: Config = {
   darkMode: ['class'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,65 +10,58 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'sans-serif'],
+        display: ['Space Grotesk', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          hover: 'hsl(var(--card-hover))',
-          foreground: 'hsl(var(--card-foreground))',
+        brand: {
+          green: '#39FF14',
+          'green-dim': '#1A7A0A',
+          void: '#000000',
+          base: '#0B0C0F',
+          surface: '#111318',
+          elevated: '#181B21',
+          overlay: '#1F232B',
+          border: '#252A33',
+          highlight: '#2A3040',
         },
-        popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+        text: {
+          primary: '#FFFFFF',
+          secondary: '#C8CDD8',
+          muted: '#6B7280',
+          ghost: '#3D4450',
         },
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
-        },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        semantic: {
+          success: '#39FF14',
+          error: '#EF4444',
+          warning: '#F59E0B',
+          info: '#3B82F6',
+          crypto: '#F7931A',
+        }
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        xl: '1.25rem',
-        '2xl': '1.75rem',
-        '3xl': '2.5rem',
+        lg: '8px',
+        md: '6px',
+        sm: '4px',
       },
       animation: {
-        'spin-slow': 'spin 8s linear infinite',
-        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
-        'shimmer': 'shimmer 2s infinite linear',
+        'cursor-blink': 'cursor-blink 1s step-end infinite',
+        'ticker': 'ticker 30s linear infinite',
       },
       keyframes: {
-        'pulse-glow': {
-          '0%, 100%': { opacity: '1', filter: 'brightness(1)' },
-          '50%': { opacity: '0.8', filter: 'brightness(1.5)' },
+        'cursor-blink': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
+        },
+        'ticker': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },
   },
   plugins: [require('tailwindcss-animate')],
-} satisfies Config;
+};
+
+export default config;
