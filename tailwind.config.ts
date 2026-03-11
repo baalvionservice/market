@@ -11,13 +11,14 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
           DEFAULT: 'hsl(var(--card))',
+          hover: 'hsl(var(--card-hover))',
           foreground: 'hsl(var(--card-foreground))',
         },
         popover: {
@@ -55,6 +56,17 @@ export default {
         xl: '1.25rem',
         '2xl': '1.75rem',
         '3xl': '2.5rem',
+      },
+      animation: {
+        'spin-slow': 'spin 8s linear infinite',
+        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'shimmer': 'shimmer 2s infinite linear',
+      },
+      keyframes: {
+        'pulse-glow': {
+          '0%, 100%': { opacity: '1', filter: 'brightness(1)' },
+          '50%': { opacity: '0.8', filter: 'brightness(1.5)' },
+        },
       },
     },
   },
