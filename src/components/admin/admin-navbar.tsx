@@ -1,10 +1,10 @@
-
 "use client"
 
 import { useState } from "react"
-import { Bell, Search, Info, X, ShieldAlert } from "lucide-react"
+import { Bell, Search, Info, X, ShieldAlert, User, LogOut } from "lucide-react"
 import { NexusBadge } from "@/components/ui/nexus-card"
 import { motion, AnimatePresence } from "framer-motion"
+import Link from "next/link"
 
 export const AdminNavbar = () => {
   const [showAlert, setShowAlert] = useState(true);
@@ -21,7 +21,7 @@ export const AdminNavbar = () => {
           >
             <div className="flex items-center gap-3 text-white text-[11px] font-bold uppercase tracking-widest">
               <ShieldAlert className="w-4 h-4" />
-              SUPER ADMIN ACCESS — All actions are logged and audited. Proceed with caution.
+              SECURE OPERATIONAL ACCESS — All activity is audited by the central protocol.
             </div>
             <button onClick={() => setShowAlert(false)} className="text-white/60 hover:text-white transition-colors">
               <X className="w-4 h-4" />
@@ -33,16 +33,16 @@ export const AdminNavbar = () => {
       <nav className="h-20 bg-[#070710]/80 backdrop-blur-2xl border-b border-white/5 flex items-center justify-between px-10">
         <div className="flex items-center gap-8 flex-1">
           <div className="relative max-w-md w-full group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-red-400 transition-colors" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 group-focus-within:text-brand-green transition-colors" />
             <input 
               type="text" 
-              placeholder="Search platform, users, hashes..." 
-              className="bg-white/5 border border-white/10 h-11 rounded-xl pl-11 pr-4 text-sm text-white w-full outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/20 transition-all"
+              placeholder="Search platform assets, nodes, hashes..." 
+              className="bg-white/5 border border-white/10 h-11 rounded-xl pl-11 pr-4 text-sm text-white w-full outline-none focus:border-brand-green/50 focus:ring-1 focus:ring-brand-green/20 transition-all"
             />
           </div>
           <div className="hidden xl:flex items-center gap-2">
-            <NexusBadge variant="live" className="bg-emerald-500/10 text-emerald-400 border-none">System Optimal</NexusBadge>
-            <NexusBadge variant="info" className="bg-blue-500/10 text-blue-400 border-none">Node: Mumbai</NexusBadge>
+            <NexusBadge variant="live" className="bg-brand-green/10 text-brand-green border-none">Node: Optimal</NexusBadge>
+            <NexusBadge variant="info" className="bg-blue-500/10 text-blue-400 border-none">Tunnel: Secure</NexusBadge>
           </div>
         </div>
 
@@ -52,9 +52,16 @@ export const AdminNavbar = () => {
             <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-[#070710]" />
           </button>
           <div className="h-10 w-px bg-white/5 mx-2" />
-          <div className="text-right hidden sm:block">
-            <div className="text-sm font-bold text-white leading-none mb-1">Administrator</div>
-            <div className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Master Key #8472</div>
+          <div className="flex items-center gap-4">
+            <div className="text-right hidden sm:block">
+              <div className="text-sm font-bold text-white leading-none mb-1">Operator_8472</div>
+              <div className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Level 5 Clearance</div>
+            </div>
+            <Link href="/" title="Sign Out">
+              <button className="p-2.5 rounded-xl bg-white/5 text-gray-500 hover:text-white hover:bg-red-500/10 transition-all">
+                <LogOut className="w-5 h-5" />
+              </button>
+            </Link>
           </div>
         </div>
       </nav>

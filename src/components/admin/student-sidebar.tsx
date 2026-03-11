@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -16,37 +15,36 @@ import {
   User, 
   Shield, 
   ChevronRight,
-  Zap,
-  Target
+  LogOut,
+  Target,
+  Zap
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { STUDENT_PROFILE } from "@/lib/mock-student-data"
-import { NexusBadge } from "@/components/ui/nexus-card"
 import { Progress } from "@/components/ui/progress"
 
 const STUDENT_NAV = [
   {
-    group: "MY LEARNING",
+    group: "LEARNING HUB",
     items: [
-      { name: "Overview", path: "/admin/student", icon: Home },
-      { name: "Progress Tracker", path: "/admin/student/progress", icon: BarChart3 },
-      { name: "Achievements", path: "/admin/student/achievements", icon: Trophy },
-      { name: "My Schedule", path: "/admin/student/schedule", icon: Calendar },
+      { name: "Command Overview", path: "/student-dashboard", icon: Home },
+      { name: "Live Sessions", path: "/student-dashboard/sessions", icon: Zap },
+      { name: "Progress Analytics", path: "/student-dashboard/progress", icon: BarChart3 },
+      { name: "Master Schedule", path: "/student-dashboard/schedule", icon: Calendar },
     ]
   },
   {
-    group: "FINANCIAL",
+    group: "EXCHANGE",
     items: [
-      { name: "Wallet Overview", path: "/student/dashboard/wallet", icon: Wallet },
-      { name: "Active Orders", path: "/admin/student/orders", icon: ShoppingBag },
+      { name: "Wallet Protocol", path: "/student-dashboard/wallet", icon: Wallet },
+      { name: "Trade History", path: "/student-dashboard/purchases", icon: ShoppingBag },
     ]
   },
   {
-    group: "ACCOUNT",
+    group: "IDENTITY",
     items: [
-      { name: "Edit Profile", path: "/admin/student/profile", icon: User },
-      { name: "Privacy & Security", path: "/admin/student/security", icon: Shield },
-      { name: "Settings", path: "/admin/student/settings", icon: Settings },
+      { name: "Node Settings", path: "/student-dashboard/settings", icon: Settings },
+      { name: "Private Comms", path: "/student-dashboard/messages", icon: MessageSquare },
     ]
   }
 ];
@@ -66,14 +64,14 @@ export const StudentSidebar = () => {
           </div>
           <div>
             <h3 className="font-bold text-white text-lg leading-none mb-1">{STUDENT_PROFILE.name}</h3>
-            <span className="text-[10px] font-bold text-cyan-500 uppercase tracking-widest">Level 7 Advanced Learner</span>
+            <span className="text-[10px] font-bold text-cyan-500 uppercase tracking-widest">Learner Node #847</span>
           </div>
         </div>
         
         <div className="space-y-2">
           <div className="flex justify-between text-[10px] font-bold text-gray-500 uppercase">
-            <span>XP: 1,240 / 2,000</span>
-            <span className="text-cyan-400">62%</span>
+            <span>XP Efficiency: 62%</span>
+            <span className="text-cyan-400">Level 7</span>
           </div>
           <Progress value={62} className="h-1.5 bg-white/5" />
         </div>
@@ -105,17 +103,12 @@ export const StudentSidebar = () => {
         ))}
       </nav>
 
-      <div className="p-6 border-t border-white/5 space-y-3">
-        <Link href="/education/teacher/priya-sharma">
-          <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/5 transition-all group">
-            <div className="flex items-center gap-3">
-              <img src="https://picsum.photos/seed/priya/100/100" className="w-8 h-8 rounded-lg object-cover" alt="teacher" />
-              <div>
-                <div className="text-[9px] font-bold text-gray-500 uppercase">My Teacher</div>
-                <div className="text-xs font-bold text-white group-hover:text-cyan-400 transition-colors">Priya Sharma</div>
-              </div>
-            </div>
-          </div>
+      <div className="p-6 border-t border-white/5">
+        <Link href="/">
+          <button className="w-full flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:text-white hover:bg-white/5 transition-all">
+            <LogOut className="w-4 h-4" />
+            <span className="text-sm font-bold">Terminate Session</span>
+          </button>
         </Link>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { Region, Teacher, Product, Session } from '@/lib/types';
+import { Region, Teacher, Product, UserProfile } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -81,7 +81,8 @@ export const TEACHERS: Teacher[] = [
     rating: 4.9, 
     avatar: 'https://picsum.photos/seed/p1/200/200',
     isLive: true,
-    tags: ['Chemistry', 'NEET', 'JEE']
+    tags: ['Chemistry', 'NEET', 'JEE'],
+    status: 'active'
   },
   { 
     id: 't2', 
@@ -97,7 +98,8 @@ export const TEACHERS: Teacher[] = [
     rating: 4.9, 
     avatar: 'https://picsum.photos/seed/p2/200/200',
     isLive: true,
-    tags: ['Math', 'Analysis', 'Engineering']
+    tags: ['Math', 'Analysis', 'Engineering'],
+    status: 'active'
   },
   { 
     id: 't3', 
@@ -113,7 +115,8 @@ export const TEACHERS: Teacher[] = [
     rating: 4.8, 
     avatar: 'https://picsum.photos/seed/p3/200/200',
     isLive: false,
-    tags: ['Physics', 'Mechanics', 'NASA']
+    tags: ['Physics', 'Mechanics', 'NASA'],
+    status: 'active'
   },
 ];
 
@@ -133,7 +136,8 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     seller: 'Andes Mining Group',
     sellerVerified: true,
     stock: 500,
-    discount: '5%'
+    discount: '5%',
+    status: 'approved'
   },
   {
     id: 'p2',
@@ -149,7 +153,8 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     purchases: 842,
     seller: 'EuroThreads',
     sellerVerified: true,
-    stock: 1000
+    stock: 1000,
+    status: 'approved'
   },
   {
     id: 'p3',
@@ -165,7 +170,8 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     purchases: 56,
     seller: 'Desert Capital',
     sellerVerified: true,
-    stock: 12
+    stock: 12,
+    status: 'approved'
   },
 ];
 
@@ -187,8 +193,8 @@ export const LIVE_ACTIVITY_MOCK = {
     { id: 'tx2', product: 'Textile Guide', price: '450 USDT', region: 'Europe', code: 'MU10', time: '3m ago' },
   ],
   activeSessions: [
-    { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', teacher: 'Priya Sharma', product: 'Lab Protocol v4', isLive: true },
-    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia & Pacific', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT', viewers: 89, duration: '15:45', teacher: 'Yuki Tanaka', product: 'Math Intel', isLive: true },
+    { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', teacher: 'Priya Sharma', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
+    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia & Pacific', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT', viewers: 89, duration: '15:45', teacher: 'Yuki Tanaka', product: 'Math Intel', isLive: true, startTime: new Date().toISOString() },
   ]
 };
 
@@ -203,3 +209,16 @@ export const STATS = {
     { name: 'Sun', value: 4300 },
   ]
 };
+
+export const MOCK_USERS: UserProfile[] = Array.from({ length: 20 }).map((_, i) => ({
+  id: `USR-${1000 + i}`,
+  name: i % 4 === 0 ? "Yuki Tanaka" : i % 4 === 1 ? "Aryan Mehta" : i % 4 === 2 ? "Marcus Wright" : "Elena K.",
+  email: `user${i}@marketunderworld.com`,
+  role: i % 4 === 0 ? 'TEACHER' : i % 4 === 1 ? 'STUDENT' : i % 4 === 2 ? 'SELLER' : 'STUDENT',
+  region: i % 2 === 0 ? "East Asia & Pacific" : "South Asia",
+  regionId: i % 2 === 0 ? "eap" : "sas",
+  country: i % 2 === 0 ? "Japan" : "India",
+  avatar: `https://picsum.photos/seed/user${i}/100/100`,
+  joinedDate: "Jan 2024",
+  status: "active"
+}));

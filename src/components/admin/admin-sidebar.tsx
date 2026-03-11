@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link"
@@ -18,42 +17,41 @@ import {
   ChevronRight,
   Database,
   Lock,
-  Flag,
-  BarChart3
+  BarChart3,
+  LogOut
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { NexusBadge } from "@/components/ui/nexus-card"
 
 const ADMIN_NAV = [
   {
     group: "OVERVIEW",
     items: [
-      { name: "Dashboard", path: "/admin/super", icon: LayoutDashboard },
-      { name: "Analytics", path: "/admin/super/financial", icon: BarChart3 },
-      { name: "Platform Map", path: "/admin/super/system", icon: Globe },
+      { name: "Global Dashboard", path: "/admin", icon: LayoutDashboard },
+      { name: "Regional Analytics", path: "/admin/analytics", icon: Globe },
+      { name: "Finance Overview", path: "/admin/financial", icon: CreditCard },
     ]
   },
   {
-    group: "USER MANAGEMENT",
+    group: "MANAGEMENT",
     items: [
-      { name: "All Users", path: "/admin/super/users", icon: Users },
-      { name: "Teachers", path: "/admin/super/teachers", icon: GraduationCap },
-      { name: "Moderators", path: "/admin/super/content", icon: ShieldCheck },
+      { name: "User Management", path: "/admin/users", icon: Users },
+      { name: "Teacher Network", path: "/admin/teachers", icon: GraduationCap },
+      { name: "Seller Marketplace", path: "/admin/sellers", icon: ShieldCheck },
+      { name: "Marketplace Listings", path: "/admin/marketplace", icon: ShoppingBag },
     ]
   },
   {
-    group: "MARKETPLACE",
+    group: "MONITORING",
     items: [
-      { name: "Orders", path: "/admin/super/marketplace", icon: ShoppingBag },
-      { name: "VIP Services", path: "/admin/super/marketplace", icon: Lock },
+      { name: "Live Sessions", path: "/admin/sessions", icon: Activity },
+      { name: "Security & Logs", path: "/admin/security", icon: Lock },
+      { name: "System Logs", path: "/admin/logs", icon: Database },
     ]
   },
   {
     group: "SYSTEM",
     items: [
-      { name: "Health", path: "/admin/super/system", icon: Activity },
-      { name: "Logs", path: "/admin/super/security", icon: Database },
-      { name: "Settings", path: "/admin/super/settings", icon: Settings },
+      { name: "Settings", path: "/admin/settings", icon: Settings },
     ]
   }
 ];
@@ -64,7 +62,7 @@ export const AdminSidebar = () => {
   return (
     <div className="flex flex-col h-full bg-[#050508] border-r border-white/5 w-72 fixed left-0 top-0 z-50">
       <div className="p-8 border-b border-white/5">
-        <Link href="/admin/super" className="flex items-center gap-3 mb-8">
+        <Link href="/admin" className="flex items-center gap-3 mb-8">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center text-white shadow-lg">
             <span className="font-bold text-[14px]">NX</span>
           </div>
@@ -75,7 +73,7 @@ export const AdminSidebar = () => {
         </Link>
 
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-          <div className="flex items-center gap-3 mb-1">
+          <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full border-2 border-red-500/20 overflow-hidden">
               <img src="https://picsum.photos/seed/admin/100/100" alt="Admin" />
             </div>
@@ -117,11 +115,11 @@ export const AdminSidebar = () => {
         ))}
       </nav>
 
-      <div className="p-6 mt-auto">
-        <Link href="/admin/super/emergency">
-          <button className="w-full flex items-center justify-center gap-2 p-4 rounded-2xl bg-red-600/10 border border-red-500/20 text-red-500 font-bold text-xs hover:bg-red-600 hover:text-white transition-all group">
-            <AlertOctagon className="w-4 h-4 group-hover:animate-spin-slow" />
-            EMERGENCY CONTROLS
+      <div className="p-6 mt-auto border-t border-white/5">
+        <Link href="/">
+          <button className="w-full flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:text-white hover:bg-white/5 transition-all">
+            <LogOut className="w-4 h-4" />
+            <span className="text-sm font-bold">Terminate Session</span>
           </button>
         </Link>
       </div>

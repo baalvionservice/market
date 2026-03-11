@@ -26,6 +26,7 @@ export interface Teacher {
   isLive: boolean;
   bio?: string;
   tags?: string[];
+  status?: 'active' | 'suspended' | 'pending';
 }
 
 export interface Product {
@@ -45,6 +46,7 @@ export interface Product {
   stock?: number;
   discount?: string;
   originalPrice?: string;
+  status?: 'approved' | 'pending' | 'removed';
 }
 
 export interface Session {
@@ -58,6 +60,7 @@ export interface Session {
   isLive: boolean;
   duration?: string;
   promotedProduct?: string;
+  startTime: string;
 }
 
 export interface UserIdentity {
@@ -83,4 +86,17 @@ export interface SimulationStats {
   totalVolumeEth: string;
   totalRevenueUsdt: string;
   avgOrderValue: string;
+}
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  region: string;
+  regionId: string;
+  country: string;
+  avatar: string;
+  joinedDate: string;
+  status: 'active' | 'suspended';
 }
