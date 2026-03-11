@@ -1,31 +1,34 @@
 import { Product, Restaurant, Flight, Event } from "./types";
 
 export const MARKETPLACE_PRODUCTS: Product[] = Array.from({ length: 100 }).map((_, i) => {
-  const categories = ['Fashion', 'Electronics', 'Books', 'Home', 'Sports', 'Beauty'];
-  const cat = categories[i % categories.length];
+  const departments = ['Electronics', 'Books', 'Home & Kitchen', 'Sports & Fitness', 'Beauty & Health', 'Gaming'];
+  const cat = departments[i % departments.length];
+  const brands = ['Apple', 'Sony', 'Samsung', 'Logitech', 'NEXUS Store', 'Nike', 'Adidas', 'Ninja', 'Dyson'];
+  const brand = brands[i % brands.length];
+  
   const price = (20 + (i * 12.5) % 1500).toFixed(2);
   const crypto = (Number(price) / 2900).toFixed(4);
-  const discount = i % 5 === 0 ? '20% OFF' : i % 8 === 0 ? '40% OFF' : undefined;
+  const discount = i % 5 === 0 ? 'DEAL 🔥' : i % 8 === 0 ? 'BESTSELLER' : undefined;
   
   return {
     id: `m-prod-${i}`,
-    name: `${['NEXUS', 'Aero', 'Vortex', 'Prime', 'Zenith'][i % 5]} ${['Hoodie', 'Watch', 'Sneakers', 'Laptop', 'Journal', 'Serum'][i % 6]}`,
+    name: `${brand} ${['Pro', 'Ultra', 'Elite', 'Max', 'Prime'][i % 5]} ${['Smartphone', 'Headphones', 'Laptop', 'Watch', 'Camera', 'Console'][i % 6]} — Edition ${2024 + (i % 3)}`,
     category: cat,
-    brand: `${['NEXUS Originals', 'Aura', 'TechCore', 'Luxe'][i % 4]}`,
+    brand: brand,
     price: price,
     crypto_price: crypto,
-    image_url: `https://picsum.photos/seed/shop-${i}/600/400`,
-    rating: (4.0 + (i * 0.1) % 1.0).toFixed(1),
+    image_url: `https://picsum.photos/seed/comm-${i}/600/600`,
+    rating: (4.5 + (i * 0.01) % 0.5).toFixed(1),
     reviews: 10 + (i * 23) % 1000,
     stockStatus: i % 10 === 0 ? 'Low Stock' : 'In Stock',
     originalPrice: discount ? (Number(price) * 1.4).toFixed(2) : undefined,
     discount: discount,
     colorOptions: ['#000000', '#3b82f6', '#6C63FF'],
-    sizeOptions: ['XS', 'S', 'M', 'L', 'XL']
+    sizeOptions: ['S', 'M', 'L', 'XL']
   };
 });
 
-export const FLASH_DEALS = MARKETPLACE_PRODUCTS.filter(p => p.discount).slice(0, 6);
+export const FLASH_DEALS = MARKETPLACE_PRODUCTS.filter(p => p.discount === 'DEAL 🔥').slice(0, 8);
 
 export const RESTAURANTS: Restaurant[] = [
   { id: 'res-1', name: 'BurgerNation', banner: 'https://picsum.photos/seed/burger/600/300', logo: '🍔', cuisine: ['Burger', 'American', 'Fast Food'], rating: 4.8, deliveryTime: '20-30 min', minOrder: '8 USDT', offer: '20% OFF first order' },
