@@ -47,5 +47,5 @@ export const NexusBadge = ({ children, variant = 'default', className }: { child
     )}>
       {children}
     </span>
-  )
+  );
 }

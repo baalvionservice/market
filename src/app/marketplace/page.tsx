@@ -2,9 +2,10 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { NexusCard, NexusBadge } from "@/components/ui/nexus-card";
 import { NexusButton } from "@/components/ui/nexus-button";
-import { Search, Filter, ShoppingBag, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { Search, ShoppingBag, ArrowRight } from "lucide-react";
 import { MARKETPLACE_LISTINGS } from "@/lib/api-mock";
+
+const INPUT_CLASSES = "pl-11 h-12 w-full bg-transparent border-none text-[15px] focus:outline-none focus:ring-0 text-white placeholder:text-[hsl(var(--text-ghost))] mono";
 
 export default async function MarketplacePage() {
   const listings = MARKETPLACE_LISTINGS;
@@ -26,13 +27,12 @@ export default async function MarketplacePage() {
           </p>
         </header>
 
-        {/* Filter Bar */}
         <div className="flex flex-col md:flex-row items-center gap-4 mb-12 py-4 border-y border-[hsl(var(--bg-border))] bg-black/20">
           <div className="relative flex-1 group w-full">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(var(--text-muted))]" />
             <input 
               placeholder="Search intelligence nodes..." 
-              className="pl-11 h-12 w-full bg-transparent border-none text-[15px] focus:outline-none focus:ring-0 text-white placeholder:text-[hsl(var(--text-ghost))] mono"
+              className={INPUT_CLASSES}
             />
           </div>
           <div className="h-8 w-px bg-[hsl(var(--bg-border))] hidden md:block" />
@@ -42,9 +42,8 @@ export default async function MarketplacePage() {
           </div>
         </div>
 
-        {/* Listings Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {listings.map((item, i) => (
+          {listings.map((item) => (
             <NexusCard key={item.id} className="flex flex-col h-full group p-0 overflow-hidden">
               <div className="p-8 space-y-6">
                 <div className="flex items-center justify-between">
@@ -52,9 +51,7 @@ export default async function MarketplacePage() {
                   <span className="mono font-bold text-[hsl(var(--green-neon))]">{item.price || 'NEGOTIABLE'}</span>
                 </div>
                 <h2 className="text-2xl font-bold text-white group-hover:text-[hsl(var(--green-neon))] transition-colors">{item.title}</h2>
-                <p className="text-sm text-[hsl(var(--text-secondary))] leading-relaxed flex-1">
-                  {item.description}
-                </p>
+                <p className="text-sm text-[hsl(var(--text-secondary))] leading-relaxed flex-1">{item.description}</p>
                 <div className="flex items-center justify-between pt-6 border-t border-[hsl(var(--bg-border))]">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-bold text-[hsl(var(--text-muted))] uppercase tracking-widest">USER ROLE</span>

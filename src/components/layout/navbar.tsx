@@ -2,8 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AppButton } from "../ui/app-button"
-import { Search, Menu, Wallet } from "lucide-react"
+import { Search, Menu } from "lucide-react"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { motion, AnimatePresence } from "framer-motion"
@@ -65,10 +64,7 @@ export const Navbar = () => {
             <img src="https://picsum.photos/seed/aryan/100/100" className="w-full h-full object-cover" alt="Profile" />
           </div>
 
-          <button 
-            className="md:hidden p-2 text-[hsl(var(--text-muted))] hover:text-white"
-            onClick={() => setIsMobileMenuOpen(true)}
-          >
+          <button className="md:hidden p-2 text-[hsl(var(--text-muted))] hover:text-white" onClick={() => setIsMobileMenuOpen(true)}>
             <Menu className="w-6 h-6" />
           </button>
         </div>
@@ -92,25 +88,19 @@ export const Navbar = () => {
 
             <div className="flex flex-col gap-8">
               {NAV_ITEMS.map((item) => (
-                <Link 
-                  key={item.name} 
-                  href={item.path} 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-4xl font-bold text-white hover:text-[hsl(var(--green-neon))] transition-colors"
-                >
+                <Link key={item.name} href={item.path} onClick={() => setIsMobileMenuOpen(false)} className="text-4xl font-bold text-white hover:text-[hsl(var(--green-neon))] transition-colors">
                   {item.name}
                 </Link>
               ))}
               <div className="h-px bg-[hsl(var(--bg-border))] my-4" />
-              <Link href="/student/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold text-[hsl(var(--text-secondary))]">My Account</Link>
               <Link href="/onboarding" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-bold text-[hsl(var(--green-neon))]">Sign Out</Link>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </nav>
-  )
-}
+  );
+};
 
 function LogoIcon({ className }: { className?: string }) {
   return (
@@ -120,5 +110,5 @@ function LogoIcon({ className }: { className?: string }) {
       <rect x="25" y="75" width="10" height="15" rx="2" fill="#A0A0A0" />
       <rect x="65" y="75" width="10" height="15" rx="2" fill="#A0A0A0" />
     </svg>
-  )
+  );
 }
