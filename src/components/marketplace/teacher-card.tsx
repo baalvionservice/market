@@ -33,7 +33,7 @@ export const TeacherCard = ({ teacher, index }: TeacherCardProps) => {
             {teacher.isLive && (
               <Badge variant="live" className="animate-pulse shadow-lg shadow-red-500/20">LIVE</Badge>
             )}
-            <Badge variant="info" className="bg-brand-void/80 border-white/10 text-[8px]">{teacher.region.toUpperCase()}</Badge>
+            <Badge variant="info" className="bg-brand-void/80 border-white/10 text-[8px]">{teacher.regionId?.toUpperCase() || 'GLOBAL'}</Badge>
           </div>
 
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
@@ -63,11 +63,11 @@ export const TeacherCard = ({ teacher, index }: TeacherCardProps) => {
             </div>
 
             <p className="text-xs text-gray-500 leading-relaxed line-clamp-2 font-medium italic">
-              "{teacher.bio}"
+              "{teacher.bio || 'Expert educator specialized in high-performance learning protocols.'}"
             </p>
 
             <div className="flex flex-wrap gap-2">
-              {teacher.subjects.map((s: string) => (
+              {teacher.subjects?.map((s: string) => (
                 <span key={s} className="text-[9px] font-bold px-2 py-1 rounded bg-white/5 text-gray-400 border border-white/5 uppercase tracking-tighter">
                   {s}
                 </span>
@@ -80,7 +80,7 @@ export const TeacherCard = ({ teacher, index }: TeacherCardProps) => {
               <div>
                 <div className="text-[9px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Standard Rate</div>
                 <div className="text-2xl font-bold text-white font-mono">
-                  {teacher.pricePerHour} <span className="text-xs text-brand-green">USDT/HR</span>
+                  {teacher.price_per_hour || teacher.pricePerHour} <span className="text-xs text-brand-green">USDT/HR</span>
                 </div>
               </div>
               <div className="text-right">

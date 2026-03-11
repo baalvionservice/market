@@ -18,7 +18,7 @@ const MOCK_TEACHERS = Array.from({ length: 24 }).map((_, i) => ({
   subjects: i % 2 === 0 ? ["Chemistry", "Lab Protocol"] : ["Calculus", "Physics"],
   languages: ["English", "Hindi", "Japanese"],
   rating: 4.9,
-  pricePerHour: 25 + (i * 5),
+  price_per_hour: 25 + (i * 5),
   experienceYears: 8 + (i % 5),
   isLive: i % 3 === 0,
   isVerified: true,
@@ -31,15 +31,26 @@ export async function GET(request: Request) {
   const country = searchParams.get('country');
   const region = searchParams.get('region');
   const subject = searchParams.get('subject');
+  const query = searchParams.get('q');
 
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 600));
 
   let filtered = [...MOCK_TEACHERS];
 
-  if (country) filtered = filtered.filter(t => t.countryId === country);
-  if (region) filtered = filtered.filter(t => t.regionId === region);
-  if (subject) filtered = filtered.filter(t => t.subjects.includes(subject));
+  if (country && country !== 'all') filtered = filtered.filter(t => t.countryId === country);
+  if (region && region !== 'all') filtered = filtered.filter(t => t.regionId === region);
+  if (subject && subject !== 'all') filtered = filtered.filter(t => t.subjects.includes(subject));
+  
+  if (query) {
+    const q = query.toLowerCase();
+    filtered = filtered.filter(t => 
+      t.name.toLowerCase().includes(q) || 
+      t.subjects.some(s => s.toLowerCase().includes(q)) ||
+      t.city.toLowerCase().includes(q) ||
+      t.countryId.toLowerCase().includes(q)
+    );
+  }
 
   return NextResponse.json({
     success: true,

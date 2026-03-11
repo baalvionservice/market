@@ -24,6 +24,19 @@ export const FilterSidebar = ({ onFilterChange }: FilterSidebarProps) => {
   const states = selectedCountry !== 'all' ? STATES[selectedCountry] || [] : [];
   const cities = selectedState !== 'all' ? CITIES[selectedState] || [] : [];
 
+  const handleApply = () => {
+    onFilterChange({
+      region: selectedRegion,
+      country: selectedCountry,
+      state: selectedState,
+      city: selectedCity,
+      rating,
+      maxPrice: priceRange,
+      isLive,
+      isVerified
+    });
+  };
+
   return (
     <div className="w-72 shrink-0 space-y-10">
       <div className="flex items-center gap-2 text-brand-green font-bold text-xs uppercase tracking-widest px-2">
@@ -119,20 +132,12 @@ export const FilterSidebar = ({ onFilterChange }: FilterSidebarProps) => {
           </div>
         </section>
 
-        {/* Experience Level */}
-        <section className="space-y-4">
-          <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest pl-2">Operator Level</label>
-          <div className="grid grid-cols-2 gap-2">
-            {['Junior', 'Intermediate', 'Senior', 'Master'].map(lvl => (
-              <button 
-                key={lvl}
-                className="py-2.5 rounded-xl border border-white/5 bg-white/[0.02] text-[10px] font-bold text-gray-500 hover:border-brand-green/30 hover:text-white transition-all uppercase tracking-widest"
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
-        </section>
+        <button 
+          onClick={handleApply}
+          className="w-full h-12 nexus-gradient-bg text-black font-bold uppercase tracking-widest text-[11px] rounded-xl shadow-xl hover:scale-[1.02] transition-all"
+        >
+          Initialize Filters
+        </button>
       </div>
     </div>
   );
