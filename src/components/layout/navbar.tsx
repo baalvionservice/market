@@ -11,6 +11,7 @@ import { useIdentity } from '@/context/identity-context';
 const NAV_ITEMS = [
   { name: 'Marketplace', path: '/marketplace' },
   { name: 'Live Sessions', path: '/live-sessions' },
+  { name: 'Forum', path: '/forum' },
   { name: 'About', path: '/about' },
 ];
 
@@ -51,7 +52,7 @@ export const Navbar = () => {
               {item.name}
             </Link>
           ))}
-          <Link href="/admin-demo-access" className="px-4 py-2 text-[12px] font-bold uppercase tracking-widest text-semantic-warning hover:text-white">
+          <Link href="/demo-access" className="px-4 py-2 text-[12px] font-bold uppercase tracking-widest text-semantic-warning hover:text-white">
             Demo Access
           </Link>
         </div>
@@ -74,12 +75,6 @@ export const Navbar = () => {
             </button>
           </Link>
           
-          <Link href="/auth/signup">
-            <button className="px-4 py-1.5 rounded bg-brand-green text-black text-[11px] font-bold uppercase tracking-widest hover:bg-brand-green/90 transition-all">
-              Sign Up
-            </button>
-          </Link>
-
           <button className="md:hidden p-2 text-text-muted" onClick={() => setIsMobileOpen(true)}>
             <Menu className="w-6 h-6" />
           </button>
@@ -104,7 +99,7 @@ export const Navbar = () => {
                   {item.name}
                 </Link>
               ))}
-              <Link href="/admin-demo-access" onClick={() => setIsMobileOpen(false)} className="text-3xl font-bold uppercase italic text-semantic-warning">
+              <Link href="/demo-access" onClick={() => setIsMobileOpen(false)} className="text-3xl font-bold uppercase italic text-semantic-warning">
                 Demo Access
               </Link>
             </div>

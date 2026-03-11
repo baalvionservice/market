@@ -22,8 +22,7 @@ export const Footer = () => {
             <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase tracking-widest">
               <li><Link href="/marketplace" className="hover:text-[#39FF14]">Marketplace</Link></li>
               <li><Link href="/live-sessions" className="hover:text-[#39FF14]">Live Streams</Link></li>
-              <li><Link href="/about" className="hover:text-[#39FF14]">About Intel</Link></li>
-              <li><Link href="/contact" className="hover:text-[#39FF14]">Secure Link</Link></li>
+              <li><Link href="/forum" className="hover:text-[#39FF14]">Forum Hub</Link></li>
             </ul>
           </div>
 
@@ -31,13 +30,12 @@ export const Footer = () => {
             <h4 className="text-[10px] font-bold text-semantic-warning uppercase tracking-[0.2em] mb-8">Access Control</h4>
             <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase tracking-widest">
               <li>
-                <Link href="/admin-demo-access" className="flex items-center gap-2 text-semantic-warning hover:text-white transition-colors">
+                <Link href="/demo-access" className="flex items-center gap-2 text-semantic-warning hover:text-white transition-colors">
                   <ShieldAlert className="w-3.5 h-3.5" />
-                  Admin Panel Access
+                  Demo Panel Access
                 </Link>
               </li>
               <li><Link href="/auth/signin" className="hover:text-white">Operator Sign In</Link></li>
-              <li><Link href="/auth/signup" className="hover:text-white">New Node Request</Link></li>
             </ul>
           </div>
         </div>

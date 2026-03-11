@@ -102,7 +102,7 @@ export default function SignInPage() {
           </form>
 
           <div className="pt-6 border-t border-brand-border text-center">
-            <Link href="/admin-demo-access" className="flex items-center justify-center gap-2 text-[10px] font-bold text-semantic-warning uppercase tracking-widest hover:underline">
+            <Link href="/demo-access" className="flex items-center justify-center gap-2 text-[10px] font-bold text-semantic-warning uppercase tracking-widest hover:underline">
               <ShieldAlert className="w-3.5 h-3.5" />
               Access Demo Credentials
             </Link>

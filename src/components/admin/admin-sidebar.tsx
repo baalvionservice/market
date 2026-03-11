@@ -9,15 +9,12 @@ import {
   Globe, 
   ShoppingBag, 
   CreditCard, 
-  MessageSquare, 
   ShieldCheck, 
   Settings, 
   Activity, 
-  AlertOctagon,
-  ChevronRight,
   Database,
   Lock,
-  BarChart3,
+  ChevronRight,
   LogOut
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -28,30 +25,22 @@ const ADMIN_NAV = [
     items: [
       { name: "Global Dashboard", path: "/admin", icon: LayoutDashboard },
       { name: "Regional Analytics", path: "/admin/analytics", icon: Globe },
-      { name: "Finance Overview", path: "/admin/financial", icon: CreditCard },
     ]
   },
   {
     group: "MANAGEMENT",
     items: [
-      { name: "User Management", path: "/admin/users", icon: Users },
+      { name: "User Registry", path: "/admin/users", icon: Users },
       { name: "Teacher Network", path: "/admin/teachers", icon: GraduationCap },
       { name: "Seller Marketplace", path: "/admin/sellers", icon: ShieldCheck },
-      { name: "Marketplace Listings", path: "/admin/marketplace", icon: ShoppingBag },
+      { name: "Listing oversight", path: "/admin/marketplace", icon: ShoppingBag },
     ]
   },
   {
     group: "MONITORING",
     items: [
-      { name: "Live Sessions", path: "/admin/sessions", icon: Activity },
-      { name: "Security & Logs", path: "/admin/security", icon: Lock },
+      { name: "Security Node", path: "/admin/security", icon: Lock },
       { name: "System Logs", path: "/admin/logs", icon: Database },
-    ]
-  },
-  {
-    group: "SYSTEM",
-    items: [
-      { name: "Settings", path: "/admin/settings", icon: Settings },
     ]
   }
 ];
@@ -63,7 +52,7 @@ export const AdminSidebar = () => {
     <div className="flex flex-col h-full bg-[#050508] border-r border-white/5 w-72 fixed left-0 top-0 z-50">
       <div className="p-8 border-b border-white/5">
         <Link href="/admin" className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 flex items-center justify-center text-white shadow-lg">
+          <div className="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center text-black shadow-lg">
             <span className="font-bold text-[14px]">NX</span>
           </div>
           <div>
@@ -71,20 +60,6 @@ export const AdminSidebar = () => {
             <span className="text-[10px] font-bold text-red-500 uppercase tracking-widest">Super Admin</span>
           </div>
         </Link>
-
-        <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full border-2 border-red-500/20 overflow-hidden">
-              <img src="https://picsum.photos/seed/admin/100/100" alt="Admin" />
-            </div>
-            <div>
-              <div className="text-xs font-bold text-white">Super_Admin_01</div>
-              <div className="text-[9px] text-gray-500 font-bold uppercase tracking-widest flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" /> Global Node
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-6 space-y-10 no-scrollbar">

@@ -9,10 +9,8 @@ import {
   CreditCard, 
   Store, 
   MessageSquare, 
-  Settings, 
   ChevronRight,
   TrendingUp,
-  Plus,
   Activity,
   Zap,
   Tag,
@@ -24,30 +22,21 @@ const TEACHER_NAV = [
   {
     group: "OPERATIONS",
     items: [
-      { name: "Operator Overview", path: "/teacher-dashboard", icon: LayoutDashboard },
+      { name: "Overview", path: "/teacher-dashboard", icon: LayoutDashboard },
       { name: "Live Sessions", path: "/teacher-dashboard/sessions", icon: Activity },
-      { name: "Student Network", path: "/teacher-dashboard/students", icon: Users },
+      { name: "Student List", path: "/teacher-dashboard/students", icon: Users },
     ]
   },
   {
     group: "ASSETS",
     items: [
-      { name: "Marketplace Intel", path: "/teacher-dashboard/products", icon: Store },
-      { name: "Discount Protocols", path: "/teacher-dashboard/discounts", icon: Tag },
+      { name: "Promote Products", path: "/teacher-dashboard/products", icon: Store },
     ]
   },
   {
     group: "PERFORMANCE",
     items: [
-      { name: "Revenue Metrics", path: "/teacher-dashboard/analytics", icon: TrendingUp },
-      { name: "Payout Status", path: "/teacher-dashboard/wallet", icon: CreditCard },
-    ]
-  },
-  {
-    group: "COMMUNICATION",
-    items: [
-      { name: "Encrypted Comms", path: "/teacher-dashboard/messages", icon: MessageSquare },
-      { name: "Settings", path: "/teacher-dashboard/settings", icon: Settings },
+      { name: "Revenue Metrics", path: "/teacher-dashboard/revenue", icon: CreditCard },
     ]
   }
 ];
@@ -66,11 +55,6 @@ export const TeacherSidebar = () => {
             <h3 className="font-bold text-white leading-none">Priya Sharma</h3>
             <span className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Operator Node</span>
           </div>
-        </div>
-        
-        <div className="p-4 rounded-2xl bg-orange-500/5 border border-orange-500/10">
-          <div className="text-[9px] font-bold text-orange-400 uppercase mb-1">Total Volume</div>
-          <div className="font-bold text-lg text-white">12.4 ETH</div>
         </div>
       </div>
 
@@ -102,11 +86,11 @@ export const TeacherSidebar = () => {
         ))}
       </nav>
 
-      <div className="p-6 border-t border-white/5">
+      <div className="p-6 mt-auto border-t border-white/5">
         <Link href="/">
           <button className="w-full flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:text-white hover:bg-white/5 transition-all">
             <LogOut className="w-4 h-4" />
-            <span className="text-sm font-bold">Terminate Session</span>
+            <span className="text-sm font-bold">Sign Out</span>
           </button>
         </Link>
       </div>
