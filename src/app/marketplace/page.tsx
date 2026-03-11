@@ -138,7 +138,7 @@ export default function MarketplaceHub() {
                   <div className="md:w-1/3 bg-brand-void relative min-h-[200px]">
                     <div className="absolute inset-0 bg-gradient-to-br from-brand-green/10 to-transparent" />
                     <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                      <item.seller.isVerified ? <ShieldCheck className="w-24 h-24 text-brand-green" /> : <Globe className="w-24 h-24" />
+                      {item.seller.isVerified ? <ShieldCheck className="w-24 h-24 text-brand-green" /> : <Globe className="w-24 h-24" />}
                     </div>
                     <div className="absolute top-4 left-4">
                       <Badge variant={item.deliveryType === 'Physical' ? 'warning' : 'success'} className="font-mono text-[8px]">
@@ -149,7 +149,7 @@ export default function MarketplaceHub() {
                   <div className="flex-1 p-8 space-y-6">
                     <div className="flex justify-between items-start">
                       <div>
-                        <div className="text-[10px] font-bold text-brand-green uppercase tracking-widest mb-1 font-mono">{item.category}</div>
+                        <div className="text-[10px] font-bold text-brand-green uppercase font-mono">{item.category}</div>
                         <h3 className="text-2xl font-bold text-white group-hover:text-brand-green transition-colors">{item.title}</h3>
                       </div>
                       <div className="text-right">
