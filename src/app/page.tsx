@@ -1,194 +1,159 @@
 import { Navbar } from "@/components/layout/navbar";
 import { NexusButton } from "@/components/ui/nexus-button";
-import { NexusCard } from "@/components/ui/nexus-card";
-import { Globe, TrendingUp, Shield, Zap, ChevronRight } from "lucide-react";
+import { NexusCard, NexusBadge } from "@/components/ui/nexus-card";
+import { Globe, TrendingUp, Shield, Zap, ChevronRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { REGIONS, MARKETPLACE_LISTINGS, FORUM_THREADS } from "@/lib/api-mock";
 
-async function getData() {
-  return {
-    regions: REGIONS,
-    listings: MARKETPLACE_LISTINGS,
-    threads: FORUM_THREADS
-  };
-}
-
 export default async function HomePage() {
-  const { regions, listings, threads } = await getData();
-
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <Navbar />
       
       {/* Hero Section */}
       <section className="relative pt-40 pb-20 px-6 flex flex-col items-center justify-center text-center overflow-hidden">
-        <div className="absolute inset-0 cyber-grid opacity-20 pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-        
-        <div className="relative z-10 max-w-4xl space-y-8">
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-none uppercase text-white">
-            Market <span className="nexus-gradient-text italic">Underworld</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground font-medium max-w-2xl mx-auto">
-            The exclusive digital intelligence hub where global markets, professionals, and elite ideas connect.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link href="/marketplace">
-              <NexusButton size="lg" className="w-full sm:w-auto">Explore Marketplace</NexusButton>
-            </Link>
-            <Link href="/forums">
-              <NexusButton variant="outline" size="lg" className="w-full sm:w-auto">Enter Forum</NexusButton>
-            </Link>
-          </div>
+        <div className="relative z-10 max-w-5xl space-y-8">
+          <MotionWrapper>
+            <h1 className="hero-text mb-6">
+              Market Underworld
+            </h1>
+            <p className="sub-text mx-auto mb-10">
+              A global network for market knowledge, discussions, and opportunities.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <Link href="/marketplace">
+                <NexusButton size="lg" variant="secondary">Explore Marketplace</NexusButton>
+              </Link>
+              <Link href="/forums">
+                <NexusButton variant="outline" size="lg">Enter Forums</NexusButton>
+              </Link>
+            </div>
+          </MotionWrapper>
         </div>
       </section>
 
-      <main className="container max-w-7xl mx-auto px-6 py-20 space-y-32">
-        {/* Platform Overview */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            { icon: Shield, title: 'Secure Protocol', desc: 'All communications are handled through encrypted market channels.' },
-            { icon: Zap, title: 'Instant Liquidity', desc: 'Accelerate trade opportunities with pre-vetted professional nodes.' },
-            { icon: Globe, title: 'Global Reach', desc: 'Access localized intelligence across 7 major world regions.' }
-          ].map((item, i) => (
-            <NexusCard key={item.title} delay={i * 0.1}>
-              <div className="p-3 w-fit rounded-xl bg-primary/10 mb-6">
-                <item.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-            </NexusCard>
-          ))}
+      <main className="container max-w-7xl mx-auto px-6">
+        {/* Overview */}
+        <section className="section-padding border-t border-black/[0.05]">
+          <div className="max-w-3xl">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">The definitive intelligence hub.</h2>
+            <p className="text-xl text-gray-500 leading-relaxed">
+              Market Underworld is a hidden network where developers, professionals, and thinkers exchange real market insights and knowledge. Every node in our network is vetted for quality and impact.
+            </p>
+          </div>
         </section>
 
-        {/* Regions */}
-        <section className="space-y-12">
-          <div className="flex items-end justify-between">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tight uppercase text-white">Global Regions</h2>
-              <p className="text-muted-foreground">Select a node to view localized market intelligence.</p>
-            </div>
+        {/* Global Regions */}
+        <section className="section-padding border-t border-black/[0.05]">
+          <div className="flex items-end justify-between mb-12">
+            <h2 className="text-3xl font-bold tracking-tight">Global Regions</h2>
+            <Link href="/forums" className="text-primary font-semibold flex items-center gap-1 group">
+              Browse All <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {regions.map((reg, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {REGIONS.map((reg, i) => (
               <Link key={reg.id} href={`/forums/${reg.id}`}>
-                <NexusCard className="h-full hover:bg-primary/5 transition-colors cursor-pointer group">
-                  <div className="text-4xl mb-4 group-hover:scale-110 transition-transform inline-block">
-                    {reg.icon}
-                  </div>
-                  <h3 className="text-lg font-bold mb-2 text-white">{reg.name}</h3>
-                  <p className="text-xs text-muted-foreground">{reg.description}</p>
-                </NexusCard>
+                <div className="apple-card p-8 rounded-3xl group cursor-pointer h-full">
+                  <div className="text-4xl mb-6">{reg.icon}</div>
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{reg.name}</h3>
+                  <p className="text-sm text-gray-500 leading-relaxed">{reg.description}</p>
+                </div>
               </Link>
             ))}
           </div>
         </section>
 
         {/* Marketplace Highlights */}
-        <section className="space-y-12">
-          <div className="flex items-end justify-between">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tight uppercase text-white">Market Highlights</h2>
-              <p className="text-muted-foreground">Active listings from professional exchange nodes.</p>
-            </div>
-            <Link href="/marketplace" className="text-primary hover:underline flex items-center gap-1 font-bold">
-              View All <ChevronRight className="w-4 h-4" />
+        <section className="section-padding border-t border-black/[0.05]">
+          <div className="flex items-end justify-between mb-12">
+            <h2 className="text-3xl font-bold tracking-tight text-black">Marketplace Highlights</h2>
+            <Link href="/marketplace" className="text-primary font-semibold flex items-center gap-1 group">
+              View Marketplace <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {listings.map((item, i) => (
-              <NexusCard key={item.id} className="flex flex-col h-full">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="text-[10px] font-bold uppercase bg-primary/10 text-primary px-2 py-1 rounded">
-                    {item.category}
-                  </span>
-                  <span className="text-[10px] font-bold uppercase bg-muted text-muted-foreground px-2 py-1 rounded">
-                    {item.userType}
-                  </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {MARKETPLACE_LISTINGS.slice(0, 3).map((item, i) => (
+              <NexusCard key={item.id} className="flex flex-col h-full border-none bg-gray-50">
+                <div className="flex items-center gap-2 mb-6">
+                  <NexusBadge variant="info">{item.category}</NexusBadge>
+                  <NexusBadge>{item.userType}</NexusBadge>
                 </div>
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors text-white">{item.title}</h3>
-                <p className="text-sm text-muted-foreground mb-6 flex-1">{item.description}</p>
-                <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
-                  <span className="font-bold text-accent">{item.price || 'Contact'}</span>
-                  <span className="text-[10px] text-muted-foreground">{item.region}</span>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-sm text-gray-500 mb-8 flex-1">{item.description}</p>
+                <div className="flex items-center justify-between mt-auto pt-6 border-t border-black/[0.05]">
+                  <span className="font-bold text-primary">{item.price || 'Contact'}</span>
+                  <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{item.region}</span>
                 </div>
               </NexusCard>
             ))}
           </div>
         </section>
 
-        {/* Trending Discussions */}
-        <section className="space-y-12">
-          <div className="flex items-end justify-between">
-            <div className="space-y-2">
-              <h2 className="text-3xl font-bold tracking-tight uppercase text-white">Trending Intel</h2>
-              <p className="text-muted-foreground">High-engagement threads from the discussion network.</p>
-            </div>
-          </div>
+        {/* Trending */}
+        <section className="section-padding border-t border-black/[0.05]">
+          <h2 className="text-3xl font-bold mb-12">Forum Discussions</h2>
           <div className="space-y-4">
-            {threads.map((thread, i) => (
-              <NexusCard key={thread.id} className="p-4 flex items-center justify-between group hover:bg-white/[0.02]">
-                <div className="flex items-center gap-6 text-white">
-                  <div className="hidden sm:flex flex-col items-center justify-center p-3 rounded-xl bg-muted group-hover:bg-primary/10 transition-colors">
-                    <TrendingUp className="w-5 h-5 text-muted-foreground group-hover:text-primary" />
+            {FORUM_THREADS.map((thread, i) => (
+              <div key={thread.id} className="apple-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-2xl group">
+                <div className="flex items-center gap-6">
+                  <div className="hidden sm:flex items-center justify-center w-12 h-12 rounded-full bg-gray-50 text-gray-400 group-hover:bg-primary/5 group-hover:text-primary transition-colors">
+                    <TrendingUp className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold mb-1 group-hover:text-primary transition-colors">{thread.title}</h3>
-                    <div className="flex items-center gap-3 text-[10px] font-bold uppercase text-muted-foreground tracking-wider">
+                    <h3 className="font-bold mb-1 group-hover:text-primary transition-colors text-lg">{thread.title}</h3>
+                    <div className="flex items-center gap-3 text-[10px] font-bold uppercase text-gray-400 tracking-wider">
                       <span>{thread.country}</span>
-                      <span className="w-1 h-1 bg-border rounded-full" />
+                      <span className="w-1 h-1 bg-gray-200 rounded-full" />
                       <span>{thread.authorRole}</span>
-                      <span className="w-1 h-1 bg-border rounded-full" />
+                      <span className="w-1 h-1 bg-gray-200 rounded-full" />
                       <span>{thread.timestamp}</span>
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-8">
-                  <div className="text-right hidden sm:block">
-                    <p className="text-lg font-bold leading-none text-white">{thread.replies}</p>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase">Replies</p>
+                <div className="flex items-center gap-8 border-t md:border-t-0 pt-4 md:pt-0">
+                  <div className="text-right">
+                    <p className="text-lg font-bold leading-none">{thread.replies}</p>
+                    <p className="text-[10px] font-bold text-gray-400 uppercase">Replies</p>
                   </div>
-                  <div className="text-right hidden sm:block">
-                    <p className="text-lg font-bold leading-none text-white">{thread.views}</p>
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase">Views</p>
+                  <div className="text-right">
+                    <p className="text-lg font-bold leading-none">{thread.views}</p>
+                    <p className="text-[10px] font-bold text-gray-400 uppercase">Views</p>
                   </div>
-                  <NexusButton variant="outline" size="sm">Enter Thread</NexusButton>
+                  <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-primary transition-all" />
                 </div>
-              </NexusCard>
+              </div>
             ))}
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/5 py-20 bg-card/30">
+      <footer className="bg-gray-50 border-t border-black/[0.05] py-20 mt-20">
         <div className="container max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="space-y-6">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg nexus-gradient-bg flex items-center justify-center text-white font-bold">MU</div>
-              <span className="font-bold text-lg tracking-tight uppercase text-white">Market Underworld</span>
-            </Link>
-            <p className="text-sm text-muted-foreground">The global intelligence exchange for serious professionals and ideas.</p>
+            <span className="font-bold text-xl tracking-tighter text-black uppercase">Market Underworld</span>
+            <p className="text-sm text-gray-500 leading-relaxed">The global intelligence exchange for serious professionals and ideas.</p>
           </div>
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-primary">Network</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><Link href="/marketplace" className="hover:text-white transition-colors">Marketplace</Link></li>
-              <li><Link href="/forums" className="hover:text-white transition-colors">Forums</Link></li>
-              <li><Link href="/premium" className="hover:text-white transition-colors">Elite Node</Link></li>
+            <h4 className="font-bold uppercase tracking-widest text-[10px] mb-6 text-black">Network</h4>
+            <ul className="space-y-4 text-sm text-gray-500">
+              <li><Link href="/marketplace" className="hover:text-primary transition-colors">Marketplace</Link></li>
+              <li><Link href="/forums" className="hover:text-primary transition-colors">Forums</Link></li>
+              <li><Link href="/premium" className="hover:text-primary transition-colors">Premium</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-primary">Intelligence</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground">
-              <li><Link href="/forums/eca" className="hover:text-white transition-colors">Europe Node</Link></li>
-              <li><Link href="/forums/na" className="hover:text-white transition-colors">America Node</Link></li>
-              <li><Link href="/forums/sa" className="hover:text-white transition-colors">South Asia Node</Link></li>
+            <h4 className="font-bold uppercase tracking-widest text-[10px] mb-6 text-black">Regions</h4>
+            <ul className="space-y-4 text-sm text-gray-500">
+              <li><Link href="#" className="hover:text-primary transition-colors">Europe Node</Link></li>
+              <li><Link href="#" className="hover:text-primary transition-colors">America Node</Link></li>
+              <li><Link href="#" className="hover:text-primary transition-colors">South Asia Node</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-6 text-primary">Status</h4>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <h4 className="font-bold uppercase tracking-widest text-[10px] mb-6 text-black">Status</h4>
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <span className="w-2 h-2 rounded-full bg-green-500" />
               All Nodes Operational
             </div>
           </div>
@@ -196,4 +161,8 @@ export default async function HomePage() {
       </footer>
     </div>
   );
+}
+
+function MotionWrapper({ children }: { children: React.ReactNode }) {
+  return <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">{children}</div>;
 }

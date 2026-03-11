@@ -16,14 +16,34 @@ export const NexusCard = ({ children, className, delay = 0 }: NexusCardProps) =>
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
+      transition={{ duration: 0.6, delay, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
-        "rounded-2xl bg-card border border-white/5 p-6 hover:border-primary/30 transition-all group relative overflow-hidden",
+        "rounded-3xl apple-card p-8",
         className
       )}
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
       {children}
     </motion.div>
   );
 };
+
+export const NexusBadge = ({ children, variant = 'default', className }: { children: React.ReactNode, variant?: string, className?: string }) => {
+  const variants: Record<string, string> = {
+    default: "bg-gray-100 text-gray-600",
+    info: "bg-blue-50 text-blue-600",
+    success: "bg-green-50 text-green-600",
+    warning: "bg-orange-50 text-orange-600",
+    vip: "bg-black text-white",
+    live: "bg-red-50 text-red-600",
+  }
+
+  return (
+    <span className={cn(
+      "px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
+      variants[variant] || variants.default,
+      className
+    )}>
+      {children}
+    </span>
+  )
+}

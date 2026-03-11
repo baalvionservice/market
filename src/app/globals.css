@@ -4,26 +4,48 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 6%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 244 100% 67%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 240 10% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 10% 15%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 188 100% 50%;
-    --accent-foreground: 240 5.9% 10%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 9%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 10% 15%;
-    --input: 240 10% 15%;
-    --ring: 244 100% 67%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 221 83% 53%;
     --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 221 83% 53%;
   }
 }
 
@@ -32,36 +54,27 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
-.nexus-gradient-bg {
-  background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
-}
-
-.nexus-gradient-text {
-  @apply bg-clip-text text-transparent nexus-gradient-bg;
-}
-
 .nexus-glass {
-  @apply bg-card/60 backdrop-blur-xl border border-white/5;
+  @apply bg-white/80 backdrop-blur-xl border-b border-black/[0.05];
 }
 
-.cyber-grid {
-  background-image: 
-    linear-gradient(to right, rgba(108, 99, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(108, 99, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+.apple-card {
+  @apply bg-white border border-black/[0.05] shadow-sm transition-all duration-300 hover:shadow-md;
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+.section-padding {
+  @apply py-20 md:py-32;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+.hero-text {
+  @apply text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-black;
+}
+
+.sub-text {
+  @apply text-xl md:text-2xl text-gray-500 font-medium max-w-2xl leading-relaxed;
 }

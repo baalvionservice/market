@@ -9,43 +9,38 @@ export default async function PremiumPage() {
   const plans = PREMIUM_PLANS;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <Navbar />
       
-      <main className="container max-w-7xl mx-auto px-6 pt-40 pb-20 relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] nexus-gradient-bg opacity-[0.03] blur-[150px] -z-10" />
-        
+      <main className="container max-w-7xl mx-auto px-6 pt-40 pb-20">
         <header className="text-center max-w-3xl mx-auto space-y-6 mb-24">
-          <h1 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-tight text-white">
-            Elevate Your <span className="nexus-gradient-text italic">Position</span>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-black">
+            Elite Access
           </h1>
-          <p className="text-xl text-muted-foreground">Access elite intelligence channels, priority market visibility, and dedicated professional nodes.</p>
+          <p className="text-xl text-gray-500 font-medium leading-relaxed">
+            Access specialized intelligence channels, priority visibility, and dedicated professional nodes within the network.
+          </p>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
           {plans.map((plan, i) => (
-            <NexusCard 
+            <div 
               key={plan.id} 
               className={cn(
-                "p-10 flex flex-col h-full relative",
-                plan.recommended && "border-primary/50 shadow-2xl shadow-primary/10 ring-1 ring-primary/20 scale-[1.05]"
+                "apple-card rounded-3xl p-12 flex flex-col h-full",
+                plan.recommended ? "border-primary/20 ring-1 ring-primary/10 shadow-lg" : "border-none bg-gray-50"
               )}
             >
-              {plan.recommended && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white">
-                  Recommended Configuration
-                </div>
-              )}
-              <div className="space-y-2 mb-10">
-                <h3 className="text-2xl font-bold uppercase italic text-white">{plan.name}</h3>
+              <div className="mb-10">
+                <h3 className="text-2xl font-bold text-black mb-4 uppercase tracking-tighter">{plan.name}</h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-black tracking-tighter text-white">{plan.price}</span>
-                  {plan.price !== 'Free' && <span className="text-xs text-muted-foreground uppercase font-bold">/ cycle</span>}
+                  <span className="text-4xl font-bold tracking-tight text-black">{plan.price}</span>
+                  {plan.price !== 'Free' && <span className="text-xs text-gray-400 font-bold uppercase">/ month</span>}
                 </div>
               </div>
-              <ul className="space-y-4 mb-12 flex-1">
+              <ul className="space-y-5 mb-12 flex-1">
                 {plan.features.map(f => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-muted-foreground font-medium">
+                  <li key={f} className="flex items-start gap-3 text-sm text-gray-500 font-medium">
                     <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <span>{f}</span>
                   </li>
@@ -53,51 +48,44 @@ export default async function PremiumPage() {
               </ul>
               <NexusButton 
                 variant={plan.recommended ? 'primary' : 'outline'} 
-                className="w-full"
+                className="w-full h-14"
               >
-                Acquire Access
+                Choose {plan.name}
               </NexusButton>
-            </NexusCard>
+            </div>
           ))}
         </div>
 
-        <section className="mt-40 grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-card border border-white/5 rounded-[2rem] p-12 overflow-hidden relative">
-          <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
-            <ShieldCheck className="w-64 h-64 text-white" />
-          </div>
-          <div className="space-y-8 relative z-10">
-            <h2 className="text-4xl font-black uppercase tracking-tight italic text-white">Why acquire <br/>Elite Status?</h2>
-            <div className="space-y-6">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center p-12 md:p-20 bg-gray-50 rounded-[3rem]">
+          <div className="space-y-10">
+            <h2 className="text-4xl font-bold tracking-tight">Built for serious players.</h2>
+            <div className="space-y-8">
               {[
-                { icon: Lock, title: 'Private Market Access', desc: 'Unlock unlisted project collaborations and trade signals.' },
-                { icon: Zap, title: 'Network Acceleration', desc: 'Your intelligence reports receive 10x higher visibility priority.' },
-                { icon: Globe, title: 'Cross-Region Mobility', desc: 'Standard nodes are region-locked. Elite status allows global node roaming.' }
+                { icon: Lock, title: 'Private Market Access', desc: 'Unlock unlisted project collaborations and verified trade signals.' },
+                { icon: Zap, title: 'Network Acceleration', desc: 'Your intelligence reports receive prioritized visibility across all nodes.' },
+                { icon: Globe, title: 'Global Node Roaming', desc: 'Move beyond regional locks and access the entire global network seamlessly.' }
               ].map(item => (
-                <div key={item.title} className="flex gap-4">
-                  <div className="p-3 rounded-xl bg-primary/10 h-fit">
+                <div key={item.title} className="flex gap-6">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm">
                     <item.icon className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-lg mb-1 text-white">{item.title}</h4>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                    <h4 className="font-bold text-lg mb-1">{item.title}</h4>
+                    <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <div className="nexus-glass rounded-2xl p-8 space-y-6 border border-white/10">
-            <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
-              <p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">Live Node Activity</p>
-              <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                <div className="h-full w-[75%] nexus-gradient-bg" />
+          <div className="apple-card p-10 rounded-[2.5rem] bg-white border-none">
+            <p className="text-lg text-gray-600 font-medium italic mb-10">"Professional status on Market Underworld reduced my deal negotiation time by 65%. The high-quality discourse is unmatched."</p>
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+                <ShieldCheck className="w-6 h-6" />
               </div>
-            </div>
-            <p className="text-sm text-muted-foreground italic">"Professional status on Market Underworld reduced my deal negotiation time by 65%. The encrypted channels are world-class."</p>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-muted" />
               <div>
-                <p className="text-xs font-bold uppercase text-white">Node #8472</p>
-                <p className="text-[10px] text-muted-foreground">Strategic Researcher</p>
+                <p className="font-bold text-black">Node #8472</p>
+                <p className="text-xs text-gray-400 font-bold uppercase tracking-widest">Strategic Researcher</p>
               </div>
             </div>
           </div>

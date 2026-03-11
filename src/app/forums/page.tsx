@@ -1,62 +1,37 @@
-
 import { Navbar } from "@/components/layout/navbar";
-import { NexusCard } from "@/components/ui/nexus-card";
+import { NexusCard, NexusBadge } from "@/components/ui/nexus-card";
 import { Region } from "@/lib/types";
-import { Globe, Users, MessageSquare } from "lucide-react";
+import { Globe, Users, MessageSquare, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { REGIONS } from "@/lib/api-mock";
 
-async function getRegions() {
-  // Directly return mock data
-  return REGIONS;
-}
-
 export default async function ForumsOverview() {
-  const regions = await getRegions();
+  const regions = REGIONS;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-white">
       <Navbar />
       <main className="container max-w-7xl mx-auto px-6 pt-40 pb-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-          <div className="space-y-4">
-            <h1 className="text-5xl font-black uppercase tracking-tighter italic">Regional <span className="nexus-gradient-text italic">Intelligence</span></h1>
-            <p className="text-xl text-muted-foreground max-w-2xl">Connect with localized professional networks across the underworld.</p>
-          </div>
-          <div className="flex items-center gap-8 bg-card border border-white/5 rounded-2xl p-6">
-            <div className="text-center">
-              <p className="text-2xl font-black tracking-tighter">3,430</p>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Active Nodes</p>
-            </div>
-            <div className="w-px h-10 bg-white/5" />
-            <div className="text-center">
-              <p className="text-2xl font-black tracking-tighter">12,847</p>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Reports Shared</p>
-            </div>
-          </div>
-        </div>
+        <header className="mb-20">
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-black mb-6">Regional Intelligence</h1>
+          <p className="text-xl text-gray-500 max-w-2xl">Connect with localized professional networks and specialized discussion nodes.</p>
+        </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {regions.map((reg, i) => (
             <Link key={reg.id} href={`/forums/${reg.id}`}>
-              <NexusCard className="h-full group hover:border-primary/50 transition-all flex flex-col cursor-pointer">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="text-4xl group-hover:scale-110 transition-transform">{reg.icon}</div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Synchronized</span>
+              <div className="apple-card p-10 rounded-3xl group cursor-pointer flex flex-col h-full border-none bg-gray-50 hover:bg-gray-100">
+                <div className="text-5xl mb-8 group-hover:scale-110 transition-transform inline-block">{reg.icon}</div>
+                <h2 className="text-2xl font-bold mb-4 text-black">{reg.name}</h2>
+                <p className="text-gray-500 text-sm leading-relaxed mb-10 flex-1">{reg.description}</p>
+                <div className="flex items-center justify-between pt-8 border-t border-black/[0.05] mt-auto">
+                  <div className="flex items-center gap-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                    <span className="flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> 42 Nodes</span>
+                    <span className="flex items-center gap-1.5"><MessageSquare className="w-3.5 h-3.5" /> 156 Threads</span>
                   </div>
+                  <ChevronRight className="w-5 h-5 text-gray-300 group-hover:text-primary transition-colors" />
                 </div>
-                <h2 className="text-2xl font-bold mb-3 group-hover:text-primary transition-colors uppercase">{reg.name}</h2>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-8 flex-1">{reg.description}</p>
-                <div className="flex items-center justify-between pt-6 border-t border-white/5 mt-auto">
-                  <div className="flex items-center gap-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5"><Users className="w-3 h-3" /> 42 Nodes</span>
-                    <span className="flex items-center gap-1.5"><MessageSquare className="w-3 h-3" /> 156 Threads</span>
-                  </div>
-                  <Globe className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                </div>
-              </NexusCard>
+              </div>
             </Link>
           ))}
         </div>
