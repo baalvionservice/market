@@ -229,53 +229,6 @@ export default function MarketplaceHome() {
           </div>
         </section>
 
-        {/* Fashion Spotlight */}
-        <section>
-          <div className="flex items-center justify-between mb-16">
-            <h2 className="text-4xl font-bold">👗 Fashion Picks This Week</h2>
-            <button className="text-emerald-400 font-bold hover:underline flex items-center gap-2">View All Fashion <ArrowRight className="w-4 h-4" /></button>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
-            <div className="lg:col-span-2">
-              <NexusCard className="relative h-full p-0 overflow-hidden border-emerald-500/20 bg-gradient-to-br from-[#111118] to-[#0A0A0F] group">
-                <div className="aspect-[4/5] relative">
-                  <img src="https://picsum.photos/seed/fashion-hero/800/1000" className="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000" alt="Hero" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] to-transparent" />
-                  <div className="absolute top-8 left-8">
-                    <NexusBadge variant="success" className="bg-emerald-500 text-black px-4 py-1">FEATURED</NexusBadge>
-                  </div>
-                  <div className="absolute bottom-10 left-10 right-10 space-y-6">
-                    <div>
-                      <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest mb-2">NEXUS Originals</div>
-                      <h3 className="text-4xl font-bold mb-2 text-white">Premium Hoodie — Midnight Black</h3>
-                      <div className="flex items-center gap-2">
-                        <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                        <span className="text-sm font-bold text-gray-400">4.9 (847 reviews)</span>
-                      </div>
-                    </div>
-                    <div className="flex items-baseline gap-4">
-                      <span className="text-3xl font-bold text-white">45 USDT</span>
-                      <span className="text-lg text-gray-500 font-bold">≈ 0.016 ETH</span>
-                    </div>
-                    <div className="flex gap-4">
-                      <NexusButton className="flex-1 bg-emerald-500 text-black hover:bg-emerald-400 h-14 font-bold">Add to Cart</NexusButton>
-                      <button className="w-14 h-14 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors">
-                        <Heart className="w-6 h-6 text-white" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </NexusCard>
-            </div>
-            <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {MARKETPLACE_PRODUCTS.filter(p => p.category === 'Fashion').slice(1, 5).map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* VIP Orders Banner */}
         <section className="relative rounded-[3rem] overflow-hidden border border-amber-500/20 group">
           <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 via-black to-transparent opacity-40" />
