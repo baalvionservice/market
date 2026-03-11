@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { use, useState, useEffect } from 'react';
@@ -7,8 +8,8 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
-import { MarketplaceCategory, CountryMarketplace } from '@/lib/types';
-import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Zap, RefreshCcw, Box, Activity } from 'lucide-react';
+import { MarketplaceCategory } from '@/lib/types';
+import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Box, RefreshCcw, LayoutGrid } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function CountryMarketplaceHub({ params }: { params: Promise<{ country: string }> }) {
@@ -41,7 +42,7 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
       <div className="min-h-screen bg-brand-base flex items-center justify-center">
         <div className="text-center space-y-4">
           <RefreshCcw className="w-10 h-10 text-brand-green animate-spin mx-auto" />
-          <p className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Initializing Local Node: {country.toUpperCase()}</p>
+          <p className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Handshaking Hub Node: {country.toUpperCase()}</p>
         </div>
       </div>
     );
@@ -67,37 +68,40 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
       <Navbar />
       
       <main className="container max-w-7xl mx-auto px-6 pt-44 pb-32">
-        <header className="mb-20 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-            <div className="space-y-4">
-              <Link href="/marketplace" className="text-xs font-bold text-brand-green uppercase tracking-widest hover:underline flex items-center gap-2 mb-4">
-                <ChevronRight size={14} className="rotate-180" /> Global Discovery
-              </Link>
+        <header className="mb-20">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-12">
+            <div className="space-y-6">
               <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
-                <MapPin className="w-4 h-4" /> Node Detection: {data.name}
+                <MapPin className="w-4 h-4" /> Node Detected: {data.name}
               </div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tight uppercase italic font-display">
-                {data.name} <span className="text-brand-green">Exchange.</span>
+              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter uppercase italic font-display leading-[0.9]">
+                Super Hub <br /> <span className="text-brand-green">Protocol.</span>
               </h1>
               <p className="text-text-secondary text-xl max-w-2xl font-mono uppercase text-sm tracking-widest leading-relaxed">
-                Localized trade protocols and dynamic marketplace categories provisioned for the {data.name} region.
+                Localized multi-industry trade grid. Select a vertical node to initialize exchange protocols for {data.name}.
               </p>
             </div>
             
-            <div className="p-6 bg-brand-surface border border-brand-border rounded-xl space-y-4 w-full md:w-80 shadow-2xl">
-              <div className="flex justify-between items-center text-[10px] font-bold text-text-muted uppercase">
-                <span>Protocol Status</span>
-                <span className="text-brand-green">{data.nodeStatus}</span>
+            <div className="p-8 bg-brand-surface border border-brand-border rounded-xl space-y-6 w-full md:w-96 shadow-2xl relative overflow-hidden group">
+              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:scale-110 transition-transform">
+                <Globe size={120} />
               </div>
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="w-5 h-5 text-brand-green" />
-                <div className="font-mono text-[9px] text-white break-all leading-tight">{data.payoutKey}</div>
+              <div className="flex justify-between items-center text-[10px] font-bold text-text-muted uppercase tracking-widest relative z-10">
+                <span>Protocol Status</span>
+                <Badge variant="success">{data.nodeStatus}</Badge>
+              </div>
+              <div className="space-y-2 relative z-10">
+                <div className="text-[9px] font-bold text-text-ghost uppercase">Secure Escrow Key</div>
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="w-5 h-5 text-brand-green" />
+                  <div className="font-mono text-[10px] text-white break-all leading-tight">{data.payoutKey}</div>
+                </div>
               </div>
             </div>
           </div>
         </header>
 
-        {/* Dynamic Categories Grid */}
+        {/* Dynamic Vertical Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {data.categories.map((cat, i) => (
             <motion.div
@@ -107,30 +111,30 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
               transition={{ delay: i * 0.05 }}
             >
               <Link href={`/marketplace/${countryKey}/${cat.slug}`}>
-                <ListingCard className="p-0 overflow-hidden border-brand-border bg-brand-surface group hover:border-brand-green transition-all h-full flex flex-col">
-                  <div className={cn("h-32 bg-gradient-to-br relative flex items-center justify-center overflow-hidden", cat.color)}>
-                    <span className="text-6xl group-hover:scale-110 transition-transform duration-500">{cat.icon}</span>
+                <ListingCard className="p-0 overflow-hidden border-brand-border bg-brand-surface group hover:border-brand-green transition-all h-full flex flex-col relative">
+                  <div className={cn("h-40 bg-gradient-to-br relative flex items-center justify-center overflow-hidden", cat.color)}>
+                    <span className="text-7xl group-hover:scale-110 transition-transform duration-700">{cat.icon}</span>
                     <div className="absolute inset-0 bg-brand-void/20" />
+                    <div className="absolute top-4 right-4">
+                      <Badge variant="info" className="bg-brand-void/60 border-white/10 text-[8px]">PROVISIONED</Badge>
+                    </div>
                   </div>
                   <div className="p-8 space-y-6 flex-1 flex flex-col">
-                    <div className="space-y-2 flex-1">
-                      <div className="flex justify-between items-start">
-                        <h3 className="text-2xl font-bold text-white group-hover:text-brand-green transition-colors leading-tight italic">
-                          {cat.name}
-                        </h3>
-                        <Badge variant="info" className="text-[8px] font-mono">NODE_{cat.slug.toUpperCase()}</Badge>
-                      </div>
-                      <p className="text-xs text-text-muted leading-relaxed font-mono uppercase tracking-widest mt-2">
+                    <div className="space-y-3 flex-1">
+                      <h3 className="text-3xl font-bold text-white group-hover:text-brand-green transition-colors leading-none italic uppercase font-display">
+                        {cat.name}
+                      </h3>
+                      <p className="text-xs text-text-muted leading-relaxed font-mono uppercase tracking-widest">
                         {cat.description}
                       </p>
                     </div>
                     
                     <div className="pt-6 border-t border-brand-border flex items-center justify-between">
-                      <div className="text-[10px] font-bold text-text-ghost uppercase">
-                        {cat.itemCount || 0} Registered Listings
+                      <div className="text-[10px] font-bold text-text-ghost uppercase tracking-widest">
+                        {cat.itemCount || 0} Assets Online
                       </div>
                       <div className="flex items-center gap-2 text-brand-green text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
-                        Connect <ChevronRight className="w-3 h-3 group-hover:translate-x-1 transition-all" />
+                        Initialize Node <ChevronRight className="w-3 h-3 group-hover:translate-x-1 transition-all" />
                       </div>
                     </div>
                   </div>
@@ -142,25 +146,25 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
 
         <section className="mt-32 space-y-8">
           <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
-            <Terminal className="w-4 h-4" /> Local Hub Telemetry
+            <Terminal className="w-4 h-4" /> Regional Hub Telemetry
           </div>
           <ListingCard className="p-8 bg-brand-void border-brand-border rounded-none border-l-4 border-l-brand-green">
             <div className="space-y-4 font-mono text-[11px] text-text-muted">
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>&gt; Localized category handshake completed for {data.name} Hub...</span>
+                <span>&gt; Localized Super Hub vertical grid handshake completed for {data.name}...</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>&gt; Fetched {data.categories.length} active identifiers from dynamic registry.</span>
+                <span>&gt; Syncing {data.categories.length} industry protocols from dynamic registry.</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>&gt; Escrow validation node synced: {data.payoutKey}</span>
+                <span>&gt; Multi-sig escrow settlement node active: {data.payoutKey}</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green animate-pulse">[_]</span>
-                <span className="text-white">&gt; Awaiting operator sector selection...</span>
+                <span className="text-white">&gt; Awaiting vertical node selection...</span>
               </div>
             </div>
           </ListingCard>

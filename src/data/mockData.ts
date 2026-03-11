@@ -50,13 +50,41 @@ export const REGIONS: Region[] = [
 ];
 
 export const ALL_CATEGORIES: MarketplaceCategory[] = [
-  { id: 'cat_1', name: 'Electronics', slug: 'electronics', description: 'Advanced hardware and localized gadget nodes.', icon: '💻', status: 'active', countryId: 'india', itemCount: 1240, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
-  { id: 'cat_2', name: 'YouTube Marketplace', slug: 'youtube', description: 'Monetized channels and digital promotion assets.', icon: '🎬', status: 'active', countryId: 'india', itemCount: 842, path: 'youtube', color: 'from-red-500/20 to-rose-600/20' },
-  { id: 'cat_3', name: 'Instagram Marketplace', slug: 'instagram', description: 'High-engagement social nodes and account trade.', icon: '📸', status: 'active', countryId: 'india', itemCount: 560, path: 'instagram', color: 'from-pink-500/20 to-orange-600/20' },
-  { id: 'cat_4', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
-  { id: 'cat_5', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes and yield-bearing assets.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 150, path: 'realestate', color: 'from-blue-500/20 to-cyan-600/20' },
-  { id: 'cat_creator', name: 'Creator Investments', slug: 'creators', description: 'Invest in creators and share their revenue yield.', icon: '💎', status: 'active', countryId: 'india', itemCount: 412, path: 'creators', color: 'from-blue-400/20 to-indigo-600/20' },
+  { id: 'cat_creator', name: 'Creator Equity', slug: 'creators', description: 'Invest in creators and share their revenue yield.', icon: '💎', status: 'active', countryId: 'india', itemCount: 412, path: 'creators', color: 'from-blue-400 to-indigo-600' },
+  { id: 'cat_electronics', name: 'Electronics Node', slug: 'electronics', description: 'Advanced hardware and localized gadget nodes.', icon: '💻', status: 'active', countryId: 'india', itemCount: 1240, path: 'electronics', color: 'from-purple-500 to-violet-600' },
+  { id: 'cat_commodities', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500 to-amber-600' },
+  { id: 'cat_hotels', name: 'Luxury Hotels', slug: 'hotels', description: 'Verified 5-star node bookings with MU concierge.', icon: '🏨', status: 'active', countryId: 'india', itemCount: 560, path: 'hotels', color: 'from-pink-500 to-rose-600' },
+  { id: 'cat_flights', name: 'Aviation Node', slug: 'flights', description: 'Global flight protocols and class upgrades.', icon: '✈️', status: 'active', countryId: 'india', itemCount: 842, path: 'flights', color: 'from-blue-500 to-cyan-600' },
+  { id: 'cat_events', name: 'Events & Intel', slug: 'events', description: 'Conferences and exclusive meetup protocols.', icon: '🎫', status: 'active', countryId: 'india', itemCount: 150, path: 'events', color: 'from-red-500 to-orange-600' },
+  { id: 'cat_digital', name: 'Digital Assets', slug: 'digital-assets', description: 'Trading YouTube channels, apps and domains.', icon: '🎬', status: 'active', countryId: 'india', itemCount: 210, path: 'digital-assets', color: 'from-cyan-500 to-blue-600' },
+  { id: 'cat_realestate', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes and yield assets.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 120, path: 'realestate', color: 'from-emerald-500 to-teal-600' },
+  { id: 'cat_vehicles', name: 'Vehicle Node', slug: 'vehicles', description: 'Luxury and performance vehicle logistics.', icon: '🏎️', status: 'active', countryId: 'india', itemCount: 85, path: 'vehicles', color: 'from-amber-500 to-orange-600' },
+  { id: 'cat_freelance', name: 'Freelance Intel', slug: 'freelance', description: 'High-precision professional services.', icon: '⚡', status: 'active', countryId: 'india', itemCount: 1840, path: 'freelance', color: 'from-indigo-500 to-purple-600' },
 ];
+
+export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
+  'india': {
+    country: 'India',
+    countryCode: 'IN',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-IND-847',
+    categories: ['cat_creator', 'cat_electronics', 'cat_commodities', 'cat_hotels', 'cat_flights', 'cat_events', 'cat_digital', 'cat_realestate', 'cat_vehicles', 'cat_freelance']
+  },
+  'usa': {
+    country: 'United States',
+    countryCode: 'US',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-USA-112',
+    categories: ['cat_creator', 'cat_electronics', 'cat_digital', 'cat_realestate', 'cat_vehicles']
+  },
+  'uae': {
+    country: 'UAE',
+    countryCode: 'AE',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-UAE-991',
+    categories: ['cat_hotels', 'cat_realestate', 'cat_vehicles', 'cat_events']
+  }
+};
 
 export const CREATORS: CreatorProfile[] = [
   {
@@ -106,74 +134,24 @@ export const CREATOR_INVESTMENTS: InvestmentListing[] = [
     status: 'active',
     createdAt: new Date().toISOString(),
     images: ['https://picsum.photos/seed/inv1/800/400']
-  },
-  {
-    id: 'inv_2',
-    creatorId: 'c2',
-    creatorName: 'Tech Insights Weekly',
-    title: 'AI Series Brand Sponsorship Stake',
-    platform: 'Podcast',
-    category: 'BrandPromotion',
-    investmentRequired: 75000,
-    expectedRevenue: 180000,
-    investorShare: 60,
-    platformFee: 20,
-    description: 'Direct investment into the production of the 12-part AI Revolution podcast series. Includes share of all sponsorship revenue.',
-    isLive: false,
-    creatorPlatformLink: 'https://podcasts.tech/weekly',
-    status: 'active',
-    createdAt: new Date().toISOString(),
-    images: ['https://picsum.photos/seed/inv2/800/400']
   }
 ];
 
-export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
-  'india': {
-    country: 'India',
-    countryCode: 'IN',
-    status: 'OPERATIONAL',
-    payoutKey: 'PROTO-SEC-IND-847',
-    categories: ['cat_1', 'cat_2', 'cat_3', 'cat_4', 'cat_5', 'cat_creator']
-  },
-  'germany': {
-    country: 'Germany',
-    countryCode: 'DE',
-    status: 'OPERATIONAL',
-    payoutKey: 'PROTO-SEC-DEU-912',
-    categories: ['cat_1', 'cat_creator']
-  },
-  'usa': {
-    country: 'United States',
-    countryCode: 'US',
-    status: 'OPERATIONAL',
-    payoutKey: 'PROTO-SEC-USA-112',
-    categories: ['cat_1', 'cat_creator']
-  }
-};
-
 export const MARKETPLACE_PRODUCTS: Product[] = [
   {
-    id: 'yt_1',
-    title: 'Gaming Live Stream Super Chat Investment',
-    description: 'Invest in upcoming high-volume live stream. Revenue shared from Super Chats and Donations.',
-    price: 50000,
-    crypto_price: '0.62',
-    category: 'YouTube Marketplace',
-    type: 'investment',
-    region: 'South Asia',
-    regionId: 'sas',
-    country: 'India',
-    rating: 4.9,
-    purchases: 124,
-    seller: 'GamingNode_Alpha',
+    id: 'p1',
+    title: 'iPhone 16 Pro Max — Node UAE',
+    description: 'Unlocked global version. Sealed. Verified node source.',
+    price: 1200,
+    crypto_price: '0.42',
+    category: 'Electronics Node',
+    region: 'Middle East',
+    regionId: 'mena',
+    country: 'UAE',
+    rating: 5.0,
+    purchases: 42,
+    seller: 'GadgetHub_Dubai',
     sellerVerified: true,
-    investment_amount: 50000,
-    expected_revenue: 100000,
-    platform_fee: 30,
-    investor_share: 70,
-    is_live: true,
-    creator_name: 'Gaming Creator',
-    youtube_channel_link: 'https://youtube.com/gaming_alpha',
     status: 'approved'
   }
 ];
