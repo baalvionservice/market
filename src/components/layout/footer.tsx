@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ShieldAlert, Globe, Terminal } from 'lucide-react';
 
 export const Footer = () => {
   return (
@@ -9,41 +10,45 @@ export const Footer = () => {
           <div className="md:col-span-2 space-y-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded bg-[#39FF14] flex items-center justify-center text-black font-bold text-xs">MU</div>
-              <span className="text-white font-bold tracking-tight">Market Underworld</span>
+              <span className="text-white font-bold tracking-tight uppercase font-display italic">Market Underworld</span>
             </div>
-            <p className="text-[#6B7280] max-w-sm text-sm leading-relaxed font-mono">
-              The underground marketplace where the world trades. Global education, secure trade, and exclusive communities.
+            <p className="text-[#6B7280] max-w-sm text-sm leading-relaxed font-mono uppercase">
+              The world's premier distributed intelligence and commodity exchange network.
             </p>
           </div>
           
           <div>
-            <h4 className="text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-8">Platform</h4>
-            <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase">
-              <li><Link href="/education" className="hover:text-[#39FF14]">Education</Link></li>
+            <h4 className="text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-8">Navigation</h4>
+            <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase tracking-widest">
               <li><Link href="/marketplace" className="hover:text-[#39FF14]">Marketplace</Link></li>
-              <li><Link href="/forums" className="hover:text-[#39FF14]">Forums</Link></li>
-              <li><Link href="/stats" className="hover:text-[#39FF14]">Live Stats</Link></li>
+              <li><Link href="/live-sessions" className="hover:text-[#39FF14]">Live Streams</Link></li>
+              <li><Link href="/about" className="hover:text-[#39FF14]">About Intel</Link></li>
+              <li><Link href="/contact" className="hover:text-[#39FF14]">Secure Link</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-[10px] font-bold text-white uppercase tracking-[0.2em] mb-8">Account</h4>
-            <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase">
-              <li><Link href="/onboarding" className="hover:text-[#39FF14]">Join Network</Link></li>
-              <li><Link href="/onboarding" className="hover:text-[#39FF14]">Access Node</Link></li>
-              <li><Link href="/referrals" className="hover:text-[#39FF14]">Referral Program</Link></li>
+            <h4 className="text-[10px] font-bold text-semantic-warning uppercase tracking-[0.2em] mb-8">Access Control</h4>
+            <ul className="space-y-4 text-xs font-bold text-[#6B7280] uppercase tracking-widest">
+              <li>
+                <Link href="/admin-demo-access" className="flex items-center gap-2 text-semantic-warning hover:text-white transition-colors">
+                  <ShieldAlert className="w-3.5 h-3.5" />
+                  Admin Panel Access
+                </Link>
+              </li>
+              <li><Link href="/auth/signin" className="hover:text-white">Operator Sign In</Link></li>
+              <li><Link href="/auth/signup" className="hover:text-white">New Node Request</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="pt-10 border-t border-[#1F232B] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="text-[10px] font-bold text-[#3D4450] uppercase tracking-widest">
-            © 2026 Market Underworld. All rights reserved.
+          <div className="text-[9px] font-bold text-[#3D4450] uppercase tracking-[0.3em] flex items-center gap-2">
+            <Terminal className="w-3 h-3" />
+            V2.4.0 OPERATIONAL • SECURE TUNNEL ACTIVE
           </div>
           <div className="flex gap-8">
-            {['Twitter', 'Discord', 'Telegram'].map(link => (
-              <a key={link} href="#" className="text-[10px] font-bold text-[#6B7280] uppercase tracking-widest hover:text-[#39FF14]">{link}</a>
-            ))}
+            <span className="text-[10px] font-bold text-[#3D4450] uppercase tracking-widest">© 2026 UNDERWORLD PROTOCOL</span>
           </div>
         </div>
       </div>
