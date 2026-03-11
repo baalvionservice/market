@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -9,6 +8,7 @@ import { Footer } from '@/components/layout/footer';
 import { Search, Globe, Users, Zap, ShieldCheck, ChevronRight, BarChart3, Terminal } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { REGIONS } from '@/lib/location-data';
+import { cn } from '@/lib/utils';
 
 export default function MarketplacePage() {
   const [teachers, setTeachers] = useState<any[]>([]);
