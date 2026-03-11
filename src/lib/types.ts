@@ -7,6 +7,7 @@ export interface Region {
   teachers: number;
   sessions: number;
   color: string;
+  countries: string[];
 }
 
 export interface Teacher {
@@ -14,6 +15,9 @@ export interface Teacher {
   name: string;
   subject: string;
   region: string;
+  regionId: string;
+  country: string;
+  countryCode: string;
   students: number;
   sessions: number;
   sales: string;
@@ -27,15 +31,15 @@ export interface Product {
   title: string;
   description: string;
   price: number;
+  crypto_price: string;
   category: string;
   region: string;
+  regionId: string;
+  country: string;
   rating: number;
   purchases: number;
   seller: string;
-  image?: string;
-  discount?: string;
-  originalPrice?: string;
-  crypto_price?: string;
+  sellerVerified: boolean;
 }
 
 export interface Session {
@@ -43,6 +47,8 @@ export interface Session {
   title: string;
   teacherName: string;
   region: string;
+  country: string;
   viewers: number;
   isLive: boolean;
+  promotedProduct?: string;
 }
