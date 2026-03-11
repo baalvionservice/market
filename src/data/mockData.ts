@@ -47,6 +47,24 @@ export const REGIONS: Region[] = [
     color: '#F59E0B',
     countries: ['Saudi Arabia', 'UAE', 'Egypt', 'Qatar', 'Morocco']
   },
+  { 
+    id: 'lac', 
+    name: 'Latin America & Caribbean', 
+    icon: '🌎', 
+    teachers: 450, 
+    sessions: 12, 
+    color: '#FF6584',
+    countries: ['Brazil', 'Mexico', 'Argentina', 'Colombia', 'Chile']
+  },
+  { 
+    id: 'ssa', 
+    name: 'Sub-Saharan Africa', 
+    icon: '🌍', 
+    teachers: 320, 
+    sessions: 8, 
+    color: '#A855F7',
+    countries: ['Nigeria', 'Kenya', 'South Africa', 'Ghana', 'Ethiopia']
+  },
 ];
 
 export const MARKETPLACE_MODULES: MarketplaceModule[] = [

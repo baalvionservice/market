@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -56,17 +57,17 @@ export default function GlobalMarketplaceLanding() {
         <section className="space-y-16">
           <div className="flex items-center justify-between border-b border-brand-border pb-8">
             <h2 className="text-2xl font-bold uppercase italic font-display">Intelligence Nodes</h2>
-            <div className="flex gap-2">
-              {['all', 'sas', 'eap', 'eca', 'nam', 'mena'].map(id => (
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2 sm:pb-0">
+              {['all', 'sas', 'eap', 'eca', 'nam', 'mena', 'lac', 'ssa'].map(id => (
                 <button 
                   key={id}
                   onClick={() => setSelectedRegion(id)}
                   className={cn(
-                    "px-4 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-widest transition-all",
+                    "px-4 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-widest transition-all whitespace-nowrap",
                     selectedRegion === id ? "bg-brand-green text-black" : "bg-white/5 text-text-muted hover:text-white"
                   )}
                 >
-                  {id}
+                  {id === 'all' ? 'GLOBAL' : id.toUpperCase()}
                 </button>
               ))}
             </div>
@@ -136,7 +137,7 @@ export default function GlobalMarketplaceLanding() {
               <div>&gt; Syncing 10,000+ marketplace identifiers... [92%]</div>
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
-                <span className="text-white">Awaiting user node assignment...</span>
+                <span className="text-white">&gt; Awaiting user node assignment...</span>
               </div>
             </div>
           </ListingCard>
