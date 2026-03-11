@@ -1,0 +1,91 @@
+
+{
+  "entities": {
+    "Region": {
+      "title": "Region",
+      "description": "Global operational region",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "teacherCount": { "type": "number" },
+        "liveCount": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Geographic node country",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "regionId": { "type": "string" }
+      },
+      "required": ["id", "name", "regionId"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Professional education operator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "avatar": { "type": "string" },
+        "regionId": { "type": "string" },
+        "countryId": { "type": "string" },
+        "state": { "type": "string" },
+        "city": { "type": "string" },
+        "subjects": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" },
+        "pricePerHour": { "type": "number" },
+        "experienceYears": { "type": "number" },
+        "isLive": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "regionId", "countryId", "pricePerHour"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Class session reservation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "duration": { "type": "number" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/regions/{regionId}": {
+      "schema": { "$ref": "#/backend/entities/Region" },
+      "description": "Collection of global regions"
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/backend/entities/Country" },
+      "description": "Collection of countries within regions"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/backend/entities/Teacher" },
+      "description": "Public teacher profiles"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/backend/entities/Booking" },
+      "description": "Private class bookings"
+    }
+  }
+}

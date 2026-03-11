@@ -1,198 +1,159 @@
+
 "use client"
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
+import { FilterSidebar } from '@/components/marketplace/filter-sidebar';
+import { TeacherCard } from '@/components/marketplace/teacher-card';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
-import { ListingCard, Badge } from '@/components/ui/ListingCard';
-import { AppButton } from '@/components/ui/AppButton';
-import { MARKETPLACE_PRODUCTS, REGIONS } from '@/data/mockData';
-import { 
-  Search, 
-  Filter, 
-  Globe, 
-  ShieldCheck, 
-  ArrowRight, 
-  ChevronRight,
-  Lock,
-  MapPin,
-  Sparkles
-} from 'lucide-react';
-import { useIdentity } from '@/context/identity-context';
-import { cn } from '@/lib/utils';
+import { Search, Globe, Users, Zap, ShieldCheck, ChevronRight, BarChart3, Terminal } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { REGIONS } from '@/lib/location-data';
 
-export default function MarketplaceHub() {
-  const { identity } = useIdentity();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedRegion, setSelectedRegion] = useState("All");
-  const [selectedCountry, setSelectedCountry] = useState("All");
+export default function MarketplacePage() {
+  const [teachers, setTeachers] = useState<any[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
 
-  const filteredProducts = useMemo(() => {
-    let list = MARKETPLACE_PRODUCTS.filter(p => {
-      const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesRegion = selectedRegion === "All" || p.regionId === selectedRegion;
-      const matchesCountry = selectedCountry === "All" || p.country === selectedCountry;
-      return matchesSearch && matchesRegion && matchesCountry;
-    });
+  useEffect(() => {
+    // Simulate API fetch
+    const loadData = async () => {
+      setIsLoading(true);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const mockTeachers = Array.from({ length: 12 }).map((_, i) => ({
+        id: `T-${i}`,
+        name: i % 2 === 0 ? "Dr. Priya Sharma" : "Master Yuki Tanaka",
+        avatar: `https://picsum.photos/seed/teacher${i}/400/400`,
+        region: i % 2 === 0 ? "South Asia" : "East Asia & Pacific",
+        country: i % 2 === 0 ? "India" : "Japan",
+        subjects: i % 2 === 0 ? ["Chemistry", "Lab Protocol"] : ["Calculus", "Physics"],
+        rating: 4.9,
+        pricePerHour: 25 + (i * 5),
+        isLive: i % 3 === 0,
+        isVerified: true,
+        bio: "Specializing in high-performance learning protocols and competitive exam strategies."
+      }));
+      
+      setTeachers(mockTeachers);
+      setIsLoading(false);
+    };
 
-    // Prioritize regional identity if no specific filter is active
-    if (identity && selectedRegion === "All" && selectedCountry === "All" && !searchQuery) {
-      list = [...list].sort((a, b) => {
-        if (a.regionId === identity.regionId) return -1;
-        if (b.regionId === identity.regionId) return 1;
-        return 0;
-      });
-    }
-
-    return list;
-  }, [searchQuery, selectedRegion, selectedCountry, identity]);
-
-  const activeCountries = useMemo(() => {
-    if (selectedRegion === "All") return [];
-    return REGIONS.find(r => r.id === selectedRegion)?.countries || [];
-  }, [selectedRegion]);
-
-  const handleRegionChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedRegion(e.target.value);
-    setSelectedCountry("All");
-  };
-
-  const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setSelectedCountry(e.target.value);
-  };
+    loadData();
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0C0F]">
+    <div className="min-h-screen bg-[#0A0A0F] text-white">
       <Navbar />
       
-      <main className="container max-w-[1440px] mx-auto px-6 pt-44 pb-32">
-        <header className="mb-20 space-y-8">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-brand-green/10 flex items-center justify-center text-brand-green border border-brand-green/20">
-              <Lock className="w-5 h-5" />
-            </div>
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight uppercase">
-              Global <span className="text-brand-green">Marketplace.</span>
-            </h1>
-          </div>
-
-          <div className="flex flex-col md:flex-row items-center gap-4 py-4 border-y border-brand-border bg-brand-surface/50">
-            <div className="relative flex-1 group w-full">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-              <input 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search global assets..." 
-                className="pl-11 h-12 w-full bg-transparent border-none text-sm focus:ring-0 text-white placeholder:text-text-ghost font-mono"
-              />
-            </div>
-            
-            <div className="h-8 w-px bg-brand-border hidden md:block" />
-            
-            <div className="flex items-center gap-3 px-4 w-full md:w-auto">
-              <div className="flex items-center gap-2 bg-brand-void px-3 rounded border border-brand-border">
-                <Globe className="w-3.5 h-3.5 text-text-muted" />
-                <select 
-                  onChange={handleRegionChange}
-                  value={selectedRegion}
-                  className="bg-transparent border-none text-[10px] font-bold text-white uppercase tracking-widest focus:ring-0 py-2 outline-none cursor-pointer"
-                >
-                  <option value="All">All Regions</option>
-                  {REGIONS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-                </select>
+      <main className="container max-w-[1600px] mx-auto px-10 pt-44 pb-32">
+        {/* Header Protocols */}
+        <header className="mb-20 space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
+                <Globe className="w-4 h-4" /> Global Intelligence Node
               </div>
-
-              {selectedRegion !== "All" && (
-                <div className="flex items-center gap-2 bg-brand-void px-3 rounded border border-brand-border animate-in fade-in slide-in-from-right-2">
-                  <MapPin className="w-3.5 h-3.5 text-text-muted" />
-                  <select 
-                    onChange={handleCountryChange}
-                    value={selectedCountry}
-                    className="bg-transparent border-none text-[10px] font-bold text-white uppercase tracking-widest focus:ring-0 py-2 outline-none cursor-pointer"
-                  >
-                    <option value="All">All Countries</option>
-                    {activeCountries.map(c => <option key={c} value={c}>{c}</option>)}
-                  </select>
-                </div>
-              )}
+              <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-none italic font-display">
+                Teacher <span className="text-brand-green">Marketplace.</span>
+              </h1>
+              <p className="text-[#6B7280] text-xl font-medium max-w-2xl leading-relaxed">
+                Network access granted to 343 expert operators across 7 global regions. Filter by node or professional protocol.
+              </p>
+            </div>
+            
+            <div className="hidden lg:grid grid-cols-2 gap-4 w-80">
+              <div className="p-5 bg-white/5 border border-white/10 rounded-2xl">
+                <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">Live Operators</div>
+                <div className="text-2xl font-bold text-red-500 animate-pulse">42</div>
+              </div>
+              <div className="p-5 bg-white/5 border border-white/10 rounded-2xl">
+                <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">Global Load</div>
+                <div className="text-2xl font-bold text-brand-green font-mono">92%</div>
+              </div>
             </div>
           </div>
 
-          {identity && selectedRegion === "All" && (
-            <div className="flex items-center gap-2 text-[10px] font-bold text-brand-green uppercase tracking-widest bg-brand-green/5 w-fit px-4 py-2 rounded-full border border-brand-green/20">
-              <Sparkles className="w-3 h-3" /> PRIORITIZING LOCAL NODE: {identity.region.toUpperCase()}
+          {/* Unified Search Protocol */}
+          <div className="relative group">
+            <div className="absolute inset-0 bg-brand-green/5 blur-3xl opacity-0 group-focus-within:opacity-100 transition-opacity" />
+            <div className="relative flex items-center bg-white/5 border border-white/10 rounded-[2.5rem] p-2 focus-within:border-brand-green/50 transition-all shadow-2xl">
+              <div className="flex-1 flex items-center px-6 gap-4">
+                <Search className="w-6 h-6 text-gray-500 group-focus-within:text-brand-green transition-colors" />
+                <input 
+                  type="text" 
+                  placeholder="Search operator name, subject, node ID..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full h-16 bg-transparent border-none text-xl font-bold text-white placeholder:text-gray-700 focus:ring-0"
+                />
+              </div>
+              <button className="h-16 px-12 nexus-gradient-bg text-black font-bold uppercase tracking-widest text-sm rounded-[2rem] shadow-xl">
+                Execute Search
+              </button>
             </div>
-          )}
+          </div>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((item, idx) => (
-            <ListingCard key={item.id} index={idx} className={cn(
-              "p-0 border-brand-border bg-brand-surface overflow-hidden group relative",
-              identity?.regionId === item.regionId && "border-brand-green/30"
-            )}>
-              {identity?.regionId === item.regionId && (
-                <div className="absolute top-4 right-4 z-20">
-                  <Badge variant="success">LOCAL</Badge>
-                </div>
-              )}
-              <div className="flex flex-col h-full">
-                <div className="bg-brand-void relative h-48">
-                  <div className="absolute inset-0 bg-gradient-to-br from-brand-green/10 to-transparent" />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                    {item.sellerVerified ? <ShieldCheck className="w-24 h-24 text-brand-green" /> : <Globe className="w-24 h-24" />}
-                  </div>
-                  <div className="absolute top-4 left-4">
-                    <Badge variant="info" className="font-mono text-[8px]">{item.category}</Badge>
-                  </div>
-                  <div className="absolute bottom-4 right-4 text-[9px] font-bold text-text-muted uppercase tracking-widest bg-brand-void/80 px-2 py-1 rounded border border-brand-border">
-                    {item.country} • {item.region}
-                  </div>
-                </div>
-                <div className="p-8 space-y-6 flex-1 flex flex-col">
-                  <div className="flex justify-between items-start">
-                    <h3 className="text-2xl font-bold text-white group-hover:text-brand-green transition-colors leading-tight">
-                      {item.title}
-                    </h3>
-                    <div className="text-right shrink-0">
-                      <div className="text-xl font-bold text-white font-mono">{item.price} <span className="text-[10px] text-text-muted">USDT</span></div>
-                      <div className="text-[9px] text-text-muted font-bold uppercase tracking-widest">≈ {item.crypto_price} ETH</div>
-                    </div>
-                  </div>
+        <div className="flex flex-col lg:flex-row gap-16">
+          {/* Operations Sidebar */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-32">
+              <FilterSidebar onFilterChange={(f) => console.log(f)} />
+            </div>
+          </aside>
 
-                  <p className="text-sm text-text-secondary leading-relaxed line-clamp-2 flex-1">{item.description}</p>
-
-                  <div className="flex items-center justify-between pt-6 border-t border-brand-border">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded bg-brand-void border border-brand-border flex items-center justify-center font-bold text-xs text-brand-green">
-                        {item.seller.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="text-[10px] font-bold text-white">{item.seller}</div>
-                        <div className="text-[9px] text-text-muted font-bold uppercase tracking-widest">Verified Seller</div>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-xs font-bold text-white font-mono">⭐ {item.rating}</div>
-                    </div>
-                  </div>
-
-                  <AppButton className="w-full font-mono text-[10px] uppercase h-10">
-                    Authorize Escrow <ArrowRight className="w-3 h-3 ml-2" />
-                  </AppButton>
-                </div>
+          {/* Teacher Grid Nodes */}
+          <div className="flex-1 space-y-12">
+            <div className="flex items-center justify-between border-b border-white/5 pb-8">
+              <div className="flex items-center gap-4">
+                <h2 className="text-2xl font-bold">Operator Registry</h2>
+                <span className="bg-white/5 text-gray-500 px-3 py-1 rounded-lg text-xs font-bold font-mono">
+                  {isLoading ? '--' : teachers.length} Nodes Found
+                </span>
               </div>
-            </ListingCard>
-          ))}
-        </div>
+              <div className="flex gap-3">
+                {['Grid', 'List'].map(mode => (
+                  <button key={mode} className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-[10px] font-bold uppercase text-gray-500 hover:text-white transition-all">{mode}</button>
+                ))}
+              </div>
+            </div>
 
-        {filteredProducts.length === 0 && (
-          <div className="py-40 text-center space-y-6">
-            <Globe className="w-16 h-16 text-text-ghost mx-auto opacity-20" />
-            <h3 className="text-2xl font-bold text-text-muted uppercase tracking-widest">No local assets found in this node.</h3>
-            <AppButton variant="secondary" onClick={() => { setSelectedRegion("All"); setSelectedCountry("All"); }}>Reset Filter</AppButton>
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="aspect-[3/4] rounded-3xl bg-white/5 animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                {teachers.map((teacher, i) => (
+                  <TeacherCard key={teacher.id} teacher={teacher} index={i} />
+                ))}
+              </div>
+            )}
+
+            {/* Pagination Protocol */}
+            <div className="pt-20 border-t border-white/5 flex flex-col items-center gap-8">
+              <div className="flex gap-2">
+                {[1, 2, 3, '...', 12].map((p, i) => (
+                  <button 
+                    key={i} 
+                    className={cn(
+                      "w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold border transition-all",
+                      p === 1 ? "nexus-gradient-bg text-black border-none shadow-lg" : "bg-white/5 border-white/10 text-gray-500 hover:text-white"
+                    )}
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Platform Sync: Operational • Page 1 of 12</p>
+            </div>
           </div>
-        )}
+        </div>
       </main>
+
       <Footer />
     </div>
   );
