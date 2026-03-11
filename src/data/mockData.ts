@@ -1,4 +1,4 @@
-import { Region, Teacher, Product, UserProfile } from '@/lib/types';
+import { Region, Teacher, Product, UserProfile, MarketplaceCategory } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -66,6 +66,16 @@ export const REGIONS: Region[] = [
   },
 ];
 
+export const COUNTRY_CATEGORIES: MarketplaceCategory[] = [
+  { id: 'commodities', name: 'Commodities Marketplace', description: 'Raw materials, bulk agriculture, and minerals.', icon: '🏗️', itemCount: 842, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
+  { id: 'hotels', name: 'Hotel Booking', description: 'Elite accommodations and service nodes.', icon: '🏨', itemCount: 1240, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
+  { id: 'flights', name: 'Flight Booking', description: 'Global air travel routes and logistics.', icon: '✈️', itemCount: 560, path: 'flights', color: 'from-cyan-500/20 to-blue-600/20' },
+  { id: 'events', name: 'Event Booking', description: 'Conferences, summits, and live sessions.', icon: '🎫', itemCount: 320, path: 'events', color: 'from-pink-500/20 to-rose-600/20' },
+  { id: 'meetups', name: 'Offline Meetups', description: 'Localized professional networking nodes.', icon: '🤝', itemCount: 150, path: 'meetups', color: 'from-emerald-500/20 to-teal-600/20' },
+  { id: 'giftcards', name: 'Gift Cards', description: 'Digital assets and credit vouchers.', icon: '🎁', itemCount: 2100, path: 'giftcards', color: 'from-amber-400/20 to-yellow-600/20' },
+  { id: 'electronics', name: 'Electronics Marketplace', description: 'Advanced hardware and tech equipment.', icon: '💻', itemCount: 890, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
+];
+
 export const TEACHERS: Teacher[] = [
   { 
     id: 't1', 
@@ -101,23 +111,6 @@ export const TEACHERS: Teacher[] = [
     tags: ['Math', 'Analysis', 'Engineering'],
     status: 'active'
   },
-  { 
-    id: 't3', 
-    name: 'James Wright', 
-    subject: 'Mechanical Physics', 
-    region: 'North America', 
-    regionId: 'nam',
-    country: 'United States',
-    countryCode: 'US',
-    students: 2100, 
-    sessions: 432, 
-    sales: '24.5 ETH', 
-    rating: 4.8, 
-    avatar: 'https://picsum.photos/seed/p3/200/200',
-    isLive: false,
-    tags: ['Physics', 'Mechanics', 'NASA'],
-    status: 'active'
-  },
 ];
 
 export const MARKETPLACE_PRODUCTS: Product[] = [
@@ -136,7 +129,6 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     seller: 'Andes Mining Group',
     sellerVerified: true,
     stock: 500,
-    discount: '5%',
     status: 'approved'
   },
   {
@@ -155,24 +147,7 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     sellerVerified: true,
     stock: 1000,
     status: 'approved'
-  },
-  {
-    id: 'p3',
-    title: 'VIP Dubai Penthouse Booking',
-    description: 'Exclusive 40% discount access for 5-star properties. Managed concierge service.',
-    price: 1200,
-    crypto_price: '0.38',
-    category: 'Hotel Booking',
-    region: 'Middle East & North Africa',
-    regionId: 'mena',
-    country: 'UAE',
-    rating: 5.0,
-    purchases: 56,
-    seller: 'Desert Capital',
-    sellerVerified: true,
-    stock: 12,
-    status: 'approved'
-  },
+  }
 ];
 
 export const MARKET_TICKER = [
@@ -193,8 +168,8 @@ export const LIVE_ACTIVITY_MOCK = {
     { id: 'tx2', product: 'Textile Guide', price: '450 USDT', region: 'Europe', code: 'MU10', time: '3m ago' },
   ],
   activeSessions: [
-    { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', teacher: 'Priya Sharma', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
-    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia & Pacific', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT', viewers: 89, duration: '15:45', teacher: 'Yuki Tanaka', product: 'Math Intel', isLive: true, startTime: new Date().toISOString() },
+    { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
+    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia & Pacific', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT', viewers: 89, duration: '15:45', product: 'Math Intel', isLive: true, startTime: new Date().toISOString() },
   ]
 };
 

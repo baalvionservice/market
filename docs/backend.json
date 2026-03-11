@@ -1,69 +1,31 @@
-
 {
   "entities": {
-    "Region": {
-      "title": "Region",
-      "description": "Global operational region",
+    "MarketplaceCategory": {
+      "title": "MarketplaceCategory",
+      "description": "Localized commerce node (Commodities, Hotels, etc.)",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
+        "description": { "type": "string" },
         "icon": { "type": "string" },
-        "teacherCount": { "type": "number" },
-        "liveCount": { "type": "number" }
+        "path": { "type": "string" },
+        "itemCount": { "type": "number" }
       },
-      "required": ["id", "name"]
+      "required": ["id", "name", "path"]
     },
-    "Country": {
-      "title": "Country",
-      "description": "Geographic node country",
+    "Listing": {
+      "title": "Listing",
+      "description": "General commerce listing (Product, Service, Event)",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
-        "name": { "type": "string" },
-        "code": { "type": "string" },
-        "regionId": { "type": "string" }
-      },
-      "required": ["id", "name", "regionId"]
-    },
-    "Teacher": {
-      "title": "Teacher",
-      "description": "Professional education operator",
-      "type": "object",
-      "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "email": { "type": "string", "format": "email" },
-        "avatar": { "type": "string" },
-        "regionId": { "type": "string" },
-        "countryId": { "type": "string" },
-        "state": { "type": "string" },
-        "city": { "type": "string" },
-        "subjects": { "type": "array", "items": { "type": "string" } },
-        "languages": { "type": "array", "items": { "type": "string" } },
-        "rating": { "type": "number" },
-        "pricePerHour": { "type": "number" },
-        "experienceYears": { "type": "number" },
-        "isLive": { "type": "boolean" },
-        "isVerified": { "type": "boolean" },
-        "bio": { "type": "string" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "required": ["id", "name", "regionId", "countryId", "pricePerHour"]
-    },
-    "Booking": {
-      "title": "Booking",
-      "description": "Class session reservation",
-      "type": "object",
-      "properties": {
-        "id": { "type": "string" },
-        "studentId": { "type": "string" },
-        "teacherId": { "type": "string" },
-        "startTime": { "type": "string", "format": "date-time" },
-        "duration": { "type": "number" },
-        "amount": { "type": "number" },
-        "currency": { "type": "string" },
-        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] }
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "country": { "type": "string" },
+        "price": { "type": "string" },
+        "seller": { "type": "string" },
+        "status": { "type": "string", "enum": ["approved", "pending", "removed"] }
       }
     }
   },
@@ -71,21 +33,13 @@
     "providers": ["google.com", "password"]
   },
   "firestore": {
-    "/regions/{regionId}": {
-      "schema": { "$ref": "#/backend/entities/Region" },
-      "description": "Collection of global regions"
+    "/marketplace_categories/{categoryId}": {
+      "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
+      "description": "Master list of commerce sectors"
     },
-    "/countries/{countryId}": {
-      "schema": { "$ref": "#/backend/entities/Country" },
-      "description": "Collection of countries within regions"
-    },
-    "/teachers/{teacherId}": {
-      "schema": { "$ref": "#/backend/entities/Teacher" },
-      "description": "Public teacher profiles"
-    },
-    "/bookings/{bookingId}": {
-      "schema": { "$ref": "#/backend/entities/Booking" },
-      "description": "Private class bookings"
+    "/countries/{countryCode}/listings/{listingId}": {
+      "schema": { "$ref": "#/backend/entities/Listing" },
+      "description": "Localized country-specific trade listings"
     }
   }
 }

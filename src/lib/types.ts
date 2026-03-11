@@ -47,6 +47,21 @@ export interface Product {
   discount?: string;
   originalPrice?: string;
   status?: 'approved' | 'pending' | 'removed';
+  // Specialized fields
+  location?: string;
+  quantity?: string;
+  brand?: string;
+  condition?: string;
+}
+
+export interface MarketplaceCategory {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  itemCount: number;
+  path: string;
+  color: string;
 }
 
 export interface Session {
