@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getSimulatedStats } from '@/lib/simulation-engine';
+import { REGIONS } from '@/data/mockData';
 
 const TABS = [
   { id: 'intelligence', label: 'Activity', icon: Activity },
@@ -25,9 +27,11 @@ const TABS = [
 
 export default function SuperAdminDashboard() {
   const [activeTab, setActiveTab] = useState('intelligence');
-  const [stats, setStats] = useState(getSimulatedStats());
+  const [stats, setStats] = useState<any>(null);
 
   useEffect(() => {
+    // Initial load on client to prevent hydration mismatch
+    setStats(getSimulatedStats());
     const timer = setInterval(() => setStats(getSimulatedStats()), 5000);
     return () => clearInterval(timer);
   }, []);
@@ -69,7 +73,7 @@ export default function SuperAdminDashboard() {
       </header>
 
       {/* Global Quick Stats */}
-      {activeTab === 'intelligence' && (
+      {activeTab === 'intelligence' && stats && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <ListingCard className="p-8 border-brand-green/20 bg-brand-green/5 space-y-4">
             <div className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Protocol Volume</div>

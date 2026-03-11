@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react';
@@ -19,10 +20,13 @@ import { LIVE_ACTIVITY_MOCK, REGIONS } from '@/data/mockData';
 import { getSimulatedStats, generateLiveEvent } from '@/lib/simulation-engine';
 
 export const GlobalActivityIntelligence = () => {
-  const [stats, setStats] = useState(getSimulatedStats());
+  const [stats, setStats] = useState<any>(null);
   const [events, setEvents] = useState(LIVE_ACTIVITY_MOCK.events);
 
   useEffect(() => {
+    // Initial load on client to prevent hydration mismatch
+    setStats(getSimulatedStats());
+
     const interval = setInterval(() => {
       setStats(getSimulatedStats());
       
@@ -33,6 +37,17 @@ export const GlobalActivityIntelligence = () => {
     }, 3000);
     return () => clearInterval(interval);
   }, []);
+
+  if (!stats) {
+    return <div className="h-[400px] flex items-center justify-center text-text-muted uppercase font-mono text-xs tracking-widest">Synchronizing Node Data...</div>;
+  }
+
+  const statItems = [
+    { label: 'Total Node Users', val: stats.totalUsers.toLocaleString(), icon: Users, color: 'text-brand-green' },
+    { label: 'Agents Online', val: stats.onlineUsers.toLocaleString(), sub: 'Browsing now', icon: Activity, color: 'text-semantic-info' },
+    { label: 'Daily Orders', val: stats.dailyOrders.toLocaleString(), sub: 'Fulfilling', icon: ShoppingBag, color: 'text-semantic-warning' },
+    { label: 'Total Volume (ETH)', val: stats.totalVolumeEth, sub: 'Protocol Swaps', icon: CreditCard, color: 'text-white' },
+  ];
 
   return (
     <div className="space-y-12">
@@ -55,12 +70,7 @@ export const GlobalActivityIntelligence = () => {
 
       {/* Real-time Summary Widgets */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {[
-          { label: 'Total Node Users', val: stats.totalUsers.toLocaleString(), icon: Users, color: 'text-brand-green' },
-          { label: 'Agents Online', val: stats.onlineUsers.toLocaleString(), sub: 'Browsing now', icon: Activity, color: 'text-semantic-info' },
-          { label: 'Daily Orders', val: stats.dailyOrders.toLocaleString(), sub: 'Fulfilling', icon: ShoppingBag, color: 'text-semantic-warning' },
-          { label: 'Total Volume (ETH)', val: stats.totalVolumeEth, sub: 'Protocol Swaps', icon: CreditCard, color: 'text-white' },
-        ].map((stat, i) => (
+        {statItems.map((stat, i) => (
           <ListingCard key={i} variant="stats" className="p-6">
             <div className="flex items-center justify-between mb-4">
               <div className="p-2.5 rounded bg-brand-void border border-brand-border">
