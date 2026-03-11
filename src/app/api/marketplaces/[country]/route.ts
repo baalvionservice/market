@@ -2,20 +2,23 @@ import { NextResponse } from 'next/server';
 import { ALL_CATEGORIES, COUNTRY_MARKETPLACE_CONFIGS } from '@/data/mockData';
 
 export async function GET(request: Request, { params }: { params: Promise<{ country: string }> }) {
-  const { country } = await params;
-  const countryKey = country.toLowerCase();
+  const resolvedParams = await params;
+  const countryKey = resolvedParams.country.toLowerCase();
   
-  // Get config for this country from our unified config registry
+  // Get config for this country from our dynamic unified config registry
   const config = COUNTRY_MARKETPLACE_CONFIGS[countryKey];
   
   if (!config) {
     return NextResponse.json({
       success: false,
-      error: "Node not found"
+      error: "Node not found in registry"
     }, { status: 404 });
   }
   
-  const categories = ALL_CATEGORIES.filter(cat => config.categories.includes(cat.id));
+  // Dynamically map category IDs to full category objects
+  const categories = ALL_CATEGORIES.filter(cat => 
+    config.categories.includes(cat.id) && cat.status !== 'disabled'
+  );
 
   return NextResponse.json({
     success: true,

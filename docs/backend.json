@@ -1,66 +1,88 @@
 {
   "entities": {
-    "MarketplaceCategory": {
-      "title": "MarketplaceCategory",
-      "description": "Localized commerce node (Commodities, Hotels, etc.)",
+    "Region": {
+      "title": "Region",
+      "description": "Global geographic region (e.g., South Asia)",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
         "name": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Country": {
+      "title": "Country",
+      "description": "Sovereign state node within a region",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "regionId": { "type": "string" },
+        "code": { "type": "string" }
+      }
+    },
+    "MarketplaceHub": {
+      "title": "MarketplaceHub",
+      "description": "Country-level marketplace configuration",
+      "type": "object",
+      "properties": {
+        "countryId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "maintenance", "disabled"] },
+        "activeCategories": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "MarketplaceCategory": {
+      "title": "MarketplaceCategory",
+      "description": "Dynamic commerce sector (e.g., YouTube Marketplace, Real Estate)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
         "description": { "type": "string" },
         "icon": { "type": "string" },
-        "path": { "type": "string" },
-        "itemCount": { "type": "number" },
-        "color": { "type": "string" }
+        "status": { "type": "string", "enum": ["active", "disabled"] },
+        "countryId": { "type": "string" }
       },
-      "required": ["id", "name", "path"]
+      "required": ["id", "name", "slug", "countryId"]
     },
     "Listing": {
       "title": "Listing",
-      "description": "General commerce listing (Product, Service, Event)",
+      "description": "Individual trade asset (Product, Service, or Digital Asset)",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
         "title": { "type": "string" },
-        "category": { "type": "string" },
-        "country": { "type": "string" },
-        "state": { "type": "string" },
-        "city": { "type": "string" },
-        "price": { "type": "number" },
-        "crypto_price": { "type": "string" },
-        "seller_id": { "type": "string" },
-        "rating": { "type": "number" },
         "description": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "countryId": { "type": "string" },
+        "city": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "rating": { "type": "number" },
+        "images": { "type": "array", "items": { "type": "string" } },
         "status": { "type": "string", "enum": ["approved", "pending", "removed"] },
         "metadata": { "type": "object" }
       },
-      "required": ["id", "title", "price", "category"]
+      "required": ["id", "title", "price", "categoryId", "countryId"]
     },
     "Order": {
       "title": "Order",
-      "description": "Commercial transaction record",
+      "description": "Escrow transaction record",
       "type": "object",
       "properties": {
         "id": { "type": "string" },
-        "buyer_id": { "type": "string" },
-        "seller_id": { "type": "string" },
-        "listing_id": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "listingId": { "type": "string" },
         "price": { "type": "number" },
         "status": { "type": "string" },
-        "created_at": { "type": "string", "format": "date-time" }
-      }
-    },
-    "Review": {
-      "title": "Review",
-      "description": "User feedback for listings",
-      "type": "object",
-      "properties": {
-        "id": { "type": "string" },
-        "listing_id": { "type": "string" },
-        "buyer_id": { "type": "string" },
-        "rating": { "type": "number" },
-        "text": { "type": "string" },
-        "created_at": { "type": "string", "format": "date-time" }
+        "createdAt": { "type": "string", "format": "date-time" }
       }
     }
   },
@@ -68,21 +90,29 @@
     "providers": ["google.com", "password"]
   },
   "firestore": {
-    "/marketplaces/{countryCode}": {
-      "schema": { "$ref": "#/backend/entities/CountryMarketplace" },
-      "description": "Country-specific trade hub configurations"
+    "/regions/{regionId}": {
+      "schema": { "$ref": "#/backend/entities/Region" },
+      "description": "Global regions"
+    },
+    "/countries/{countryId}": {
+      "schema": { "$ref": "#/backend/entities/Country" },
+      "description": "Country nodes"
+    },
+    "/marketplaces/{countryId}": {
+      "schema": { "$ref": "#/backend/entities/MarketplaceHub" },
+      "description": "Country-level hub configurations"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
+      "description": "Dynamic marketplace sectors"
     },
     "/listings/{listingId}": {
       "schema": { "$ref": "#/backend/entities/Listing" },
-      "description": "Global distributed trade listings"
+      "description": "Trade assets and listings"
     },
     "/orders/{orderId}": {
       "schema": { "$ref": "#/backend/entities/Order" },
-      "description": "Escrow transaction records"
-    },
-    "/reviews/{reviewId}": {
-      "schema": { "$ref": "#/backend/entities/Review" },
-      "description": "Peer-to-peer verification logs"
+      "description": "Escrow orders"
     }
   }
 }

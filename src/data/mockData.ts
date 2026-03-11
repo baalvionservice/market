@@ -49,16 +49,13 @@ export const REGIONS: Region[] = [
 ];
 
 export const ALL_CATEGORIES: MarketplaceCategory[] = [
-  { id: 'commodities', name: 'Commodities Marketplace', description: 'Raw materials, bulk agriculture, and minerals.', icon: '🏗️', itemCount: 842, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
-  { id: 'electronics', name: 'Electronics Marketplace', description: 'Advanced hardware and tech equipment.', icon: '💻', itemCount: 890, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
-  { id: 'hotels', name: 'Hotel Booking', description: 'Elite accommodations and service nodes.', icon: '🏨', itemCount: 1240, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
-  { id: 'flights', name: 'Flight Booking', description: 'Global air travel routes and logistics.', icon: '✈️', itemCount: 560, path: 'flights', color: 'from-cyan-500/20 to-blue-600/20' },
-  { id: 'events', name: 'Event Booking', description: 'Concerts, summits, and live sessions.', icon: '🎫', itemCount: 320, path: 'events', color: 'from-pink-500/20 to-rose-600/20' },
-  { id: 'meetups', name: 'Offline Meetups', description: 'Localized professional networking nodes.', icon: '🤝', itemCount: 150, path: 'meetups', color: 'from-emerald-500/20 to-teal-600/20' },
-  { id: 'giftcards', name: 'Gift Cards', description: 'Digital assets and credit vouchers.', icon: '🎁', itemCount: 2100, path: 'giftcards', color: 'from-amber-400/20 to-yellow-600/20' },
-  { id: 'realestate', name: 'Real Estate', description: 'Commercial nodes and high-yield properties.', icon: '🏢', itemCount: 120, path: 'realestate', color: 'from-red-500/20 to-orange-600/20' },
-  { id: 'vehicles', name: 'Vehicle Marketplace', description: 'Logistics fleets and specialized transport.', icon: '🏎️', itemCount: 45, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
-  { id: 'services', name: 'Services Marketplace', description: 'Professional consulting and expert aid.', icon: '🛠️', itemCount: 412, path: 'services', color: 'from-teal-500/20 to-cyan-600/20' },
+  { id: 'cat_1', name: 'Electronics', slug: 'electronics', description: 'Advanced hardware and localized gadget nodes.', icon: '💻', status: 'active', countryId: 'india', itemCount: 1240, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
+  { id: 'cat_2', name: 'YouTube Marketplace', slug: 'youtube', description: 'Monetized channels and digital promotion assets.', icon: '🎬', status: 'active', countryId: 'india', itemCount: 842, path: 'youtube', color: 'from-red-500/20 to-rose-600/20' },
+  { id: 'cat_3', name: 'Instagram Marketplace', slug: 'instagram', description: 'High-engagement social nodes and account trade.', icon: '📸', status: 'active', countryId: 'india', itemCount: 560, path: 'instagram', color: 'from-pink-500/20 to-orange-600/20' },
+  { id: 'cat_4', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
+  { id: 'cat_5', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes and yield-bearing assets.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 150, path: 'realestate', color: 'from-blue-500/20 to-cyan-600/20' },
+  { id: 'cat_6', name: 'Hotels', slug: 'hotels', description: 'Elite accommodations and regional travel service.', icon: '🏨', status: 'active', countryId: 'germany', itemCount: 890, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
+  { id: 'cat_7', name: 'Vehicles', slug: 'vehicles', description: 'Specialized logistics and transport fleets.', icon: '🏎️', status: 'active', countryId: 'usa', itemCount: 412, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
 ];
 
 export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
@@ -67,82 +64,72 @@ export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
     countryCode: 'IN',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-IND-847',
-    categories: ['commodities', 'electronics', 'hotels', 'flights', 'events', 'meetups', 'giftcards']
+    categories: ['cat_1', 'cat_2', 'cat_3', 'cat_4', 'cat_5']
   },
   'germany': {
     country: 'Germany',
     countryCode: 'DE',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-DEU-912',
-    categories: ['hotels', 'flights', 'events', 'electronics']
+    categories: ['cat_6', 'cat_1']
   },
   'usa': {
     country: 'United States',
     countryCode: 'US',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-USA-112',
-    categories: ['electronics', 'vehicles', 'events', 'giftcards', 'services']
-  },
-  'uae': {
-    country: 'UAE',
-    countryCode: 'AE',
-    status: 'OPERATIONAL',
-    payoutKey: 'PROTO-SEC-UAE-445',
-    categories: ['hotels', 'realestate', 'vehicles', 'events', 'services']
+    categories: ['cat_1', 'cat_7', 'cat_3']
   }
 };
 
-export const TEACHERS: Teacher[] = [
-  { 
-    id: 't1', 
-    name: 'Priya Sharma', 
-    subject: 'Organic Chemistry', 
-    region: 'South Asia', 
-    regionId: 'sas',
-    country: 'India',
-    countryCode: 'IN',
-    students: 1240, 
-    sessions: 247, 
-    sales: '12.4 ETH', 
-    rating: 4.9, 
-    avatar: 'https://picsum.photos/seed/p1/200/200',
-    isLive: true,
-    tags: ['Chemistry', 'NEET', 'JEE'],
-    status: 'active'
-  },
-  { 
-    id: 't2', 
-    name: 'Yuki Tanaka', 
-    subject: 'High-Level Calculus', 
-    region: 'East Asia & Pacific', 
-    regionId: 'eap',
-    country: 'Japan',
-    countryCode: 'JP',
-    students: 890, 
-    sessions: 184, 
-    sales: '8.2 ETH', 
-    rating: 4.9, 
-    avatar: 'https://picsum.photos/seed/p2/200/200',
-    isLive: true,
-    tags: ['Math', 'Analysis', 'Engineering'],
-    status: 'active'
-  },
-];
-
 export const MARKETPLACE_PRODUCTS: Product[] = [
   {
-    id: 'p1',
-    title: 'High-Grade Lithium Concentrate',
-    description: 'Bulk supply of high-purity lithium for battery manufacturing. 99.9% purity verified.',
-    price: 15000,
-    crypto_price: '4.82',
-    category: 'Commodities',
-    region: 'Latin America & Caribbean',
-    regionId: 'lac',
-    country: 'Chile',
+    id: 'l_1',
+    title: 'Monetized Gaming Channel (50k Subs)',
+    description: 'High engagement YouTube channel in the gaming niche. 100% organic traffic.',
+    price: 4500,
+    crypto_price: '1.45',
+    category: 'YouTube Marketplace',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
     rating: 4.9,
-    purchases: 142,
-    seller: 'Andes Mining Group',
+    purchases: 12,
+    seller: 'DigitalAssetNode',
+    sellerVerified: true,
+    stock: 1,
+    status: 'approved'
+  },
+  {
+    id: 'l_2',
+    title: 'Instagram Fashion Hub (120k Followers)',
+    description: 'Global reach fashion account. Primary demographic: Europe and NA.',
+    price: 2800,
+    crypto_price: '0.92',
+    category: 'Instagram Marketplace',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
+    rating: 4.8,
+    purchases: 5,
+    seller: 'SocialBroker',
+    sellerVerified: true,
+    stock: 1,
+    status: 'approved'
+  },
+  {
+    id: 'l_3',
+    title: 'High-Grade Iron Ore (100 Tons)',
+    description: 'Raw industrial iron ore for bulk trade settlement.',
+    price: 12500,
+    crypto_price: '4.12',
+    category: 'Commodities',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
+    rating: 5.0,
+    purchases: 84,
+    seller: 'RawMaterialNodes',
     sellerVerified: true,
     stock: 500,
     status: 'approved'
@@ -158,40 +145,23 @@ export const MARKET_TICKER = [
 
 export const LIVE_ACTIVITY_MOCK = {
   events: [
-    { id: 'ev1', type: 'purchase', text: 'New lithium order from Chile node', time: '2m ago' },
-    { id: 'ev2', type: 'session', text: 'Priya Sharma started a live broadcast', time: '5m ago' },
-    { id: 'ev3', type: 'seller', text: 'New merchant "EuroThreads" joined Europe node', time: '12m ago' },
-  ],
-  transactions: [
-    { id: 'tx1', product: 'Lithium Concentrate', price: '15,000 USDT', region: 'LATAM', code: 'DIRECT', time: 'Just now' },
-    { id: 'tx2', product: 'Textile Guide', price: '450 USDT', region: 'Europe', code: 'MU10', time: '3m ago' },
+    { id: 'ev1', type: 'purchase', text: 'New YouTube node order from Mumbai', time: '2m ago' },
+    { id: 'ev2', type: 'category', text: 'Admin created new category: Instagram Hub', time: '5m ago' },
+    { id: 'ev3', type: 'seller', text: 'Verified merchant "SocialBroker" joined', time: '12m ago' },
   ],
   activeSessions: [
     { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
-    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia & Pacific', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT', viewers: 89, duration: '15:45', product: 'Math Intel', isLive: true, startTime: new Date().toISOString() },
-  ]
-};
-
-export const STATS = {
-  revenueData: [
-    { name: 'Mon', value: 2400 },
-    { name: 'Tue', value: 3398 },
-    { name: 'Wed', value: 9800 },
-    { name: 'Thu', value: 3908 },
-    { name: 'Fri', value: 4800 },
-    { name: 'Sat', value: 3800 },
-    { name: 'Sun', value: 4300 },
   ]
 };
 
 export const MOCK_USERS: UserProfile[] = Array.from({ length: 20 }).map((_, i) => ({
   id: `USR-${1000 + i}`,
-  name: i % 4 === 0 ? "Yuki Tanaka" : i % 4 === 1 ? "Aryan Mehta" : i % 4 === 2 ? "Marcus Wright" : "Elena K.",
+  name: i % 2 === 0 ? "Aryan Mehta" : "Elena K.",
   email: `user${i}@marketunderworld.com`,
   role: i % 4 === 0 ? 'TEACHER' : i % 4 === 1 ? 'STUDENT' : i % 4 === 2 ? 'SELLER' : 'STUDENT',
-  region: i % 2 === 0 ? "East Asia & Pacific" : "South Asia",
-  regionId: i % 2 === 0 ? "eap" : "sas",
-  country: i % 2 === 0 ? "Japan" : "India",
+  region: "South Asia",
+  regionId: "sas",
+  country: "India",
   avatar: `https://picsum.photos/seed/user${i}/100/100`,
   joinedDate: "Jan 2024",
   status: "active"
