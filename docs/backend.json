@@ -36,16 +36,31 @@
       },
       "required": ["id", "title", "price", "category"]
     },
-    "CountryMarketplace": {
-      "title": "CountryMarketplace",
-      "description": "Configuration for a specific country node",
+    "Order": {
+      "title": "Order",
+      "description": "Commercial transaction record",
       "type": "object",
       "properties": {
-        "country": { "type": "string" },
-        "countryCode": { "type": "string" },
-        "status": { "type": "string", "enum": ["OPERATIONAL", "OFFLINE", "MAINTENANCE"] },
-        "categories": { "type": "array", "items": { "type": "string" } },
-        "payoutKey": { "type": "string" }
+        "id": { "type": "string" },
+        "buyer_id": { "type": "string" },
+        "seller_id": { "type": "string" },
+        "listing_id": { "type": "string" },
+        "price": { "type": "number" },
+        "status": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User feedback for listings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "listing_id": { "type": "string" },
+        "buyer_id": { "type": "string" },
+        "rating": { "type": "number" },
+        "text": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
       }
     }
   },
@@ -53,10 +68,6 @@
     "providers": ["google.com", "password"]
   },
   "firestore": {
-    "/marketplace_categories/{categoryId}": {
-      "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
-      "description": "Master list of global commerce sectors"
-    },
     "/marketplaces/{countryCode}": {
       "schema": { "$ref": "#/backend/entities/CountryMarketplace" },
       "description": "Country-specific trade hub configurations"
@@ -64,6 +75,14 @@
     "/listings/{listingId}": {
       "schema": { "$ref": "#/backend/entities/Listing" },
       "description": "Global distributed trade listings"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/backend/entities/Order" },
+      "description": "Escrow transaction records"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/backend/entities/Review" },
+      "description": "Peer-to-peer verification logs"
     }
   }
 }

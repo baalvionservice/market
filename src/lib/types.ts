@@ -124,3 +124,25 @@ export interface UserProfile {
   joinedDate: string;
   status: 'active' | 'suspended';
 }
+
+export interface MarketplaceOrder {
+  id: string;
+  buyer_id: string;
+  seller_id: string;
+  listing_id: string;
+  item: string;
+  category: string;
+  store: string;
+  date: string;
+  amount: string;
+  status: 'Preparing' | 'Shipped' | 'Out for Delivery' | 'Delivered' | 'Cancelled';
+}
+
+export interface ListingReview {
+  id: string;
+  listing_id: string;
+  buyer_name: string;
+  rating: number;
+  text: string;
+  date: string;
+}

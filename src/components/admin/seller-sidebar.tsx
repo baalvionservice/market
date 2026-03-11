@@ -10,7 +10,9 @@ import {
   Truck,
   CreditCard, 
   LogOut,
-  ChevronRight
+  ChevronRight,
+  User,
+  Plus
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -27,7 +29,14 @@ const SELLER_NAV = [
     group: "LOGISTICS",
     items: [
       { name: "Trade Requests", path: "/seller-dashboard/orders", icon: Truck },
-      { name: "Node Analytics", path: "/seller-dashboard/analytics", icon: TrendingUp },
+      { name: "Sales Analytics", path: "/seller-dashboard/analytics", icon: TrendingUp },
+    ]
+  },
+  {
+    group: "PROFILE",
+    items: [
+      { name: "Public Storefront", path: "/marketplace/india", icon: User },
+      { name: "Financials", path: "/seller-dashboard/revenue", icon: CreditCard },
     ]
   }
 ];
@@ -41,10 +50,13 @@ export const SellerSidebar = () => {
         <Link href="/seller-dashboard" className="flex items-center gap-4 mb-8">
           <div className="w-12 h-12 rounded-xl bg-brand-green flex items-center justify-center text-black font-bold">NX</div>
           <div>
-            <h3 className="font-bold text-white leading-none">TechGadgets</h3>
+            <h3 className="font-bold text-white leading-none">Global Merchant</h3>
             <span className="text-[10px] font-bold text-brand-green uppercase tracking-widest">Merchant Node</span>
           </div>
         </Link>
+        <AppButton className="w-full h-10 text-[10px] uppercase font-mono tracking-widest">
+          <Plus className="w-3 h-3 mr-2" /> New Listing
+        </AppButton>
       </div>
 
       <nav className="flex-1 overflow-y-auto p-6 space-y-8 no-scrollbar">
@@ -84,3 +96,5 @@ export const SellerSidebar = () => {
     </div>
   )
 }
+
+import { AppButton } from "@/components/ui/AppButton";
