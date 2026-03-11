@@ -1,8 +1,6 @@
-/**
- * @fileOverview Centralized high-fidelity mock data for Market Underworld.
- */
+import { Region, Teacher, Product } from '@/lib/types';
 
-export const REGIONS = [
+export const REGIONS: Region[] = [
   { id: 'sas', name: 'South Asia', icon: '🌿', teachers: 42, sessions: 12, color: '#39FF14' },
   { id: 'eap', name: 'East Asia', icon: '🌏', teachers: 82, sessions: 24, color: '#3B82F6' },
   { id: 'eca', name: 'Europe', icon: '🌍', teachers: 104, sessions: 31, color: '#A855F7' },
@@ -12,7 +10,7 @@ export const REGIONS = [
   { id: 'ssa', name: 'Sub-Saharan Africa', icon: '🌍', teachers: 12, sessions: 4, color: '#F7931A' },
 ];
 
-export const TEACHERS = [
+export const TEACHERS: Teacher[] = [
   { 
     id: 't1', 
     name: 'Priya Sharma', 
@@ -51,12 +49,13 @@ export const TEACHERS = [
   },
 ];
 
-export const MARKETPLACE_PRODUCTS = [
+export const MARKETPLACE_PRODUCTS: Product[] = [
   {
     id: 'p1',
     title: 'High-Grade Lithium Concentrate',
     description: 'Bulk supply of high-purity lithium for battery manufacturing.',
     price: 15000,
+    crypto_price: '4.82',
     category: 'Commodities',
     region: 'Latin America',
     rating: 4.9,
@@ -68,6 +67,7 @@ export const MARKETPLACE_PRODUCTS = [
     title: 'European Textile Sourcing Guide',
     description: 'Verified directory of 50+ manufacturers in Portugal and Italy.',
     price: 450,
+    crypto_price: '450',
     category: 'Clothing',
     region: 'Europe',
     rating: 4.8,
@@ -79,6 +79,7 @@ export const MARKETPLACE_PRODUCTS = [
     title: 'VIP Dubai Penthouse Access',
     description: 'Exclusive 40% discount access for 5-star properties.',
     price: 1200,
+    crypto_price: '0.38',
     category: 'Hotel Booking',
     region: 'Middle East',
     rating: 5.0,
