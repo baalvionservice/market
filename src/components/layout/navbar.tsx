@@ -12,7 +12,9 @@ import {
   Search,
   X,
   Wallet,
-  Sparkles
+  Sparkles,
+  Gift,
+  Users
 } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
@@ -25,6 +27,7 @@ const NAV_ITEMS = [
   { name: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
   { name: 'Academy', path: '/education', icon: BookOpen },
   { name: 'Intel', path: '/forums', icon: MessageSquare },
+  { name: 'Premium', path: '/subscriptions', icon: Sparkles },
 ];
 
 export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean, isMarketplace?: boolean, isMatch?: boolean }) => {
@@ -96,6 +99,15 @@ export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean,
             <span className="text-[11px] font-mono font-bold text-white">0.842 ETH</span>
           </div>
 
+          <div className="hidden xl:flex items-center gap-2 border-l border-white/10 pl-4">
+            <Link href="/gift-cards" className="p-2.5 text-gray-500 hover:text-amber-500 transition-colors" title="Gift Cards">
+              <Gift className="w-5 h-5" />
+            </Link>
+            <Link href="/referrals" className="p-2.5 text-gray-500 hover:text-cyan-400 transition-colors" title="Referrals">
+              <Users className="w-5 h-5" />
+            </Link>
+          </div>
+
           <Link href="/student/dashboard" className="hidden lg:block">
             <NexusButton variant="ghost" size="sm" className="h-10 border border-white/5">
               Dashboard
@@ -147,7 +159,17 @@ export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean,
                   {item.name}
                 </Link>
               ))}
-              <div className="pt-8 border-t border-white/10">
+              <div className="flex gap-4 pt-8 border-t border-white/10">
+                <Link href="/gift-cards" className="flex-1 p-4 rounded-2xl bg-white/5 text-center" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Gift className="w-6 h-6 mx-auto mb-2 text-amber-500" />
+                  <span className="text-xs font-bold uppercase tracking-widest">Gifts</span>
+                </Link>
+                <Link href="/referrals" className="flex-1 p-4 rounded-2xl bg-white/5 text-center" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Users className="w-6 h-6 mx-auto mb-2 text-cyan-400" />
+                  <span className="text-xs font-bold uppercase tracking-widest">Refer</span>
+                </Link>
+              </div>
+              <div className="pt-8">
                 <Link href="/student/dashboard" className="flex items-center gap-6 text-xl font-bold text-[#A0A0B8]" onClick={() => setIsMobileMenuOpen(false)}>
                   <LayoutDashboard className="w-6 h-6" /> Student Portal
                 </Link>
