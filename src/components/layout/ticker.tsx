@@ -3,6 +3,7 @@
 import { TICKER_DATA } from "@/lib/mock-data"
 import { motion } from "framer-motion"
 import { TrendingUp, TrendingDown, Minus } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 export const CryptoTicker = () => {
   return (
@@ -26,8 +27,4 @@ export const CryptoTicker = () => {
       </div>
     </div>
   )
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(" ");
 }

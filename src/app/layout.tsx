@@ -3,12 +3,12 @@ import './globals.css';
 import { CryptoTicker } from "@/components/layout/ticker";
 import { ReadingProgressBar } from "@/components/layout/reading-progress";
 import { GlobalSearch } from "@/components/layout/global-search";
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'Market Under World | Nexus Platform',
   description: 'Global EdTech and Marketplace Platform - Learn. Trade. Connect.',
   viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
-  themeColor: '#0A0A0F',
 };
 
 export default function RootLayout({
@@ -33,10 +33,7 @@ export default function RootLayout({
           {children}
         </div>
 
-        {/* Global Cursor (Optional/Hidden on Mobile) */}
-        <div className="hidden lg:block">
-          {/* Custom Cursor Implementation could go here */}
-        </div>
+        <Toaster />
       </body>
     </html>
   );

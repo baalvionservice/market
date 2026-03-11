@@ -22,7 +22,7 @@ export const NexusButton = React.forwardRef<HTMLButtonElement, NexusButtonProps>
       secondary: "bg-[#1C1C28] text-white border border-[#2A2A3A] hover:bg-[#2A2A3A] hover:border-[#3A3A4A]",
       outline: "bg-transparent border border-[#2A2A3A] text-[#A0A0B8] hover:text-white hover:border-[#6C63FF]",
       ghost: "bg-transparent text-[#5A5A7A] hover:text-white hover:bg-white/5",
-      danger: "bg-[#FF3D57]/10 border border-[#FF3D57]/20 text-[#FF3D57] hover:bg-[#FF3D57] hover:text-white hover:shake",
+      danger: "bg-[#FF3D57]/10 border border-[#FF3D57]/20 text-[#FF3D57] hover:bg-[#FF3D57] hover:text-white",
       vip: "bg-gradient-to-br from-[#FFD600] to-[#FF9500] text-black hover:brightness-110 shadow-lg hover:shadow-[#FFD600]/30 shimmer-sweep",
     };
 

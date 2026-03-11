@@ -19,6 +19,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
 import { NexusBadge } from "../ui/nexus-card"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect } from "react"
+import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
   { name: 'Marketplace', path: '/marketplace', icon: ShoppingBag },
@@ -152,8 +153,4 @@ export const Navbar = ({ isForum, isMarketplace }: { isForum?: boolean, isMarket
       </AnimatePresence>
     </nav>
   )
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(" ");
 }
