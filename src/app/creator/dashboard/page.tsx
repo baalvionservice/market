@@ -42,7 +42,7 @@ export default function CreatorDashboard() {
           <div className="space-y-2">
             <div className="flex items-center gap-3">
               <Zap className="w-5 h-5 text-amber-500" />
-              <h1 className="text-4xl font-bold tracking-tight uppercase font-display italic leading-none">
+              <h1 className="text-4xl font-bold tracking-tight uppercase font-display italic leading-none text-white">
                 Creator <span className="text-amber-500">Terminal.</span>
               </h1>
             </div>

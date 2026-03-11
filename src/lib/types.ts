@@ -123,20 +123,6 @@ export interface CountryMarketplace {
   payoutKey: string;
 }
 
-export interface Session {
-  id: string;
-  title: string;
-  teacherName: string;
-  region: string;
-  regionId: string;
-  country: string;
-  viewers: number;
-  isLive: boolean;
-  duration?: string;
-  promotedProduct?: string;
-  startTime: string;
-}
-
 export interface UserIdentity {
   ip: string;
   country: string;
