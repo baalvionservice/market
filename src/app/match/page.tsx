@@ -57,7 +57,7 @@ export default function AIMatchLanding() {
           {[
             { icon: Brain, color: "bg-purple-500/10 text-purple-400", title: "Answer 13 Questions", desc: "Tell us your goals, style and availability" },
             { icon: Zap, color: "bg-cyan-500/10 text-cyan-400", title: "AI Analyzes 47 Factors", desc: "Our algorithm scores every teacher against your profile" },
-            { icon: Target, color: "bg-amber-500/10 text-amber-400", title: "Get Your Matches", desc: "Ranked by compatibility with detailed explanations" },
+            { icon: Target, color: "bg-amber-500/10 text-amber-400", title: "Get Your Matches", desc: "Ranked by compatibility with detailed match explanations" },
           ].map((step, i) => (
             <motion.div
               key={i}
