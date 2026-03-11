@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -10,20 +11,20 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 3.9%;
     --popover-foreground: 0 0% 98%;
-    --primary: 244 100% 67%; /* Electric Purple */
+    --primary: 244 100% 67%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 10% 12%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 10% 15%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 188 100% 50%; /* Cyan Blue */
+    --accent: 188 100% 50%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 10% 15%;
     --input: 240 10% 15%;
     --ring: 244 100% 67%;
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -32,12 +33,21 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased selection:bg-primary/30;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
-  }
+}
+
+.nexus-gradient-bg {
+  background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+}
+
+.nexus-gradient-text {
+  @apply bg-clip-text text-transparent nexus-gradient-bg;
+}
+
+.nexus-glass {
+  @apply bg-card/60 backdrop-blur-xl border border-white/5;
 }
 
 .cyber-grid {
@@ -47,10 +57,12 @@
   background-size: 40px 40px;
 }
 
-.glow-text {
-  text-shadow: 0 0 10px rgba(108, 99, 255, 0.5), 0 0 20px rgba(108, 99, 255, 0.3);
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
 }
 
-.glow-border {
-  box-shadow: 0 0 15px rgba(108, 99, 255, 0.2);
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
