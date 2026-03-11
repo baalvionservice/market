@@ -53,6 +53,18 @@ export interface Product {
   brand?: string;
   condition?: string;
   metadata?: Record<string, any>;
+  // YouTube Specific
+  type?: 'service' | 'asset' | 'investment';
+  creator_name?: string;
+  youtube_channel_link?: string;
+  investment_amount?: number;
+  expected_revenue?: number;
+  platform_fee?: number;
+  investor_share?: number;
+  is_live?: boolean;
+  stream_link?: string;
+  stream_start_time?: string;
+  revenue_generated?: number;
 }
 
 export interface MarketplaceCategory {
@@ -63,6 +75,9 @@ export interface MarketplaceCategory {
   itemCount: number;
   path: string;
   color: string;
+  slug: string;
+  status: string;
+  countryId: string;
 }
 
 export interface CountryMarketplace {

@@ -15,7 +15,8 @@ import {
   Database,
   Lock,
   ChevronRight,
-  LogOut
+  LogOut,
+  Youtube
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -33,7 +34,13 @@ const ADMIN_NAV = [
       { name: "User Registry", path: "/admin/users", icon: Users },
       { name: "Teacher Network", path: "/admin/teachers", icon: GraduationCap },
       { name: "Seller Marketplace", path: "/admin/sellers", icon: ShieldCheck },
-      { name: "Listing oversight", path: "/admin/marketplace", icon: ShoppingBag },
+      { name: "Listing Oversight", path: "/admin/marketplace", icon: ShoppingBag },
+    ]
+  },
+  {
+    group: "SPECIAL SECTORS",
+    items: [
+      { name: "YouTube Intelligence", path: "/admin/youtube-marketplace", icon: Youtube },
     ]
   },
   {
