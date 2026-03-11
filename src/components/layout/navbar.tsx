@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { NexusButton } from "../ui/nexus-button"
+import { AppButton } from "../ui/app-button"
 import { Menu, Search } from "lucide-react"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
@@ -19,7 +19,7 @@ export const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 h-16 z-50 flex items-center justify-center">
-      <div className="w-full h-full nexus-glass flex items-center justify-between px-6 md:px-12">
+      <div className="w-full h-full bg-white/80 backdrop-blur-xl border-b border-black/[0.05] flex items-center justify-between px-6 md:px-12">
         <Link href="/" className="flex items-center gap-2 group">
           <span className="font-bold text-lg tracking-tighter text-black uppercase">Market Underworld</span>
         </Link>
@@ -31,7 +31,7 @@ export const Navbar = () => {
               href={item.path} 
               className={cn(
                 "text-xs font-semibold uppercase tracking-widest transition-all",
-                pathname === item.path ? "text-primary" : "text-gray-500 hover:text-black"
+                pathname === item.path ? "text-blue-600" : "text-gray-500 hover:text-black"
               )}
             >
               {item.name}
@@ -44,7 +44,7 @@ export const Navbar = () => {
             <Search className="w-4 h-4" />
           </button>
           <Link href="/onboarding" className="hidden sm:block">
-            <NexusButton size="sm" variant="secondary">Join Network</NexusButton>
+            <AppButton size="sm" variant="secondary">Join Network</AppButton>
           </Link>
           <button 
             className="md:hidden p-2 text-gray-500 hover:text-black"

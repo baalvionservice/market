@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
 export const metadata: Metadata = {
-  title: "Market Underworld Forum | Global Intelligence",
+  title: "Market Underworld | Global Market Knowledge Network",
   description: "A hidden network for market knowledge and elite exchange.",
 };
 
@@ -21,8 +21,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans bg-background text-foreground antialiased`}>
+    <html lang="en" className="light" suppressHydrationWarning>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans bg-white text-black antialiased`}>
         <LanguageProvider>
           <NotificationProvider>
             <CryptoTicker />

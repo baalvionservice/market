@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/layout/navbar";
-import { NexusCard } from "@/components/ui/nexus-card";
-import { NexusButton } from "@/components/ui/nexus-button";
+import { ListingCard } from "@/components/ui/listing-card";
+import { AppButton } from "@/components/ui/app-button";
 import { Check, ShieldCheck, Zap, Globe, Lock } from "lucide-react";
 import { PREMIUM_PLANS } from "@/lib/api-mock";
 import { cn } from "@/lib/utils";
@@ -27,8 +27,8 @@ export default async function PremiumPage() {
             <div 
               key={plan.id} 
               className={cn(
-                "apple-card rounded-3xl p-12 flex flex-col h-full",
-                plan.recommended ? "border-primary/20 ring-1 ring-primary/10 shadow-lg" : "border-none bg-gray-50"
+                "bg-white border border-black/[0.05] shadow-sm transition-all duration-300 hover:shadow-md rounded-3xl p-12 flex flex-col h-full",
+                plan.recommended ? "border-blue-600/20 ring-1 ring-blue-600/10 shadow-lg" : "bg-gray-50"
               )}
             >
               <div className="mb-10">
@@ -41,24 +41,24 @@ export default async function PremiumPage() {
               <ul className="space-y-5 mb-12 flex-1">
                 {plan.features.map(f => (
                   <li key={f} className="flex items-start gap-3 text-sm text-gray-500 font-medium">
-                    <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
-              <NexusButton 
+              <AppButton 
                 variant={plan.recommended ? 'primary' : 'outline'} 
                 className="w-full h-14"
               >
                 Choose {plan.name}
-              </NexusButton>
+              </AppButton>
             </div>
           ))}
         </div>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-20 items-center p-12 md:p-20 bg-gray-50 rounded-[3rem]">
           <div className="space-y-10">
-            <h2 className="text-4xl font-bold tracking-tight">Built for serious players.</h2>
+            <h2 className="text-4xl font-bold tracking-tight text-black">Built for serious players.</h2>
             <div className="space-y-8">
               {[
                 { icon: Lock, title: 'Private Market Access', desc: 'Unlock unlisted project collaborations and verified trade signals.' },
@@ -67,17 +67,17 @@ export default async function PremiumPage() {
               ].map(item => (
                 <div key={item.title} className="flex gap-6">
                   <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm">
-                    <item.icon className="w-5 h-5 text-primary" />
+                    <item.icon className="w-5 h-5 text-blue-600" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-lg mb-1">{item.title}</h4>
+                    <h4 className="font-bold text-lg mb-1 text-black">{item.title}</h4>
                     <p className="text-sm text-gray-500 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-          <div className="apple-card p-10 rounded-[2.5rem] bg-white border-none">
+          <div className="bg-white border border-black/[0.05] shadow-sm transition-all duration-300 hover:shadow-md p-10 rounded-[2.5rem] bg-white border-none">
             <p className="text-lg text-gray-600 font-medium italic mb-10">"Professional status on Market Underworld reduced my deal negotiation time by 65%. The high-quality discourse is unmatched."</p>
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">

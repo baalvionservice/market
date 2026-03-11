@@ -72,10 +72,9 @@ export default function OnboardingPage() {
   };
 
   return (
-    <main className="min-h-screen relative flex flex-col items-center justify-center p-4 overflow-hidden bg-[#0A0A0F]">
+    <main className="min-h-screen relative flex flex-col items-center justify-center p-4 overflow-hidden bg-white">
       {/* Background Animation */}
-      <div className="absolute inset-0 z-0 opacity-20 cyber-grid pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-50 rounded-full blur-[120px] pointer-events-none" />
       
       {/* Progress Indicator */}
       {step > 1 && (
@@ -84,7 +83,7 @@ export default function OnboardingPage() {
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div 
                 key={i} 
-                className={`h-1 flex-1 rounded-full transition-all duration-500 ${step >= i ? 'bg-primary shadow-[0_0_10px_rgba(108,99,255,0.5)]' : 'bg-muted'}`}
+                className={`h-1 flex-1 rounded-full transition-all duration-500 ${step >= i ? 'bg-blue-600' : 'bg-gray-100'}`}
               />
             ))}
           </div>
@@ -103,25 +102,25 @@ export default function OnboardingPage() {
               className="text-center space-y-8"
             >
               <div className="flex justify-center mb-4">
-                <div className="p-4 rounded-2xl bg-primary/10 border border-primary/20 animate-pulse">
-                  <Terminal className="w-12 h-12 text-primary" />
+                <div className="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                  <Terminal className="w-12 h-12 text-blue-600" />
                 </div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter glow-text">
-                Market Underworld <span className="text-primary">Forum</span>
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-black">
+                Market Underworld
               </h1>
               <div className="space-y-4 max-w-2xl mx-auto">
-                <p className="text-xl text-accent font-mono">
-                  &gt; Accessing global underground market intelligence...
+                <p className="text-xl text-blue-600 font-mono">
+                  &gt; Accessing global market knowledge...
                 </p>
-                <p className="text-muted-foreground text-lg">
+                <p className="text-gray-500 text-lg">
                   A hidden network where developers, professionals, researchers, students, and thinkers exchange real market insights and knowledge.
                 </p>
               </div>
               <Button 
                 onClick={nextStep} 
                 size="lg" 
-                className="h-14 px-12 text-lg rounded-full glow-border hover:scale-105 transition-all"
+                className="h-14 px-12 text-lg rounded-full bg-black text-white hover:bg-gray-800 transition-all"
               >
                 Enter Network
               </Button>
@@ -131,18 +130,18 @@ export default function OnboardingPage() {
           {step === 2 && (
             <motion.div key="step2" variants={containerVariants} initial="initial" animate="animate" exit="exit" className="space-y-8">
               <div className="text-center">
-                <h2 className="text-3xl font-bold mb-2">Select Your Region</h2>
-                <p className="text-muted-foreground font-mono">Location nodes are required for intelligence routing.</p>
+                <h2 className="text-3xl font-bold mb-2 text-black">Select Your Region</h2>
+                <p className="text-gray-500 font-mono">Location nodes are required for intelligence routing.</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {options.regions.map((reg) => (
                   <Card 
                     key={reg.id}
                     onClick={() => { setData({...data, region: reg.name}); nextStep(); }}
-                    className={`p-6 cursor-pointer hover:border-primary transition-all group flex flex-col items-center gap-4 text-center bg-card/50 backdrop-blur-sm ${data.region === reg.name ? 'border-primary ring-1 ring-primary' : ''}`}
+                    className={`p-6 cursor-pointer hover:border-blue-600 transition-all group flex flex-col items-center gap-4 text-center bg-white border-black/[0.05] ${data.region === reg.name ? 'border-blue-600 ring-1 ring-blue-600' : ''}`}
                   >
                     <span className="text-4xl group-hover:scale-110 transition-transform">{reg.icon}</span>
-                    <h3 className="font-bold text-lg">{reg.name}</h3>
+                    <h3 className="font-bold text-lg text-black">{reg.name}</h3>
                   </Card>
                 ))}
               </div>
@@ -152,8 +151,8 @@ export default function OnboardingPage() {
           {step === 3 && (
             <motion.div key="step3" variants={containerVariants} initial="initial" animate="animate" exit="exit" className="space-y-8 max-w-2xl mx-auto w-full">
               <div className="text-center">
-                <h2 className="text-3xl font-bold mb-2">Purpose of Joining</h2>
-                <p className="text-muted-foreground font-mono">Define your objectives within the network.</p>
+                <h2 className="text-3xl font-bold mb-2 text-black">Purpose of Joining</h2>
+                <p className="text-gray-500 font-mono">Define your objectives within the network.</p>
               </div>
               <div className="space-y-4">
                 {[
@@ -172,14 +171,14 @@ export default function OnboardingPage() {
                           : [...data.purposes, purpose.label]
                       });
                     }}
-                    className={`p-6 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-4 ${data.purposes.includes(purpose.label) ? 'border-primary bg-primary/5' : 'border-border bg-card/50'}`}
+                    className={`p-6 rounded-xl border-2 cursor-pointer transition-all flex items-start gap-4 ${data.purposes.includes(purpose.label) ? 'border-blue-600 bg-blue-50' : 'border-black/[0.05] bg-white'}`}
                   >
-                    <div className={`mt-1 w-6 h-6 rounded flex items-center justify-center border-2 ${data.purposes.includes(purpose.label) ? 'bg-primary border-primary' : 'border-muted-foreground'}`}>
+                    <div className={`mt-1 w-6 h-6 rounded flex items-center justify-center border-2 ${data.purposes.includes(purpose.label) ? 'bg-blue-600 border-blue-600' : 'border-gray-300'}`}>
                       {data.purposes.includes(purpose.label) && <Zap className="w-4 h-4 text-white fill-white" />}
                     </div>
                     <div>
-                      <h3 className="font-bold text-lg">{purpose.label}</h3>
-                      <p className="text-muted-foreground">{purpose.desc}</p>
+                      <h3 className="font-bold text-lg text-black">{purpose.label}</h3>
+                      <p className="text-gray-500">{purpose.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -188,7 +187,7 @@ export default function OnboardingPage() {
                 <Button 
                   disabled={data.purposes.length === 0} 
                   onClick={nextStep}
-                  className="h-12 px-8"
+                  className="h-12 px-8 bg-black text-white"
                 >
                   Confirm Objectives
                 </Button>
@@ -199,18 +198,18 @@ export default function OnboardingPage() {
           {step === 4 && (
             <motion.div key="step4" variants={containerVariants} initial="initial" animate="animate" exit="exit" className="space-y-8">
               <div className="text-center">
-                <h2 className="text-3xl font-bold mb-2">Primary Role</h2>
-                <p className="text-muted-foreground font-mono">How do you classify your contribution to the exchange?</p>
+                <h2 className="text-3xl font-bold mb-2 text-black">Primary Role</h2>
+                <p className="text-gray-500 font-mono">How do you classify your contribution to the exchange?</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {options.roles.map((role) => (
                   <Card 
                     key={role.id}
                     onClick={() => { setData({...data, role: role.name}); nextStep(); }}
-                    className={`p-6 cursor-pointer hover:border-primary transition-all flex flex-col gap-2 bg-card/50 backdrop-blur-sm ${data.role === role.name ? 'border-primary ring-1 ring-primary' : ''}`}
+                    className={`p-6 cursor-pointer hover:border-blue-600 transition-all flex flex-col gap-2 bg-white border-black/[0.05] ${data.role === role.name ? 'border-blue-600 ring-1 ring-blue-600' : ''}`}
                   >
-                    <h3 className="font-bold text-xl text-primary">{role.name}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{role.description}</p>
+                    <h3 className="font-bold text-xl text-blue-600">{role.name}</h3>
+                    <p className="text-sm text-gray-500 leading-relaxed">{role.description}</p>
                   </Card>
                 ))}
               </div>
@@ -220,8 +219,8 @@ export default function OnboardingPage() {
           {step === 5 && (
             <motion.div key="step5" variants={containerVariants} initial="initial" animate="animate" exit="exit" className="space-y-8 max-w-md mx-auto w-full">
               <div className="text-center">
-                <h2 className="text-3xl font-bold mb-2">Experience Level</h2>
-                <p className="text-muted-foreground font-mono">The network calibrates to your depth.</p>
+                <h2 className="text-3xl font-bold mb-2 text-black">Experience Level</h2>
+                <p className="text-gray-500 font-mono">The network calibrates to your depth.</p>
               </div>
               <div className="grid grid-cols-1 gap-3">
                 {options.levels.map((lvl) => (
@@ -229,11 +228,11 @@ export default function OnboardingPage() {
                     key={lvl.id}
                     variant={data.experience === lvl.name ? 'default' : 'outline'}
                     onClick={() => { setData({...data, experience: lvl.name}); nextStep(); }}
-                    className="h-16 text-lg justify-start px-8 group relative overflow-hidden"
+                    className={`h-16 text-lg justify-start px-8 group relative overflow-hidden ${data.experience === lvl.name ? 'bg-blue-600 text-white' : 'border-black/[0.05] text-black'}`}
                   >
                     <div className="flex items-center gap-4 w-full">
-                      <span className="opacity-50 font-mono">0{lvl.val}</span>
-                      <span className="flex-1 text-left">{lvl.name}</span>
+                      <span className="opacity-50 font-mono text-black">0{lvl.val}</span>
+                      <span className="flex-1 text-left text-black">{lvl.name}</span>
                       <ChevronRight className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0" />
                     </div>
                   </Button>
@@ -245,14 +244,14 @@ export default function OnboardingPage() {
           {step === 6 && (
             <motion.div key="step6" variants={containerVariants} initial="initial" animate="animate" exit="exit" className="space-y-8 max-w-xl mx-auto w-full text-center">
               <div className="flex justify-center mb-4">
-                <div className="p-4 rounded-full bg-primary/10 border border-primary/20">
-                  <Shield className="w-16 h-16 text-primary" />
+                <div className="p-4 rounded-full bg-blue-50 border border-blue-100">
+                  <Shield className="w-16 h-16 text-blue-600" />
                 </div>
               </div>
               <div className="space-y-4">
-                <h2 className="text-3xl font-bold">Community Agreement</h2>
-                <div className="p-6 bg-card/50 border border-border rounded-2xl text-left text-muted-foreground leading-relaxed">
-                  Market Underworld Forum is a global discussion platform built for serious knowledge exchange. We maintain high standards of discourse and expect all nodes to contribute value.
+                <h2 className="text-3xl font-bold text-black">Community Agreement</h2>
+                <div className="p-6 bg-gray-50 border border-black/[0.05] rounded-2xl text-left text-gray-500 leading-relaxed">
+                  Market Underworld is a global platform built for serious knowledge exchange. We maintain high standards of discourse and expect all nodes to contribute value.
                 </div>
               </div>
               <div className="flex items-center justify-center gap-3 py-4">
@@ -261,16 +260,16 @@ export default function OnboardingPage() {
                   checked={data.agreement} 
                   onCheckedChange={(checked) => setData({...data, agreement: checked as boolean})} 
                 />
-                <label htmlFor="agree" className="text-sm font-medium cursor-pointer">
+                <label htmlFor="agree" className="text-sm font-medium cursor-pointer text-black">
                   I agree to follow the community guidelines.
                 </label>
               </div>
               <div className="flex gap-4">
-                <Button variant="ghost" onClick={prevStep} className="flex-1 h-14">Back</Button>
+                <Button variant="ghost" onClick={prevStep} className="flex-1 h-14 text-black">Back</Button>
                 <Button 
                   disabled={!data.agreement || loading} 
                   onClick={handleSubmit}
-                  className="flex-[2] h-14 text-lg font-bold glow-border"
+                  className="flex-[2] h-14 text-lg font-bold bg-black text-white"
                 >
                   {loading ? <Loader2 className="w-6 h-6 animate-spin mr-2" /> : <Zap className="w-5 h-5 mr-2" />}
                   Enter Forum
