@@ -1,19 +1,51 @@
 "use client"
 
-import React, { use } from 'react';
+import React, { use, useState, useEffect } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
-import { COUNTRY_CATEGORIES } from '@/data/mockData';
-import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Zap } from 'lucide-react';
+import { MarketplaceCategory } from '@/lib/types';
+import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Zap, RefreshCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function CountryMarketplaceHub({ params }: { params: Promise<{ country: string }> }) {
   const { country } = use(params);
-  const formattedCountry = country.charAt(0).toUpperCase() + country.slice(1);
+  const [data, setData] = useState<{ name: string, categories: MarketplaceCategory[], nodeStatus: string, payoutKey: string } | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchHub = async () => {
+      setIsLoading(true);
+      try {
+        const res = await fetch(`/api/marketplaces/${country}`);
+        const result = await res.json();
+        if (result.success) {
+          setData(result.data);
+        }
+      } catch (e) {
+        console.error("Failed to initialize country hub protocol", e);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchHub();
+  }, [country]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-brand-base flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <RefreshCcw className="w-10 h-10 text-brand-green animate-spin mx-auto" />
+          <p className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Initializing Node: {country.toUpperCase()}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!data) return null;
 
   return (
     <div className="min-h-screen bg-brand-base text-text-primary">
@@ -24,31 +56,31 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
-                <MapPin className="w-4 h-4" /> Localized Node Detection
+                <MapPin className="w-4 h-4" /> Node Detection: {data.name}
               </div>
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight uppercase italic font-display">
-                {formattedCountry} <span className="text-brand-green">Exchange.</span>
+                {data.name} <span className="text-brand-green">Exchange.</span>
               </h1>
               <p className="text-text-secondary text-xl max-w-2xl font-mono uppercase text-sm tracking-widest leading-relaxed">
-                Direct access to localized trade protocols, commodities, and service nodes for the {formattedCountry} region.
+                Localized trade protocols, commodities, and service nodes for the {data.name} region.
               </p>
             </div>
             
-            <div className="p-6 bg-brand-surface border border-brand-border rounded-xl space-y-4 w-full md:w-80">
+            <div className="p-6 bg-brand-surface border border-brand-border rounded-xl space-y-4 w-full md:w-80 shadow-2xl">
               <div className="flex justify-between items-center text-[10px] font-bold text-text-muted uppercase">
                 <span>Node Status</span>
-                <span className="text-brand-green">Operational</span>
+                <span className="text-brand-green">{data.nodeStatus}</span>
               </div>
               <div className="flex items-center gap-3">
                 <ShieldCheck className="w-5 h-5 text-brand-green" />
-                <div className="font-mono text-xs text-white">PROTO-SEC-8472-IN</div>
+                <div className="font-mono text-xs text-white">{data.payoutKey}</div>
               </div>
             </div>
           </div>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {COUNTRY_CATEGORIES.map((cat, i) => (
+          {data.categories.map((cat, i) => (
             <motion.div
               key={cat.id}
               initial={{ opacity: 0, y: 20 }}
@@ -84,20 +116,19 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
           ))}
         </div>
 
-        {/* Local Node Activity */}
         <section className="mt-32 space-y-8">
           <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
-            <Terminal className="w-4 h-4" /> Live Node Telemetry
+            <Terminal className="w-4 h-4" /> Local Node Telemetry
           </div>
           <ListingCard className="p-8 bg-brand-void border-brand-border">
             <div className="space-y-4 font-mono text-[11px] text-text-muted">
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>Initializing localized trade handshake for {formattedCountry} Node...</span>
+                <span>Initializing localized trade handshake for {data.name} Node...</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>Synchronizing commodity inventory with central registry...</span>
+                <span>Synchronizing {data.categories.length} commerce sectors with central registry...</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>

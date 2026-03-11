@@ -10,7 +10,8 @@
         "description": { "type": "string" },
         "icon": { "type": "string" },
         "path": { "type": "string" },
-        "itemCount": { "type": "number" }
+        "itemCount": { "type": "number" },
+        "color": { "type": "string" }
       },
       "required": ["id", "name", "path"]
     },
@@ -25,7 +26,18 @@
         "country": { "type": "string" },
         "price": { "type": "string" },
         "seller": { "type": "string" },
-        "status": { "type": "string", "enum": ["approved", "pending", "removed"] }
+        "status": { "type": "string", "enum": ["approved", "pending", "removed"] },
+        "metadata": { "type": "object" }
+      }
+    },
+    "CountryMarketplace": {
+      "title": "CountryMarketplace",
+      "description": "Configuration for a specific country node",
+      "type": "object",
+      "properties": {
+        "country": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "activeCategories": { "type": "array", "items": { "type": "string" } }
       }
     }
   },
@@ -36,6 +48,10 @@
     "/marketplace_categories/{categoryId}": {
       "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
       "description": "Master list of commerce sectors"
+    },
+    "/marketplaces/{countryCode}": {
+      "schema": { "$ref": "#/backend/entities/CountryMarketplace" },
+      "description": "Country-specific category configurations"
     },
     "/countries/{countryCode}/listings/{listingId}": {
       "schema": { "$ref": "#/backend/entities/Listing" },

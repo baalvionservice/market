@@ -40,41 +40,34 @@ export const REGIONS: Region[] = [
   { 
     id: 'mena', 
     name: 'Middle East & North Africa', 
-    icon: '🕌', 
+    icon: '🇲🇦', 
     teachers: 832, 
     sessions: 19, 
     color: '#F59E0B',
     countries: ['Saudi Arabia', 'UAE', 'Egypt', 'Qatar', 'Morocco']
   },
-  { 
-    id: 'lac', 
-    name: 'Latin America & Caribbean', 
-    icon: '🌎', 
-    teachers: 945, 
-    sessions: 24, 
-    color: '#EF4444',
-    countries: ['Brazil', 'Mexico', 'Argentina', 'Chile', 'Colombia']
-  },
-  { 
-    id: 'ssa', 
-    name: 'Sub-Saharan Africa', 
-    icon: '🌍', 
-    teachers: 412, 
-    sessions: 14, 
-    color: '#F7931A',
-    countries: ['Nigeria', 'South Africa', 'Kenya', 'Ghana', 'Ethiopia']
-  },
 ];
 
-export const COUNTRY_CATEGORIES: MarketplaceCategory[] = [
+export const ALL_CATEGORIES: MarketplaceCategory[] = [
   { id: 'commodities', name: 'Commodities Marketplace', description: 'Raw materials, bulk agriculture, and minerals.', icon: '🏗️', itemCount: 842, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
   { id: 'hotels', name: 'Hotel Booking', description: 'Elite accommodations and service nodes.', icon: '🏨', itemCount: 1240, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
   { id: 'flights', name: 'Flight Booking', description: 'Global air travel routes and logistics.', icon: '✈️', itemCount: 560, path: 'flights', color: 'from-cyan-500/20 to-blue-600/20' },
-  { id: 'events', name: 'Event Booking', description: 'Conferences, summits, and live sessions.', icon: '🎫', itemCount: 320, path: 'events', color: 'from-pink-500/20 to-rose-600/20' },
+  { id: 'events', name: 'Event Booking', description: 'Concerts, summits, and live sessions.', icon: '🎫', itemCount: 320, path: 'events', color: 'from-pink-500/20 to-rose-600/20' },
   { id: 'meetups', name: 'Offline Meetups', description: 'Localized professional networking nodes.', icon: '🤝', itemCount: 150, path: 'meetups', color: 'from-emerald-500/20 to-teal-600/20' },
   { id: 'giftcards', name: 'Gift Cards', description: 'Digital assets and credit vouchers.', icon: '🎁', itemCount: 2100, path: 'giftcards', color: 'from-amber-400/20 to-yellow-600/20' },
   { id: 'electronics', name: 'Electronics Marketplace', description: 'Advanced hardware and tech equipment.', icon: '💻', itemCount: 890, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
+  { id: 'realestate', name: 'Real Estate', description: 'Commercial nodes and high-yield properties.', icon: '🏢', itemCount: 120, path: 'realestate', color: 'from-red-500/20 to-orange-600/20' },
+  { id: 'vehicles', name: 'Vehicles', description: 'Logistics fleets and specialized transport.', icon: '🏎️', itemCount: 45, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
 ];
+
+export const COUNTRY_CONFIGS: Record<string, string[]> = {
+  'india': ['commodities', 'hotels', 'flights', 'events', 'meetups', 'giftcards', 'electronics'],
+  'germany': ['hotels', 'flights', 'events', 'electronics'],
+  'usa': ['electronics', 'events', 'giftcards', 'vehicles', 'realestate'],
+  'uae': ['hotels', 'realestate', 'vehicles', 'events'],
+};
+
+export const COUNTRY_CATEGORIES = ALL_CATEGORIES.filter(c => ['commodities', 'hotels', 'flights', 'electronics'].includes(c.id));
 
 export const TEACHERS: Teacher[] = [
   { 
@@ -129,23 +122,6 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     seller: 'Andes Mining Group',
     sellerVerified: true,
     stock: 500,
-    status: 'approved'
-  },
-  {
-    id: 'p2',
-    title: 'European Textile Sourcing Guide',
-    description: 'Verified directory of 50+ manufacturers in Portugal and Italy for high-end fashion.',
-    price: 450,
-    crypto_price: '450',
-    category: 'Clothing',
-    region: 'Europe & Central Asia',
-    regionId: 'eca',
-    country: 'Portugal',
-    rating: 4.8,
-    purchases: 842,
-    seller: 'EuroThreads',
-    sellerVerified: true,
-    stock: 1000,
     status: 'approved'
   }
 ];

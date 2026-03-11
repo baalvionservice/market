@@ -1,24 +1,22 @@
 import { NextResponse } from 'next/server';
-import { REGIONS, COUNTRY_CATEGORIES } from '@/data/mockData';
+import { ALL_CATEGORIES, COUNTRY_CONFIGS } from '@/data/mockData';
 
 export async function GET(request: Request, { params }: { params: Promise<{ country: string }> }) {
   const { country } = await params;
+  const countryKey = country.toLowerCase();
   
-  // Simulate database search for country-region mapping
-  const region = REGIONS.find(r => r.countries.some(c => c.toLowerCase() === country.toLowerCase()));
-
-  if (!region) {
-    return NextResponse.json({ success: false, error: 'Geographic node not found' }, { status: 404 });
-  }
+  // Get category IDs for this country, fallback to default set if not found
+  const activeCategoryIds = COUNTRY_CONFIGS[countryKey] || ['commodities', 'hotels', 'flights', 'electronics'];
+  
+  const categories = ALL_CATEGORIES.filter(cat => activeCategoryIds.includes(cat.id));
 
   return NextResponse.json({
     success: true,
     data: {
       name: country.charAt(0).toUpperCase() + country.slice(1),
-      region: region.name,
-      regionId: region.id,
-      categories: COUNTRY_CATEGORIES,
-      activeNodes: Math.floor(Math.random() * 10) + 5
+      categories: categories,
+      nodeStatus: 'OPERATIONAL',
+      payoutKey: `PROTO-SEC-${Math.random().toString(36).substr(2, 4).toUpperCase()}-${countryKey.substring(0, 2).toUpperCase()}`
     }
   });
 }
