@@ -1,4 +1,4 @@
-import { Region, Teacher, Product } from '@/lib/types';
+import { Region, Teacher, Product, Session } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -160,6 +160,21 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     seller: 'Desert Capital',
     sellerVerified: true
   },
+  {
+    id: 'p4',
+    title: 'Precision Lab Glassware Set',
+    description: 'Specialized boron-silicate glassware for organic chemistry labs.',
+    price: 850,
+    crypto_price: '0.27',
+    category: 'Commodities',
+    region: 'South Asia',
+    regionId: 'sas',
+    country: 'India',
+    rating: 4.7,
+    purchases: 312,
+    seller: 'Mumbai Science Supply',
+    sellerVerified: true
+  },
 ];
 
 export const MARKET_TICKER = [
@@ -185,8 +200,9 @@ export const LIVE_ACTIVITY_MOCK = {
     { id: 'tx5', product: 'Sourcing Intel', price: '800 USDT', region: 'East Asia', code: 'MU10', time: '15m ago' },
   ],
   activeSessions: [
-    { id: 's1', teacher: 'Priya Sharma', region: 'South Asia', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4' },
-    { id: 's2', teacher: 'Yuki Tanaka', region: 'East Asia', title: 'Calculus for HFT Protocols', viewers: 89, duration: '15:45', product: 'Math Intel Pack' },
+    { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4' },
+    { id: 's2', teacherName: 'Yuki Tanaka', region: 'East Asia', regionId: 'eap', country: 'Japan', title: 'Calculus for HFT Protocols', viewers: 89, duration: '15:45', product: 'Math Intel Pack' },
+    { id: 's3', teacherName: 'Marcus Aurelius', region: 'Europe', regionId: 'eca', country: 'Italy', title: 'Philosophy of Market Trade', viewers: 210, duration: '05:12', product: 'Digital Stoic' },
   ]
 };
 

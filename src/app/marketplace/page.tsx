@@ -14,23 +14,37 @@ import {
   ArrowRight, 
   ChevronRight,
   Lock,
-  MapPin
+  MapPin,
+  Sparkles
 } from 'lucide-react';
+import { useIdentity } from '@/context/identity-context';
 import { cn } from '@/lib/utils';
 
 export default function MarketplaceHub() {
+  const { identity } = useIdentity();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("All");
   const [selectedCountry, setSelectedCountry] = useState("All");
 
   const filteredProducts = useMemo(() => {
-    return MARKETPLACE_PRODUCTS.filter(p => {
+    let list = MARKETPLACE_PRODUCTS.filter(p => {
       const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase());
       const matchesRegion = selectedRegion === "All" || p.regionId === selectedRegion;
       const matchesCountry = selectedCountry === "All" || p.country === selectedCountry;
       return matchesSearch && matchesRegion && matchesCountry;
     });
-  }, [searchQuery, selectedRegion, selectedCountry]);
+
+    // Prioritize regional identity if no specific filter is active
+    if (identity && selectedRegion === "All" && selectedCountry === "All" && !searchQuery) {
+      list = [...list].sort((a, b) => {
+        if (a.regionId === identity.regionId) return -1;
+        if (b.regionId === identity.regionId) return 1;
+        return 0;
+      });
+    }
+
+    return list;
+  }, [searchQuery, selectedRegion, selectedCountry, identity]);
 
   const activeCountries = useMemo(() => {
     if (selectedRegion === "All") return [];
@@ -79,6 +93,7 @@ export default function MarketplaceHub() {
                 <Globe className="w-3.5 h-3.5 text-text-muted" />
                 <select 
                   onChange={handleRegionChange}
+                  value={selectedRegion}
                   className="bg-transparent border-none text-[10px] font-bold text-white uppercase tracking-widest focus:ring-0 py-2 outline-none cursor-pointer"
                 >
                   <option value="All">All Regions</option>
@@ -91,6 +106,7 @@ export default function MarketplaceHub() {
                   <MapPin className="w-3.5 h-3.5 text-text-muted" />
                   <select 
                     onChange={handleCountryChange}
+                    value={selectedCountry}
                     className="bg-transparent border-none text-[10px] font-bold text-white uppercase tracking-widest focus:ring-0 py-2 outline-none cursor-pointer"
                   >
                     <option value="All">All Countries</option>
@@ -100,11 +116,25 @@ export default function MarketplaceHub() {
               )}
             </div>
           </div>
+
+          {identity && selectedRegion === "All" && (
+            <div className="flex items-center gap-2 text-[10px] font-bold text-brand-green uppercase tracking-widest bg-brand-green/5 w-fit px-4 py-2 rounded-full border border-brand-green/20">
+              <Sparkles className="w-3 h-3" /> PRIORITIZING LOCAL NODE: {identity.region.toUpperCase()}
+            </div>
+          )}
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((item, idx) => (
-            <ListingCard key={item.id} index={idx} className="p-0 border-brand-border bg-brand-surface overflow-hidden group">
+            <ListingCard key={item.id} index={idx} className={cn(
+              "p-0 border-brand-border bg-brand-surface overflow-hidden group relative",
+              identity?.regionId === item.regionId && "border-brand-green/30"
+            )}>
+              {identity?.regionId === item.regionId && (
+                <div className="absolute top-4 right-4 z-20">
+                  <Badge variant="success">LOCAL</Badge>
+                </div>
+              )}
               <div className="flex flex-col h-full">
                 <div className="bg-brand-void relative h-48">
                   <div className="absolute inset-0 bg-gradient-to-br from-brand-green/10 to-transparent" />
@@ -112,7 +142,7 @@ export default function MarketplaceHub() {
                     {item.sellerVerified ? <ShieldCheck className="w-24 h-24 text-brand-green" /> : <Globe className="w-24 h-24" />}
                   </div>
                   <div className="absolute top-4 left-4">
-                    <Badge variant="success" className="font-mono text-[8px]">{item.category}</Badge>
+                    <Badge variant="info" className="font-mono text-[8px]">{item.category}</Badge>
                   </div>
                   <div className="absolute bottom-4 right-4 text-[9px] font-bold text-text-muted uppercase tracking-widest bg-brand-void/80 px-2 py-1 rounded border border-brand-border">
                     {item.country} • {item.region}

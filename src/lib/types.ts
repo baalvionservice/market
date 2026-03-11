@@ -47,8 +47,22 @@ export interface Session {
   title: string;
   teacherName: string;
   region: string;
+  regionId: string;
   country: string;
   viewers: number;
   isLive: boolean;
+  duration?: string;
   promotedProduct?: string;
+}
+
+export interface UserIdentity {
+  ip: string;
+  country: string;
+  countryCode: string;
+  region: string;
+  regionId: string;
+  city: string;
+  language: string;
+  timezone: string;
+  detectedAt: string;
 }
