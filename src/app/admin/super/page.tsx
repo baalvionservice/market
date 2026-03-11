@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
 import { GlobalActivityIntelligence } from '@/components/admin/GlobalActivityIntelligence';
@@ -15,6 +15,7 @@ import {
   LayoutDashboard
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getSimulatedStats } from '@/lib/simulation-engine';
 
 const TABS = [
   { id: 'intelligence', label: 'Activity', icon: Activity },
@@ -24,6 +25,12 @@ const TABS = [
 
 export default function SuperAdminDashboard() {
   const [activeTab, setActiveTab] = useState('intelligence');
+  const [stats, setStats] = useState(getSimulatedStats());
+
+  useEffect(() => {
+    const timer = setInterval(() => setStats(getSimulatedStats()), 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleTabChange = (id: string) => setActiveTab(id);
 
@@ -33,12 +40,12 @@ export default function SuperAdminDashboard() {
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <LayoutDashboard className="w-5 h-5 text-brand-green" />
-            <h1 className="text-4xl font-bold tracking-tight uppercase font-display italic">
+            <h1 className="text-4xl font-bold tracking-tight uppercase font-display italic leading-none">
               Command <span className="text-brand-green">Terminal.</span>
             </h1>
           </div>
           <p className="text-text-muted font-medium uppercase tracking-widest text-[10px]">
-            Global Node Administration • Level 5 Clearance
+            Global Node Administration • 50,000 Agents • Level 5 Clearance
           </p>
         </div>
         
@@ -61,6 +68,27 @@ export default function SuperAdminDashboard() {
         </div>
       </header>
 
+      {/* Global Quick Stats */}
+      {activeTab === 'intelligence' && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ListingCard className="p-8 border-brand-green/20 bg-brand-green/5 space-y-4">
+            <div className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Protocol Volume</div>
+            <div className="text-4xl font-bold text-white font-mono">{stats.totalRevenueUsdt} <span className="text-lg opacity-40">USDT</span></div>
+            <p className="text-xs text-text-muted">Total marketplace revenue processed across all nodes.</p>
+          </ListingCard>
+          <ListingCard className="p-8 border-white/5 bg-white/[0.02] space-y-4">
+            <div className="text-[10px] font-bold text-text-muted uppercase tracking-[0.3em]">Network Population</div>
+            <div className="text-4xl font-bold text-white font-mono">{stats.totalUsers.toLocaleString()}</div>
+            <p className="text-xs text-text-muted">Active students, teachers, and merchants in registry.</p>
+          </ListingCard>
+          <ListingCard className="p-8 border-white/5 bg-white/[0.02] space-y-4">
+            <div className="text-[10px] font-bold text-text-muted uppercase tracking-[0.3em]">Trade Efficiency</div>
+            <div className="text-4xl font-bold text-white font-mono">99.9%</div>
+            <p className="text-xs text-text-muted">Successful automated escrow releases in last 24h.</p>
+          </ListingCard>
+        </div>
+      )}
+
       <main>
         {activeTab === 'intelligence' && <GlobalActivityIntelligence />}
         {activeTab === 'regions' && <GlobalRegionIntelligence />}
@@ -69,17 +97,17 @@ export default function SuperAdminDashboard() {
           <div className="space-y-12">
             <ListingCard className="p-10 border-brand-border bg-brand-surface">
               <div className="flex items-center justify-between mb-12">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-text-muted">Global System Logs</h3>
-                <AppButton variant="secondary" size="sm" className="font-mono text-[10px]">Sync Registry</AppButton>
+                <h3 className="text-sm font-bold uppercase tracking-widest text-text-muted">Global System Registry</h3>
+                <AppButton variant="secondary" size="sm" className="font-mono text-[10px] uppercase">Verify All Nodes</AppButton>
               </div>
               <div className="space-y-4">
-                {[1, 2, 3, 4, 5].map((i) => (
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                   <div key={i} className="p-4 bg-brand-void rounded border border-brand-border flex justify-between items-center group hover:border-brand-green transition-all">
                     <div className="flex items-center gap-4">
-                      <div className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
+                      <div className="w-2 h-2 rounded-full bg-brand-green animate-pulse shadow-[0_0_10px_rgba(57,255,20,0.5)]" />
                       <div>
                         <div className="text-xs font-bold text-white">PROTOCOL_AUDIT_LOG_0{i}</div>
-                        <div className="text-[9px] text-text-muted uppercase font-mono">Source Node: South Asia #847</div>
+                        <div className="text-[9px] text-text-muted uppercase font-mono">Origin: {REGIONS[i % REGIONS.length].name} Node</div>
                       </div>
                     </div>
                     <span className="text-[9px] font-mono text-text-ghost">14:32:10 UTC</span>

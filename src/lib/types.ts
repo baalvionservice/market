@@ -24,6 +24,8 @@ export interface Teacher {
   rating: number;
   avatar: string;
   isLive: boolean;
+  bio?: string;
+  tags?: string[];
 }
 
 export interface Product {
@@ -40,6 +42,9 @@ export interface Product {
   purchases: number;
   seller: string;
   sellerVerified: boolean;
+  stock?: number;
+  discount?: string;
+  originalPrice?: string;
 }
 
 export interface Session {
@@ -65,4 +70,17 @@ export interface UserIdentity {
   language: string;
   timezone: string;
   detectedAt: string;
+}
+
+export interface SimulationStats {
+  totalUsers: number;
+  onlineUsers: number;
+  activeTeachers: number;
+  activeSellers: number;
+  totalListings: number;
+  activeSessions: number;
+  dailyOrders: number;
+  totalVolumeEth: string;
+  totalRevenueUsdt: string;
+  avgOrderValue: string;
 }

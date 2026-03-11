@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { STATS } from '@/data/mockData';
+import { getSimulatedStats } from '@/lib/simulation-engine';
 
 export async function GET() {
-  return NextResponse.json(STATS);
+  const stats = getSimulatedStats();
+  return NextResponse.json(stats);
 }
