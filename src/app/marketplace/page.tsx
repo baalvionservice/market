@@ -131,9 +131,9 @@ export default function GlobalMarketplaceLanding() {
               <span className="text-[10px] font-bold text-brand-green uppercase tracking-[0.3em]">Protocol Synchronizer v2.4.0</span>
             </div>
             <div className="space-y-3 font-mono text-[11px] text-text-muted">
-              <div>> Initializing global node handshakes... [OK]</div>
-              <div>> Authenticating regional trade escrows... [OK]</div>
-              <div>> Syncing 10,000+ marketplace identifiers... [92%]</div>
+              <div>&gt; Initializing global node handshakes... [OK]</div>
+              <div>&gt; Authenticating regional trade escrows... [OK]</div>
+              <div>&gt; Syncing 10,000+ marketplace identifiers... [92%]</div>
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
                 <span className="text-white">Awaiting user node assignment...</span>

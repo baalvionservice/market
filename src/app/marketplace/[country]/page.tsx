@@ -140,19 +140,19 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
             <div className="space-y-4 font-mono text-[11px] text-text-muted">
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>Initializing localized trade handshake for {data.name} Node...</span>
+                <span>&gt; Initializing localized trade handshake for {data.name} Node...</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>Synchronizing {data.categories.length} commerce sectors with central registry...</span>
+                <span>&gt; Synchronizing {data.categories.length} commerce sectors with central registry...</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green">[OK]</span>
-                <span>Escrow layer verified for node settlements.</span>
+                <span>&gt; Escrow layer verified for node settlements.</span>
               </div>
               <div className="flex gap-4">
                 <span className="text-brand-green animate-pulse">[_]</span>
-                <span className="text-white">Awaiting trade broadcast...</span>
+                <span className="text-white">&gt; Awaiting trade broadcast...</span>
               </div>
             </div>
           </ListingCard>
