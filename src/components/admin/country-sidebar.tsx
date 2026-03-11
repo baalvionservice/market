@@ -11,7 +11,8 @@ import {
   Settings, 
   ArrowUpRight,
   ChevronRight,
-  Circle
+  Circle,
+  BarChart3
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -50,6 +51,10 @@ export const CountrySidebar = () => {
             <Link href="/admin/country" className={cn("flex items-center gap-3 p-3 rounded-xl transition-all", pathname === "/admin/country" ? "bg-blue-500/10 text-blue-400 border border-blue-500/20" : "text-gray-500 hover:text-white hover:bg-white/5")}>
               <LayoutDashboard className="w-4 h-4" />
               <span className="text-sm font-bold">Dashboard</span>
+            </Link>
+            <Link href="#" className="flex items-center gap-3 p-3 rounded-xl text-gray-500 hover:text-white hover:bg-white/5 transition-all">
+              <BarChart3 className="w-4 h-4" />
+              <span className="text-sm font-bold">Analytics</span>
             </Link>
           </div>
         </div>

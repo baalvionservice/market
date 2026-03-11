@@ -13,18 +13,20 @@ import {
   Send, 
   Settings, 
   ArrowUpRight,
-  ChevronRight
+  ChevronRight,
+  Map as MapIcon
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { NexusBadge } from "@/components/ui/nexus-card"
+import { motion } from "framer-motion"
 
 const REGION_NAV = [
   {
     group: "OVERVIEW",
     items: [
       { name: "Dashboard", path: "/admin/region", icon: LayoutDashboard },
-      { name: "Region Analytics", path: "/admin/region/analytics", icon: BarChart3 },
-      { name: "Region Map", path: "/admin/region/map", icon: Globe },
+      { name: "Region Analytics", path: "#", icon: BarChart3 },
+      { name: "Region Map", path: "#", icon: MapIcon },
     ]
   },
   {
@@ -34,6 +36,7 @@ const REGION_NAV = [
       { name: "Pakistan", path: "#", icon: Globe, flag: "🇵🇰" },
       { name: "Bangladesh", path: "#", icon: Globe, flag: "🇧🇩" },
       { name: "Sri Lanka", path: "#", icon: Globe, flag: "🇱🇰" },
+      { name: "Nepal", path: "#", icon: Globe, flag: "🇳🇵" },
     ]
   },
   {
@@ -61,7 +64,7 @@ export const RegionSidebar = () => {
         </div>
         
         <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-          <div className="text-[10px] font-bold text-gray-500 uppercase mb-2">Admin</div>
+          <div className="text-[10px] font-bold text-gray-500 uppercase mb-2">Admin Context</div>
           <div className="font-bold text-sm text-white">Raj Patel</div>
           <div className="text-[9px] text-emerald-500 font-bold uppercase mt-1">🟢 Region Online</div>
         </div>

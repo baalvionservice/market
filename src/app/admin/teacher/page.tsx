@@ -26,6 +26,7 @@ import {
   ResponsiveContainer 
 } from "recharts"
 import { motion, AnimatePresence } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 const REVENUE_DATA = [
   { name: 'Jan', val: 0.14 },

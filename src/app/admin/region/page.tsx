@@ -29,6 +29,7 @@ import {
   Cell
 } from "recharts"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 const REVENUE_DATA = Array.from({ length: 30 }).map((_, i) => ({
   name: `Day ${i + 1}`,
@@ -91,7 +92,7 @@ export default function RegionDashboard() {
         <div className="lg:col-span-8 space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">Countries in South Asia</h2>
-            <NexusButton variant="ghost" size="sm" className="text-orange-500 font-bold">View Map View</NexusButton>
+            <NexusButton variant="ghost" size="sm" className="text-orange-500 font-bold">View List View</NexusButton>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {COUNTRIES_DATA.map((country) => (

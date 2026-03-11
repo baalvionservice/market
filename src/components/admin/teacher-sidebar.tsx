@@ -12,7 +12,8 @@ import {
   Settings, 
   ArrowUpRight,
   ChevronRight,
-  TrendingUp
+  TrendingUp,
+  Plus
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 

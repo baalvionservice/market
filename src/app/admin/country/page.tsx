@@ -1,7 +1,6 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { TEACHERS } from "@/lib/mock-data"
 import { NexusCard, NexusBadge } from "@/components/ui/nexus-card"
 import { NexusButton } from "@/components/ui/nexus-button"
 import { 
@@ -17,6 +16,7 @@ import {
   Circle
 } from "lucide-react"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 const INDIA_TEACHERS = [
   { name: "Rahul Patel", subject: "Physics", rating: 4.8, students: 10, classes: 187, earned: "$2,230", status: "active", next: "Today 3PM", avatar: "https://picsum.photos/seed/rahul/100/100" },
