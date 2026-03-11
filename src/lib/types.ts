@@ -11,6 +11,17 @@ export interface Region {
   countries: string[];
 }
 
+export interface MarketplaceModule {
+  id: string;
+  name: string;
+  slug: string;
+  icon: string;
+  description: string;
+  status: 'enabled' | 'disabled' | 'installed';
+  categories: string[];
+  color: string;
+}
+
 export interface Teacher {
   id: string;
   name: string;
@@ -71,6 +82,7 @@ export interface Product {
   price: number;
   crypto_price: string;
   category: string;
+  module?: string;
   region: string;
   regionId: string;
   country: string;
@@ -82,13 +94,11 @@ export interface Product {
   discount?: string;
   originalPrice?: string;
   status?: 'approved' | 'pending' | 'removed';
-  // Specialized fields
   location?: string;
   quantity?: string;
   brand?: string;
   condition?: string;
   metadata?: Record<string, any>;
-  // YouTube/Creator Specific
   type?: 'service' | 'asset' | 'investment';
   creator_name?: string;
   youtube_channel_link?: string;
@@ -113,13 +123,14 @@ export interface MarketplaceCategory {
   slug: string;
   status: string;
   countryId: string;
+  moduleId?: string;
 }
 
 export interface CountryMarketplace {
   country: string;
   countryCode: string;
   status: 'OPERATIONAL' | 'OFFLINE' | 'MAINTENANCE';
-  categories: string[]; 
+  modules: string[];
   payoutKey: string;
 }
 

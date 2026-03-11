@@ -1,5 +1,5 @@
 
-import { Region, Teacher, Product, UserProfile, MarketplaceCategory, CountryMarketplace, CreatorProfile, InvestmentListing } from '@/lib/types';
+import { Region, Teacher, Product, UserProfile, MarketplaceCategory, CountryMarketplace, CreatorProfile, InvestmentListing, MarketplaceModule } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -49,17 +49,24 @@ export const REGIONS: Region[] = [
   },
 ];
 
+export const MARKETPLACE_MODULES: MarketplaceModule[] = [
+  { id: 'mod_creator', name: 'Creator Equity', slug: 'creators', icon: '💎', description: 'Invest in digital talent nodes.', status: 'enabled', categories: ['cat_creator'], color: 'from-blue-400 to-indigo-600' },
+  { id: 'mod_electronics', name: 'Electronics', slug: 'electronics', icon: '💻', description: 'Hardware and gadget trade nodes.', status: 'enabled', categories: ['cat_electronics'], color: 'from-purple-500 to-violet-600' },
+  { id: 'mod_commodities', name: 'Commodities', slug: 'commodities', icon: '🏗️', description: 'Raw materials and agriculture.', status: 'enabled', categories: ['cat_commodities'], color: 'from-orange-500 to-amber-600' },
+  { id: 'mod_travel', name: 'Travel Node', slug: 'travel', icon: '✈️', description: 'Flights and luxury hotel protocols.', status: 'enabled', categories: ['cat_hotels', 'cat_flights'], color: 'from-cyan-500 to-blue-600' },
+  { id: 'mod_realestate', name: 'Real Estate', slug: 'realestate', icon: '🏢', description: 'Commercial and residential properties.', status: 'enabled', categories: ['cat_realestate'], color: 'from-emerald-500 to-teal-600' },
+  { id: 'mod_vehicles', name: 'Vehicles', slug: 'vehicles', icon: '🏎️', description: 'Automotive logistics and sales.', status: 'installed', categories: ['cat_vehicles'], color: 'from-amber-500 to-orange-600' },
+  { id: 'mod_freelance', name: 'Freelance', slug: 'freelance', icon: '⚡', description: 'Professional services and intel.', status: 'installed', categories: ['cat_freelance'], color: 'from-indigo-500 to-purple-600' },
+];
+
 export const ALL_CATEGORIES: MarketplaceCategory[] = [
-  { id: 'cat_creator', name: 'Creator Equity', slug: 'creators', description: 'Invest in creators and share their revenue yield.', icon: '💎', status: 'active', countryId: 'india', itemCount: 412, path: 'creators', color: 'from-blue-400 to-indigo-600' },
-  { id: 'cat_electronics', name: 'Electronics Node', slug: 'electronics', description: 'Advanced hardware and localized gadget nodes.', icon: '💻', status: 'active', countryId: 'india', itemCount: 1240, path: 'electronics', color: 'from-purple-500 to-violet-600' },
-  { id: 'cat_commodities', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500 to-amber-600' },
-  { id: 'cat_hotels', name: 'Luxury Hotels', slug: 'hotels', description: 'Verified 5-star node bookings with MU concierge.', icon: '🏨', status: 'active', countryId: 'india', itemCount: 560, path: 'hotels', color: 'from-pink-500 to-rose-600' },
-  { id: 'cat_flights', name: 'Aviation Node', slug: 'flights', description: 'Global flight protocols and class upgrades.', icon: '✈️', status: 'active', countryId: 'india', itemCount: 842, path: 'flights', color: 'from-blue-500 to-cyan-600' },
-  { id: 'cat_events', name: 'Events & Intel', slug: 'events', description: 'Conferences and exclusive meetup protocols.', icon: '🎫', status: 'active', countryId: 'india', itemCount: 150, path: 'events', color: 'from-red-500 to-orange-600' },
-  { id: 'cat_digital', name: 'Digital Assets', slug: 'digital-assets', description: 'Trading YouTube channels, apps and domains.', icon: '🎬', status: 'active', countryId: 'india', itemCount: 210, path: 'digital-assets', color: 'from-cyan-500 to-blue-600' },
-  { id: 'cat_realestate', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes and yield assets.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 120, path: 'realestate', color: 'from-emerald-500 to-teal-600' },
-  { id: 'cat_vehicles', name: 'Vehicle Node', slug: 'vehicles', description: 'Luxury and performance vehicle logistics.', icon: '🏎️', status: 'active', countryId: 'india', itemCount: 85, path: 'vehicles', color: 'from-amber-500 to-orange-600' },
-  { id: 'cat_freelance', name: 'Freelance Intel', slug: 'freelance', description: 'High-precision professional services.', icon: '⚡', status: 'active', countryId: 'india', itemCount: 1840, path: 'freelance', color: 'from-indigo-500 to-purple-600' },
+  { id: 'cat_creator', name: 'Creator Equity', slug: 'creators', description: 'Invest in creators and share their revenue yield.', icon: '💎', status: 'active', countryId: 'india', itemCount: 412, path: 'creators', color: 'from-blue-400 to-indigo-600', moduleId: 'mod_creator' },
+  { id: 'cat_electronics', name: 'Electronics', slug: 'electronics', description: 'Advanced hardware and localized gadget nodes.', icon: '💻', status: 'active', countryId: 'india', itemCount: 1240, path: 'electronics', color: 'from-purple-500 to-violet-600', moduleId: 'mod_electronics' },
+  { id: 'cat_commodities', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500 to-amber-600', moduleId: 'mod_commodities' },
+  { id: 'cat_hotels', name: 'Luxury Hotels', slug: 'hotels', description: 'Verified 5-star node bookings.', icon: '🏨', status: 'active', countryId: 'india', itemCount: 560, path: 'hotels', color: 'from-pink-500 to-rose-600', moduleId: 'mod_travel' },
+  { id: 'cat_flights', name: 'Aviation Node', slug: 'flights', description: 'Global flight protocols and class upgrades.', icon: '✈️', status: 'active', countryId: 'india', itemCount: 842, path: 'flights', color: 'from-blue-500 to-cyan-600', moduleId: 'mod_travel' },
+  { id: 'cat_digital', name: 'Digital Assets', slug: 'digital-assets', description: 'Trading YouTube channels and domains.', icon: '🎬', status: 'active', countryId: 'india', itemCount: 210, path: 'digital-assets', color: 'from-cyan-500 to-blue-600', moduleId: 'mod_creator' },
+  { id: 'cat_realestate', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 120, path: 'realestate', color: 'from-emerald-500 to-teal-600', moduleId: 'mod_realestate' },
 ];
 
 export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
@@ -68,21 +75,21 @@ export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
     countryCode: 'IN',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-IND-847',
-    categories: ['cat_creator', 'cat_electronics', 'cat_commodities', 'cat_hotels', 'cat_flights', 'cat_events', 'cat_digital', 'cat_realestate', 'cat_vehicles', 'cat_freelance']
+    modules: ['mod_creator', 'mod_electronics', 'mod_commodities', 'mod_travel', 'mod_realestate']
   },
   'usa': {
     country: 'United States',
     countryCode: 'US',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-USA-112',
-    categories: ['cat_creator', 'cat_electronics', 'cat_digital', 'cat_realestate', 'cat_vehicles']
+    modules: ['mod_creator', 'mod_electronics', 'mod_realestate']
   },
   'uae': {
     country: 'UAE',
     countryCode: 'AE',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-UAE-991',
-    categories: ['cat_hotels', 'cat_realestate', 'cat_vehicles', 'cat_events']
+    modules: ['mod_travel', 'mod_realestate']
   }
 };
 
@@ -92,26 +99,13 @@ export const CREATORS: CreatorProfile[] = [
     name: 'Gaming Master Alpha',
     platforms: ['YouTube', 'LiveStreaming'],
     followers: 1200000,
-    bio: 'Leading gaming creator specializing in high-stakes esports and live commentary.',
+    bio: 'Leading gaming creator specializing in high-stakes esports.',
     avatar: 'https://picsum.photos/seed/creator1/200/200',
     rating: 4.9,
     verified: true,
     totalEarningsGenerated: 450000,
     regionId: 'sas',
     country: 'India'
-  },
-  {
-    id: 'c2',
-    name: 'Tech Insights Weekly',
-    platforms: ['YouTube', 'Podcast'],
-    followers: 850000,
-    bio: 'Deep-dive technology reviews and infrastructure analysis.',
-    avatar: 'https://picsum.photos/seed/creator2/200/200',
-    rating: 4.8,
-    verified: true,
-    totalEarningsGenerated: 280000,
-    regionId: 'nam',
-    country: 'USA'
   }
 ];
 
@@ -127,7 +121,7 @@ export const CREATOR_INVESTMENTS: InvestmentListing[] = [
     expectedRevenue: 120000,
     investorShare: 70,
     platformFee: 30,
-    description: 'Share in the revenue generated from Super Chats and Donations during the upcoming Global Esports Tournament broadcasts.',
+    description: 'Share in revenue generated from Super Chats.',
     isLive: true,
     streamSchedule: 'Mon, Wed, Fri 18:00 UTC',
     creatorPlatformLink: 'https://youtube.com/alpha_gaming',
@@ -141,10 +135,11 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
   {
     id: 'p1',
     title: 'iPhone 16 Pro Max — Node UAE',
-    description: 'Unlocked global version. Sealed. Verified node source.',
+    description: 'Unlocked global version. Sealed.',
     price: 1200,
     crypto_price: '0.42',
-    category: 'Electronics Node',
+    category: 'Electronics',
+    module: 'Electronics',
     region: 'Middle East',
     regionId: 'mena',
     country: 'UAE',
@@ -166,8 +161,7 @@ export const MARKET_TICKER = [
 export const LIVE_ACTIVITY_MOCK = {
   events: [
     { id: 'ev1', type: 'purchase', text: 'New YouTube node order from Mumbai', time: '2m ago' },
-    { id: 'ev2', type: 'category', text: 'Admin created new category: Instagram Hub', time: '5m ago' },
-    { id: 'ev3', type: 'seller', text: 'Verified merchant "SocialBroker" joined', time: '12m ago' },
+    { id: 'ev2', type: 'category', text: 'Admin installed module: Real Estate', time: '5m ago' },
   ],
   activeSessions: [
     { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
