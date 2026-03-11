@@ -1,4 +1,5 @@
-export type UserRole = 'SUPER_ADMIN' | 'TEACHER' | 'SELLER' | 'STUDENT';
+
+export type UserRole = 'SUPER_ADMIN' | 'TEACHER' | 'SELLER' | 'STUDENT' | 'CREATOR' | 'INVESTOR';
 
 export interface Region {
   id: string;
@@ -29,6 +30,40 @@ export interface Teacher {
   status?: 'active' | 'suspended' | 'pending';
 }
 
+export interface CreatorProfile {
+  id: string;
+  name: string;
+  platforms: string[];
+  followers: number;
+  bio: string;
+  avatar: string;
+  rating: number;
+  verified: boolean;
+  totalEarningsGenerated: number;
+  regionId: string;
+  country: string;
+}
+
+export interface InvestmentListing {
+  id: string;
+  creatorId: string;
+  creatorName: string;
+  title: string;
+  platform: 'YouTube' | 'Instagram' | 'TikTok' | 'Podcast' | 'LiveStreaming';
+  category: 'RevenueShare' | 'ChannelInvestment' | 'Partnership' | 'BrandPromotion' | 'Services';
+  investmentRequired: number;
+  expectedRevenue: number;
+  investorShare: number;
+  platformFee: number;
+  description: string;
+  isLive: boolean;
+  streamSchedule?: string;
+  creatorPlatformLink: string;
+  status: 'active' | 'funded' | 'closed';
+  createdAt: string;
+  images: string[];
+}
+
 export interface Product {
   id: string;
   title: string;
@@ -53,7 +88,7 @@ export interface Product {
   brand?: string;
   condition?: string;
   metadata?: Record<string, any>;
-  // YouTube Specific
+  // YouTube/Creator Specific
   type?: 'service' | 'asset' | 'investment';
   creator_name?: string;
   youtube_channel_link?: string;
@@ -84,7 +119,7 @@ export interface CountryMarketplace {
   country: string;
   countryCode: string;
   status: 'OPERATIONAL' | 'OFFLINE' | 'MAINTENANCE';
-  categories: string[]; // List of active category IDs
+  categories: string[]; 
   payoutKey: string;
 }
 
@@ -151,13 +186,4 @@ export interface MarketplaceOrder {
   date: string;
   amount: string;
   status: 'Preparing' | 'Shipped' | 'Out for Delivery' | 'Delivered' | 'Cancelled';
-}
-
-export interface ListingReview {
-  id: string;
-  listing_id: string;
-  buyer_name: string;
-  rating: number;
-  text: string;
-  date: string;
 }

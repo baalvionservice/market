@@ -1,4 +1,5 @@
-import { Region, Teacher, Product, UserProfile, MarketplaceCategory, CountryMarketplace } from '@/lib/types';
+
+import { Region, Teacher, Product, UserProfile, MarketplaceCategory, CountryMarketplace, CreatorProfile, InvestmentListing } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -54,8 +55,76 @@ export const ALL_CATEGORIES: MarketplaceCategory[] = [
   { id: 'cat_3', name: 'Instagram Marketplace', slug: 'instagram', description: 'High-engagement social nodes and account trade.', icon: '📸', status: 'active', countryId: 'india', itemCount: 560, path: 'instagram', color: 'from-pink-500/20 to-orange-600/20' },
   { id: 'cat_4', name: 'Commodities', slug: 'commodities', description: 'Raw materials and bulk agriculture settlement.', icon: '🏗️', status: 'active', countryId: 'india', itemCount: 320, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
   { id: 'cat_5', name: 'Real Estate', slug: 'realestate', description: 'Commercial property nodes and yield-bearing assets.', icon: '🏢', status: 'active', countryId: 'india', itemCount: 150, path: 'realestate', color: 'from-blue-500/20 to-cyan-600/20' },
-  { id: 'cat_6', name: 'Hotels', slug: 'hotels', description: 'Elite accommodations and regional travel service.', icon: '🏨', status: 'active', countryId: 'germany', itemCount: 890, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
-  { id: 'cat_7', name: 'Vehicles', slug: 'vehicles', description: 'Specialized logistics and transport fleets.', icon: '🏎️', status: 'active', countryId: 'usa', itemCount: 412, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
+  { id: 'cat_creator', name: 'Creator Investments', slug: 'creators', description: 'Invest in creators and share their revenue yield.', icon: '💎', status: 'active', countryId: 'india', itemCount: 412, path: 'creators', color: 'from-blue-400/20 to-indigo-600/20' },
+];
+
+export const CREATORS: CreatorProfile[] = [
+  {
+    id: 'c1',
+    name: 'Gaming Master Alpha',
+    platforms: ['YouTube', 'LiveStreaming'],
+    followers: 1200000,
+    bio: 'Leading gaming creator specializing in high-stakes esports and live commentary.',
+    avatar: 'https://picsum.photos/seed/creator1/200/200',
+    rating: 4.9,
+    verified: true,
+    totalEarningsGenerated: 450000,
+    regionId: 'sas',
+    country: 'India'
+  },
+  {
+    id: 'c2',
+    name: 'Tech Insights Weekly',
+    platforms: ['YouTube', 'Podcast'],
+    followers: 850000,
+    bio: 'Deep-dive technology reviews and infrastructure analysis.',
+    avatar: 'https://picsum.photos/seed/creator2/200/200',
+    rating: 4.8,
+    verified: true,
+    totalEarningsGenerated: 280000,
+    regionId: 'nam',
+    country: 'USA'
+  }
+];
+
+export const CREATOR_INVESTMENTS: InvestmentListing[] = [
+  {
+    id: 'inv_1',
+    creatorId: 'c1',
+    creatorName: 'Gaming Master Alpha',
+    title: 'Q2 Live Stream Super Chat Yield',
+    platform: 'YouTube',
+    category: 'RevenueShare',
+    investmentRequired: 50000,
+    expectedRevenue: 120000,
+    investorShare: 70,
+    platformFee: 30,
+    description: 'Share in the revenue generated from Super Chats and Donations during the upcoming Global Esports Tournament broadcasts.',
+    isLive: true,
+    streamSchedule: 'Mon, Wed, Fri 18:00 UTC',
+    creatorPlatformLink: 'https://youtube.com/alpha_gaming',
+    status: 'active',
+    createdAt: new Date().toISOString(),
+    images: ['https://picsum.photos/seed/inv1/800/400']
+  },
+  {
+    id: 'inv_2',
+    creatorId: 'c2',
+    creatorName: 'Tech Insights Weekly',
+    title: 'AI Series Brand Sponsorship Stake',
+    platform: 'Podcast',
+    category: 'BrandPromotion',
+    investmentRequired: 75000,
+    expectedRevenue: 180000,
+    investorShare: 60,
+    platformFee: 20,
+    description: 'Direct investment into the production of the 12-part AI Revolution podcast series. Includes share of all sponsorship revenue.',
+    isLive: false,
+    creatorPlatformLink: 'https://podcasts.tech/weekly',
+    status: 'active',
+    createdAt: new Date().toISOString(),
+    images: ['https://picsum.photos/seed/inv2/800/400']
+  }
 ];
 
 export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
@@ -64,21 +133,21 @@ export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
     countryCode: 'IN',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-IND-847',
-    categories: ['cat_1', 'cat_2', 'cat_3', 'cat_4', 'cat_5']
+    categories: ['cat_1', 'cat_2', 'cat_3', 'cat_4', 'cat_5', 'cat_creator']
   },
   'germany': {
     country: 'Germany',
     countryCode: 'DE',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-DEU-912',
-    categories: ['cat_6', 'cat_1']
+    categories: ['cat_1', 'cat_creator']
   },
   'usa': {
     country: 'United States',
     countryCode: 'US',
     status: 'OPERATIONAL',
     payoutKey: 'PROTO-SEC-USA-112',
-    categories: ['cat_1', 'cat_7', 'cat_3']
+    categories: ['cat_1', 'cat_creator']
   }
 };
 
@@ -106,40 +175,6 @@ export const MARKETPLACE_PRODUCTS: Product[] = [
     creator_name: 'Gaming Creator',
     youtube_channel_link: 'https://youtube.com/gaming_alpha',
     status: 'approved'
-  },
-  {
-    id: 'yt_2',
-    title: 'Monetized Finance Channel (100k Subs)',
-    description: 'Educational finance channel with high CPM and clean history. Monthly revenue: $4,000.',
-    price: 350000,
-    crypto_price: '4.5',
-    category: 'YouTube Marketplace',
-    type: 'asset',
-    region: 'South Asia',
-    regionId: 'sas',
-    country: 'India',
-    rating: 5.0,
-    purchases: 1,
-    seller: 'AssetBroker_IN',
-    sellerVerified: true,
-    status: 'approved'
-  },
-  {
-    id: 'l_1',
-    title: 'Monetized Gaming Channel (50k Subs)',
-    description: 'High engagement YouTube channel in the gaming niche. 100% organic traffic.',
-    price: 4500,
-    crypto_price: '1.45',
-    category: 'YouTube Marketplace',
-    region: 'South Asia',
-    regionId: 'sas',
-    country: 'India',
-    rating: 4.9,
-    purchases: 12,
-    seller: 'DigitalAssetNode',
-    sellerVerified: true,
-    stock: 1,
-    status: 'approved'
   }
 ];
 
@@ -160,19 +195,6 @@ export const LIVE_ACTIVITY_MOCK = {
     { id: 's1', teacherName: 'Priya Sharma', region: 'South Asia', regionId: 'sas', country: 'India', title: 'Advanced Organic Synthesis', viewers: 124, duration: '42:10', product: 'Lab Protocol v4', isLive: true, startTime: new Date().toISOString() },
   ]
 };
-
-export const MOCK_USERS: UserProfile[] = Array.from({ length: 20 }).map((_, i) => ({
-  id: `USR-${1000 + i}`,
-  name: i % 2 === 0 ? "Aryan Mehta" : "Elena K.",
-  email: `user${i}@marketunderworld.com`,
-  role: i % 4 === 0 ? 'TEACHER' : i % 4 === 1 ? 'STUDENT' : i % 4 === 2 ? 'SELLER' : 'STUDENT',
-  region: "South Asia",
-  regionId: "sas",
-  country: "India",
-  avatar: `https://picsum.photos/seed/user${i}/100/100`,
-  joinedDate: "Jan 2024",
-  status: "active"
-}));
 
 export const STATS = {
   revenueData: [

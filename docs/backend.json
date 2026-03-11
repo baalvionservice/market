@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Region": {
@@ -50,6 +51,40 @@
       },
       "required": ["id", "name", "slug", "countryId"]
     },
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Operator identity for content creators",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "followers": { "type": "number" },
+        "bio": { "type": "string" },
+        "avatar": { "type": "string" },
+        "rating": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "totalEarningsGenerated": { "type": "number" }
+      }
+    },
+    "InvestmentListing": {
+      "title": "InvestmentListing",
+      "description": "Revenue share opportunity listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "title": { "type": "string" },
+        "platform": { "type": "string" },
+        "investmentRequired": { "type": "number" },
+        "expectedRevenue": { "type": "number" },
+        "investorShare": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "funded", "closed"] },
+        "isLive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
     "Listing": {
       "title": "Listing",
       "description": "Individual trade asset (Product, Service, or Digital Asset)",
@@ -68,8 +103,7 @@
         "images": { "type": "array", "items": { "type": "string" } },
         "status": { "type": "string", "enum": ["approved", "pending", "removed"] },
         "metadata": { "type": "object" }
-      },
-      "required": ["id", "title", "price", "categoryId", "countryId"]
+      }
     },
     "Order": {
       "title": "Order",
@@ -105,6 +139,14 @@
     "/categories/{categoryId}": {
       "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
       "description": "Dynamic marketplace sectors"
+    },
+    "/creators/{creatorId}": {
+      "schema": { "$ref": "#/backend/entities/CreatorProfile" },
+      "description": "Creator identity nodes"
+    },
+    "/investments/{listingId}": {
+      "schema": { "$ref": "#/backend/entities/InvestmentListing" },
+      "description": "Revenue share trade nodes"
     },
     "/listings/{listingId}": {
       "schema": { "$ref": "#/backend/entities/Listing" },
