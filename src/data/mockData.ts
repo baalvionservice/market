@@ -1,4 +1,4 @@
-import { Region, Teacher, Product, UserProfile, MarketplaceCategory } from '@/lib/types';
+import { Region, Teacher, Product, UserProfile, MarketplaceCategory, CountryMarketplace } from '@/lib/types';
 
 export const REGIONS: Region[] = [
   { 
@@ -50,24 +50,47 @@ export const REGIONS: Region[] = [
 
 export const ALL_CATEGORIES: MarketplaceCategory[] = [
   { id: 'commodities', name: 'Commodities Marketplace', description: 'Raw materials, bulk agriculture, and minerals.', icon: '🏗️', itemCount: 842, path: 'commodities', color: 'from-orange-500/20 to-amber-600/20' },
+  { id: 'electronics', name: 'Electronics Marketplace', description: 'Advanced hardware and tech equipment.', icon: '💻', itemCount: 890, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
   { id: 'hotels', name: 'Hotel Booking', description: 'Elite accommodations and service nodes.', icon: '🏨', itemCount: 1240, path: 'hotels', color: 'from-blue-500/20 to-indigo-600/20' },
   { id: 'flights', name: 'Flight Booking', description: 'Global air travel routes and logistics.', icon: '✈️', itemCount: 560, path: 'flights', color: 'from-cyan-500/20 to-blue-600/20' },
   { id: 'events', name: 'Event Booking', description: 'Concerts, summits, and live sessions.', icon: '🎫', itemCount: 320, path: 'events', color: 'from-pink-500/20 to-rose-600/20' },
   { id: 'meetups', name: 'Offline Meetups', description: 'Localized professional networking nodes.', icon: '🤝', itemCount: 150, path: 'meetups', color: 'from-emerald-500/20 to-teal-600/20' },
   { id: 'giftcards', name: 'Gift Cards', description: 'Digital assets and credit vouchers.', icon: '🎁', itemCount: 2100, path: 'giftcards', color: 'from-amber-400/20 to-yellow-600/20' },
-  { id: 'electronics', name: 'Electronics Marketplace', description: 'Advanced hardware and tech equipment.', icon: '💻', itemCount: 890, path: 'electronics', color: 'from-purple-500/20 to-violet-600/20' },
   { id: 'realestate', name: 'Real Estate', description: 'Commercial nodes and high-yield properties.', icon: '🏢', itemCount: 120, path: 'realestate', color: 'from-red-500/20 to-orange-600/20' },
-  { id: 'vehicles', name: 'Vehicles', description: 'Logistics fleets and specialized transport.', icon: '🏎️', itemCount: 45, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
+  { id: 'vehicles', name: 'Vehicle Marketplace', description: 'Logistics fleets and specialized transport.', icon: '🏎️', itemCount: 45, path: 'vehicles', color: 'from-slate-500/20 to-slate-700/20' },
+  { id: 'services', name: 'Services Marketplace', description: 'Professional consulting and expert aid.', icon: '🛠️', itemCount: 412, path: 'services', color: 'from-teal-500/20 to-cyan-600/20' },
 ];
 
-export const COUNTRY_CONFIGS: Record<string, string[]> = {
-  'india': ['commodities', 'hotels', 'flights', 'events', 'meetups', 'giftcards', 'electronics'],
-  'germany': ['hotels', 'flights', 'events', 'electronics'],
-  'usa': ['electronics', 'events', 'giftcards', 'vehicles', 'realestate'],
-  'uae': ['hotels', 'realestate', 'vehicles', 'events'],
+export const COUNTRY_MARKETPLACE_CONFIGS: Record<string, CountryMarketplace> = {
+  'india': {
+    country: 'India',
+    countryCode: 'IN',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-IND-847',
+    categories: ['commodities', 'electronics', 'hotels', 'flights', 'events', 'meetups', 'giftcards']
+  },
+  'germany': {
+    country: 'Germany',
+    countryCode: 'DE',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-DEU-912',
+    categories: ['hotels', 'flights', 'events', 'electronics']
+  },
+  'usa': {
+    country: 'United States',
+    countryCode: 'US',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-USA-112',
+    categories: ['electronics', 'vehicles', 'events', 'giftcards', 'services']
+  },
+  'uae': {
+    country: 'UAE',
+    countryCode: 'AE',
+    status: 'OPERATIONAL',
+    payoutKey: 'PROTO-SEC-UAE-445',
+    categories: ['hotels', 'realestate', 'vehicles', 'events', 'services']
+  }
 };
-
-export const COUNTRY_CATEGORIES = ALL_CATEGORIES.filter(c => ['commodities', 'hotels', 'flights', 'electronics'].includes(c.id));
 
 export const TEACHERS: Teacher[] = [
   { 

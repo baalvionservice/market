@@ -24,11 +24,17 @@
         "title": { "type": "string" },
         "category": { "type": "string" },
         "country": { "type": "string" },
-        "price": { "type": "string" },
-        "seller": { "type": "string" },
+        "state": { "type": "string" },
+        "city": { "type": "string" },
+        "price": { "type": "number" },
+        "crypto_price": { "type": "string" },
+        "seller_id": { "type": "string" },
+        "rating": { "type": "number" },
+        "description": { "type": "string" },
         "status": { "type": "string", "enum": ["approved", "pending", "removed"] },
         "metadata": { "type": "object" }
-      }
+      },
+      "required": ["id", "title", "price", "category"]
     },
     "CountryMarketplace": {
       "title": "CountryMarketplace",
@@ -37,7 +43,9 @@
       "properties": {
         "country": { "type": "string" },
         "countryCode": { "type": "string" },
-        "activeCategories": { "type": "array", "items": { "type": "string" } }
+        "status": { "type": "string", "enum": ["OPERATIONAL", "OFFLINE", "MAINTENANCE"] },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "payoutKey": { "type": "string" }
       }
     }
   },
@@ -47,15 +55,15 @@
   "firestore": {
     "/marketplace_categories/{categoryId}": {
       "schema": { "$ref": "#/backend/entities/MarketplaceCategory" },
-      "description": "Master list of commerce sectors"
+      "description": "Master list of global commerce sectors"
     },
     "/marketplaces/{countryCode}": {
       "schema": { "$ref": "#/backend/entities/CountryMarketplace" },
-      "description": "Country-specific category configurations"
+      "description": "Country-specific trade hub configurations"
     },
-    "/countries/{countryCode}/listings/{listingId}": {
+    "/listings/{listingId}": {
       "schema": { "$ref": "#/backend/entities/Listing" },
-      "description": "Localized country-specific trade listings"
+      "description": "Global distributed trade listings"
     }
   }
 }

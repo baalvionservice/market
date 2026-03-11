@@ -6,35 +6,45 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
-import { ChevronLeft, Search, Filter, ShoppingBag, Star, MoreVertical, MapPin, Zap } from 'lucide-react';
+import { ChevronLeft, Search, Filter, ShoppingBag, Star, MoreVertical, MapPin, Zap, Plane, Hotel, Ticket, Briefcase, Key, Truck } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-// Dynamic mock generator for localized listings
+// Dynamic mock generator for localized listings across all categories
 const generateMockListings = (category: string, country: string) => {
   const formattedCountry = country.toUpperCase();
   const list = [];
   
   if (category === 'commodities') {
     list.push(
-      { id: 'c1', name: 'High-Grade Iron Ore', seller: 'Global Minerals', price: '45,000 USDT', qty: '500 Tons', rating: 4.9, loc: `${formattedCountry} Node #1` },
-      { id: 'c2', name: 'Premium Basmati Rice', seller: 'AgriTrade Ltd', price: '1,200 USDT', qty: '10 Tons', rating: 4.8, loc: `${formattedCountry} Node #4` },
-      { id: 'c3', name: 'Industrial Coal (Bulk)', seller: 'PowerNodes', price: '12,500 USDT', qty: '100 Tons', rating: 4.7, loc: `${formattedCountry} Node #2` }
+      { id: 'c1', name: 'High-Grade Iron Ore', seller: 'Global Minerals', price: '45,000 USDT', qty: '500 Tons', rating: 4.9, loc: `${formattedCountry} Node #1`, icon: Truck },
+      { id: 'c2', name: 'Premium Basmati Rice', seller: 'AgriTrade Ltd', price: '1,200 USDT', qty: '10 Tons', rating: 4.8, loc: `${formattedCountry} Node #4`, icon: Truck },
+      { id: 'c3', name: 'Industrial Coal (Bulk)', seller: 'PowerNodes', price: '12,500 USDT', qty: '100 Tons', rating: 4.7, loc: `${formattedCountry} Node #2`, icon: Truck }
     );
   } else if (category === 'hotels') {
     list.push(
-      { id: 'h1', name: 'Executive Suite - Hyatt Node', seller: 'Hyatt Central', price: '250 USDT', qty: 'Per Night', rating: 5.0, loc: 'Mumbai CBD' },
-      { id: 'h2', name: 'Digital Nomad Hub', seller: 'Colive Nodes', price: '45 USDT', qty: 'Per Night', rating: 4.6, loc: 'Pune IT Cluster' }
+      { id: 'h1', name: 'Executive Suite - Hyatt Node', seller: 'Hyatt Central', price: '250 USDT', qty: 'Per Night', rating: 5.0, loc: 'Mumbai CBD', icon: Hotel },
+      { id: 'h2', name: 'Digital Nomad Hub', seller: 'Colive Nodes', price: '45 USDT', qty: 'Per Night', rating: 4.6, loc: 'Pune IT Cluster', icon: Hotel }
     );
   } else if (category === 'electronics') {
     list.push(
-      { id: 'e1', name: 'Quantum Dev Workstation', seller: 'TechHub', price: '2,400 USDT', qty: '1 Unit', rating: 4.9, loc: 'Delhi Hub' },
-      { id: 'e2', name: 'Secure SAT Comm Module', seller: 'OrbitNodes', price: '850 USDT', qty: '1 Unit', rating: 4.8, loc: 'Bangalore Lab' }
+      { id: 'e1', name: 'Quantum Dev Workstation', seller: 'TechHub', price: '2,400 USDT', qty: '1 Unit', rating: 4.9, loc: 'Delhi Hub', icon: Zap },
+      { id: 'e2', name: 'Secure SAT Comm Module', seller: 'OrbitNodes', price: '850 USDT', qty: '1 Unit', rating: 4.8, loc: 'Bangalore Lab', icon: Zap }
+    );
+  } else if (category === 'flights') {
+    list.push(
+      { id: 'f1', name: 'Direct: BOM -> DXB', seller: 'Air Emirates', price: '420 USDT', qty: 'Economy', rating: 4.9, loc: 'Departure: 14:30', icon: Plane },
+      { id: 'f2', name: 'Direct: BOM -> LHR', seller: 'British Air', price: '850 USDT', qty: 'Premium', rating: 4.7, loc: 'Departure: 02:15', icon: Plane }
+    );
+  } else if (category === 'realestate') {
+    list.push(
+      { id: 'r1', name: 'Premium Data Center Floor', seller: 'InfraNodes', price: '12,000 USDT', qty: 'Monthly Lease', rating: 5.0, loc: 'Financial District', icon: Key },
+      { id: 'r2', name: 'Smart Co-working Node', seller: 'SpaceChain', price: '150 USDT', qty: 'Per Seat', rating: 4.8, loc: 'Tech Park', icon: Key }
     );
   } else {
     // Generic fallback for other categories
     list.push(
-      { id: 'g1', name: `Standard ${category} Listing`, seller: 'Verified Operator', price: '100 USDT', qty: '1 Unit', rating: 4.5, loc: `${formattedCountry} Node` }
+      { id: 'g1', name: `Verified ${category} Asset`, seller: 'Node Operator', price: '100 USDT', qty: '1 Service', rating: 4.5, loc: `${formattedCountry} Sector`, icon: Briefcase }
     );
   }
   return list;
@@ -104,7 +114,7 @@ export default function CategoryMarketplace({ params }: { params: Promise<{ coun
                   <ListingCard className="p-8 border-brand-border bg-brand-surface group hover:border-brand-green transition-all flex flex-col h-full space-y-8">
                     <div className="flex justify-between items-start">
                       <div className="p-3 rounded bg-brand-void border border-brand-border">
-                        <ShoppingBag className="w-6 h-6 text-brand-green" />
+                        <item.icon className="w-6 h-6 text-brand-green" />
                       </div>
                       <div className="flex items-center gap-1 text-semantic-warning font-bold text-sm">
                         <Star className="w-4 h-4 fill-current" /> {item.rating}
@@ -126,18 +136,18 @@ export default function CategoryMarketplace({ params }: { params: Promise<{ coun
                         <span className="text-white">{item.seller}</span>
                       </div>
                       <div className="flex justify-between items-center text-[10px] font-bold uppercase">
-                        <span className="text-text-muted">Quantity</span>
+                        <span className="text-text-muted">Reference</span>
                         <span className="text-brand-green">{item.qty}</span>
                       </div>
                     </div>
 
                     <div className="pt-6 border-t border-brand-border flex items-center justify-between">
                       <div className="space-y-1">
-                        <div className="text-[9px] font-bold text-text-muted uppercase tracking-widest">Trade Value</div>
+                        <div className="text-[9px] font-bold text-text-muted uppercase tracking-widest">Settlement Value</div>
                         <div className="text-xl font-bold text-white font-mono">{item.price}</div>
                       </div>
                       <AppButton className="h-10 px-6 text-[10px] uppercase font-mono tracking-widest">
-                        Authorize Trade
+                        Authorize
                       </AppButton>
                     </div>
                   </ListingCard>

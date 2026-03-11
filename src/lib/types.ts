@@ -52,6 +52,7 @@ export interface Product {
   quantity?: string;
   brand?: string;
   condition?: string;
+  metadata?: Record<string, any>;
 }
 
 export interface MarketplaceCategory {
@@ -62,6 +63,14 @@ export interface MarketplaceCategory {
   itemCount: number;
   path: string;
   color: string;
+}
+
+export interface CountryMarketplace {
+  country: string;
+  countryCode: string;
+  status: 'OPERATIONAL' | 'OFFLINE' | 'MAINTENANCE';
+  categories: string[]; // List of active category IDs
+  payoutKey: string;
 }
 
 export interface Session {

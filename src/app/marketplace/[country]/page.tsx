@@ -7,8 +7,8 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
-import { MarketplaceCategory } from '@/lib/types';
-import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Zap, RefreshCcw } from 'lucide-react';
+import { MarketplaceCategory, CountryMarketplace } from '@/lib/types';
+import { ChevronRight, Globe, Terminal, ShieldCheck, MapPin, Zap, RefreshCcw, Box } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export default function CountryMarketplaceHub({ params }: { params: Promise<{ country: string }> }) {
@@ -45,7 +45,20 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
     );
   }
 
-  if (!data) return null;
+  if (!data) {
+    return (
+      <div className="min-h-screen bg-brand-base flex items-center justify-center">
+        <div className="text-center space-y-6">
+          <Box className="w-16 h-16 text-text-ghost mx-auto" />
+          <h2 className="text-2xl font-bold uppercase italic">Node Offline</h2>
+          <p className="text-text-muted font-mono text-xs">The requested country node is currently unprovisioned.</p>
+          <Link href="/marketplace">
+            <AppButton variant="secondary" className="px-8">Return to Discovery</AppButton>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-brand-base text-text-primary">
@@ -55,6 +68,9 @@ export default function CountryMarketplaceHub({ params }: { params: Promise<{ co
         <header className="mb-20 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div className="space-y-4">
+              <Link href="/marketplace" className="text-xs font-bold text-brand-green uppercase tracking-widest hover:underline flex items-center gap-2 mb-4">
+                <ChevronRight size={14} className="rotate-180" /> Global Discovery
+              </Link>
               <div className="flex items-center gap-3 text-brand-green font-bold text-xs uppercase tracking-[0.3em]">
                 <MapPin className="w-4 h-4" /> Node Detection: {data.name}
               </div>
