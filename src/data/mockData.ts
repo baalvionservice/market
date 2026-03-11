@@ -33,7 +33,7 @@ export const TEACHERS: Teacher[] = [
     sales: '8.2 ETH', 
     rating: 4.9, 
     avatar: 'https://picsum.photos/seed/p2/200/200',
-    isLive: false
+    isLive: true
   },
   { 
     id: 't3', 
@@ -45,7 +45,7 @@ export const TEACHERS: Teacher[] = [
     sales: '24.5 ETH', 
     rating: 4.8, 
     avatar: 'https://picsum.photos/seed/p3/200/200',
-    isLive: true
+    isLive: false
   },
 ];
 
@@ -110,3 +110,23 @@ export const MARKET_TICKER = [
   { pair: 'SOL', price: '198', change: '2.1%', pos: false },
   { pair: 'USDT', price: '1.00', change: '0.0%', pos: true },
 ];
+
+export const LIVE_ACTIVITY_MOCK = {
+  activeSessions: [
+    { id: 's1', teacher: 'Priya Sharma', region: 'South Asia', title: 'Advanced Organic Synthesis', viewers: 142, duration: '45:12', product: 'Lab Grade Solvents' },
+    { id: 's2', teacher: 'Yuki Tanaka', region: 'East Asia', title: 'Calculus III: Vector Fields', viewers: 89, duration: '12:04', product: 'Graphing Pro v4' },
+    { id: 's3', teacher: 'Emily Chen', region: 'North America', title: 'Python for Data Science', viewers: 203, duration: '08:45', product: 'DS Toolkit Guide' },
+  ],
+  transactions: [
+    { id: 'tx1', product: 'Lithium Concentrate', region: 'Latin America', price: '15,000 USDT', code: 'MINING70', time: 'Just now' },
+    { id: 'tx2', product: 'Textile Guide', region: 'Europe', price: '450 USDT', code: 'FASHION10', time: '2m ago' },
+    { id: 'tx3', product: 'Hotel VIP Access', region: 'MENA', price: '1,200 USDT', code: 'TRAVEL20', time: '5m ago' },
+    { id: 'tx4', product: 'Industrial Copper', region: 'South Asia', price: '8,400 USDT', code: 'METAL50', time: '8m ago' },
+  ],
+  events: [
+    { id: 'e1', type: 'purchase', text: 'New purchase: Industrial Copper (South Asia)', time: 'now' },
+    { id: 'e2', type: 'session', text: 'Priya Sharma started a live session', time: '2m ago' },
+    { id: 'e3', type: 'seller', text: 'Seller "EuroThreads" joined the platform', time: '5m ago' },
+    { id: 'e4', type: 'product', text: 'New listing: Rare Earth Magnets (East Asia)', time: '12m ago' },
+  ]
+};
