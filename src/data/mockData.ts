@@ -166,3 +166,15 @@ export const MOCK_USERS: UserProfile[] = Array.from({ length: 20 }).map((_, i) =
   joinedDate: "Jan 2024",
   status: "active"
 }));
+
+export const STATS = {
+  revenueData: [
+    { name: 'Mon', value: 4200 },
+    { name: 'Tue', value: 3800 },
+    { name: 'Wed', value: 6500 },
+    { name: 'Thu', value: 7800 },
+    { name: 'Fri', value: 5800 },
+    { name: 'Sat', value: 8400 },
+    { name: 'Sun', value: 7200 },
+  ]
+};

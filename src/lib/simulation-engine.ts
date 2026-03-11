@@ -3,7 +3,8 @@
  * Calculates massive platform metrics based on real-time clock cycles.
  */
 
-import { SimulationStats, REGIONS } from './types';
+import { SimulationStats } from './types';
+import { REGIONS } from '@/data/mockData';
 
 export function getSimulatedStats(): SimulationStats {
   const now = new Date();
