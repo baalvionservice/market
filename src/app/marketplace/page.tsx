@@ -24,7 +24,6 @@ import {
   Ticket,
   Utensils,
   Package,
-  Heart,
   Filter,
   Clock,
   Shield,
@@ -294,49 +293,6 @@ export default function MarketplaceHome() {
           </div>
         </section>
 
-        {/* Global Catalog */}
-        <section>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
-            <div>
-              <h2 className="text-4xl font-bold mb-4">Top Products Right Now</h2>
-              <div className="flex gap-2">
-                {['All Items', 'Electronics', 'Books', 'Home', 'Sports'].map(cat => (
-                  <button key={cat} className="px-5 py-2 rounded-xl text-xs font-bold bg-white/5 border border-white/5 text-gray-500 hover:text-white hover:border-emerald-500/30 transition-all">
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-                <input className="bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 h-12 text-sm w-64 outline-none focus:border-emerald-500/50" placeholder="Filter current view..." />
-              </div>
-              <NexusButton variant="outline" className="border-white/10 text-gray-500 h-12"><Filter className="w-4 h-4" /></NexusButton>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {MARKETPLACE_PRODUCTS.slice(0, 16).map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: (idx % 4) * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-20 text-center">
-            <NexusButton variant="outline" className="px-16 h-16 border-white/10 text-gray-500 font-bold hover:text-white text-lg">
-              Load More Products <ChevronRight className="ml-2 w-5 h-5" />
-            </NexusButton>
-          </div>
-        </section>
-
       </main>
 
       <Footer />
@@ -491,50 +447,6 @@ function CategoryShowcase() {
         </motion.div>
       </AnimatePresence>
     </div>
-  );
-}
-
-function ProductCard({ product }: { product: any }) {
-  return (
-    <NexusCard className="p-0 overflow-hidden border-white/5 bg-white/[0.02] group transition-all duration-500 hover:border-emerald-500/30">
-      <div className="relative aspect-square bg-gray-900/50 overflow-hidden">
-        <img src={product.image_url} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt={product.name} />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] to-transparent opacity-60" />
-        <div className="absolute top-4 right-4">
-          <button className="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-gray-400 hover:text-emerald-400 transition-colors">
-            <Heart className="w-5 h-5" />
-          </button>
-        </div>
-        <div className="absolute top-4 left-4">
-          <NexusBadge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] uppercase">{product.category}</NexusBadge>
-        </div>
-      </div>
-      <div className="p-6 space-y-4">
-        <div>
-          <div className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1">{product.brand}</div>
-          <h4 className="font-bold text-white line-clamp-2 min-h-[3rem] group-hover:text-emerald-400 transition-colors">{product.name}</h4>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-          <span className="text-xs font-bold text-gray-400">{product.rating} ({product.reviews})</span>
-        </div>
-
-        <div className="pt-4 border-t border-white/5 flex items-center justify-between">
-          <div>
-            <div className="text-xl font-bold text-white">{product.price} USDT</div>
-            <div className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">≈ {product.crypto_price} ETH</div>
-          </div>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-10 h-10 rounded-xl bg-emerald-500 text-black flex items-center justify-center shadow-lg shadow-emerald-500/20"
-          >
-            <Plus className="w-5 h-5" />
-          </motion.button>
-        </div>
-      </div>
-    </NexusCard>
   );
 }
 
