@@ -48,45 +48,73 @@ export const FilterSidebar = ({ onFilterChange }: FilterSidebarProps) => {
         <section className="space-y-4">
           <label className="text-[10px] font-bold text-gray-500 uppercase tracking-widest pl-2">Geographic Node</label>
           <div className="space-y-3">
-            <select 
-              className="w-full bg-white/5 border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 appearance-none"
-              value={selectedRegion}
-              onChange={(e) => { setSelectedRegion(e.target.value); setSelectedCountry('all'); }}
-            >
-              <option value="all">All Regions</option>
-              {REGIONS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-            </select>
+            <div className="relative">
+              <select 
+                className="w-full bg-[#111318] border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 appearance-none"
+                value={selectedRegion}
+                onChange={(e) => { setSelectedRegion(e.target.value); setSelectedCountry('all'); }}
+              >
+                <option value="all" className="bg-[#111318] text-white">All Regions</option>
+                {REGIONS.map(r => (
+                  <option key={r.id} value={r.id} className="bg-[#111318] text-white">
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
+            </div>
 
-            <select 
-              className="w-full bg-white/5 border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 disabled:opacity-30 transition-opacity"
-              disabled={selectedRegion === 'all'}
-              value={selectedCountry}
-              onChange={(e) => { setSelectedCountry(e.target.value); setSelectedState('all'); }}
-            >
-              <option value="all">All Countries</option>
-              {countries.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+            <div className="relative">
+              <select 
+                className="w-full bg-[#111318] border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 disabled:opacity-30 transition-opacity appearance-none"
+                disabled={selectedRegion === 'all'}
+                value={selectedCountry}
+                onChange={(e) => { setSelectedCountry(e.target.value); setSelectedState('all'); }}
+              >
+                <option value="all" className="bg-[#111318] text-white">All Countries</option>
+                {countries.map(c => (
+                  <option key={c.id} value={c.id} className="bg-[#111318] text-white">
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
+            </div>
 
             {selectedCountry !== 'all' && states.length > 0 && (
-              <select 
-                className="w-full bg-white/5 border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 animate-in fade-in slide-in-from-top-2"
-                value={selectedState}
-                onChange={(e) => { setSelectedState(e.target.value); setSelectedCity('all'); }}
-              >
-                <option value="all">All States/Provinces</option>
-                {states.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-              </select>
+              <div className="relative animate-in fade-in slide-in-from-top-2">
+                <select 
+                  className="w-full bg-[#111318] border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 appearance-none"
+                  value={selectedState}
+                  onChange={(e) => { setSelectedState(e.target.value); setSelectedCity('all'); }}
+                >
+                  <option value="all" className="bg-[#111318] text-white">All States/Provinces</option>
+                  {states.map(s => (
+                    <option key={s.id} value={s.id} className="bg-[#111318] text-white">
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
+              </div>
             )}
 
             {selectedState !== 'all' && cities.length > 0 && (
-              <select 
-                className="w-full bg-white/5 border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 animate-in fade-in slide-in-from-top-2"
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-              >
-                <option value="all">All Cities</option>
-                {cities.map(c => <option key={c} value={c}>{c}</option>)}
-              </select>
+              <div className="relative animate-in fade-in slide-in-from-top-2">
+                <select 
+                  className="w-full bg-[#111318] border border-white/10 h-11 rounded-xl px-4 text-xs font-bold text-white outline-none focus:border-brand-green/50 appearance-none"
+                  value={selectedCity}
+                  onChange={(e) => setSelectedCity(e.target.value)}
+                >
+                  <option value="all" className="bg-[#111318] text-white">All Cities</option>
+                  {cities.map(c => (
+                    <option key={c} value={c} className="bg-[#111318] text-white">
+                      {c}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
+              </div>
             )}
           </div>
         </section>

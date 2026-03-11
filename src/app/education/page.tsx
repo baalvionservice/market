@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useMemo, useEffect } from "react"
@@ -7,7 +8,7 @@ import { ListingCard, Badge } from "@/components/ui/ListingCard"
 import { AppButton } from "@/components/ui/AppButton"
 import { TeacherCard } from "@/components/education/teacher-card"
 import { TEACHERS, REGIONS_DATA } from "@/lib/mock-data"
-import { Search, Filter, Globe, Zap, ChevronRight, Star, Users, ShieldAlert } from "lucide-react"
+import { Search, Filter, Globe, Zap, ChevronRight, Star, Users, ShieldAlert, ChevronDown } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 
@@ -109,14 +110,21 @@ export default function EducationPage() {
                   />
                 </div>
                 <div className="flex items-center gap-3 w-full md:w-auto">
-                  <select 
-                    value={selectedRegion}
-                    onChange={handleRegionChange}
-                    className="bg-brand-elevated border border-brand-border rounded-md px-4 py-3 text-sm font-bold text-text-secondary focus:ring-0 focus:border-brand-green outline-none"
-                  >
-                    <option value="all">All Regions</option>
-                    {REGIONS_DATA.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-                  </select>
+                  <div className="relative flex-1 md:flex-initial min-w-[160px]">
+                    <select 
+                      value={selectedRegion}
+                      onChange={handleRegionChange}
+                      className="w-full bg-brand-elevated border border-brand-border rounded-md px-4 py-3 text-sm font-bold text-text-secondary focus:ring-0 focus:border-brand-green outline-none appearance-none"
+                    >
+                      <option value="all" className="bg-[#111318] text-white">All Regions</option>
+                      {REGIONS_DATA.map(r => (
+                        <option key={r.id} value={r.id} className="bg-[#111318] text-white">
+                          {r.name}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+                  </div>
                   <AppButton className="px-8 h-12">Search</AppButton>
                 </div>
               </div>
