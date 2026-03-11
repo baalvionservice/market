@@ -27,6 +27,7 @@ import {
   ResponsiveContainer 
 } from "recharts"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 const REVENUE_DATA = [
   { name: 'Mon', sales: 420 },
@@ -99,7 +100,7 @@ export default function SellerDashboard() {
             </div>
             <div className="flex gap-2">
               {['7D', '30D', '1Y'].map(t => (
-                <button key={t} className={`px-4 py-2 rounded-xl text-[10px] font-bold transition-all ${t === '7D' ? 'bg-emerald-600 text-white shadow-lg' : 'bg-white/5 text-gray-500 hover:text-white'}`}>{t}</button>
+                <button key={t} className={cn("px-4 py-2 rounded-xl text-[10px] font-bold transition-all", t === '7D' ? "bg-emerald-600 text-white shadow-lg" : "bg-white/5 text-gray-500 hover:text-white")}>{t}</button>
               ))}
             </div>
           </div>
@@ -130,7 +131,7 @@ export default function SellerDashboard() {
                 <div key={i} className="p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-all cursor-pointer">
                   <div className="flex justify-between items-start mb-2">
                     <div className="text-xs font-bold text-white">#NX-8472-0{i}</div>
-                    <NexusBadge className="bg-emerald-500/10 text-emerald-400 border-none text-[8px]">NEW</NexusBadge>
+                    <NexusBadge variant="success" className="bg-emerald-500/10 text-emerald-400 border-none text-[8px]">NEW</NexusBadge>
                   </div>
                   <div className="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-4">iPhone 16 Pro — Titanium</div>
                   <div className="flex justify-between items-center">

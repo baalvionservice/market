@@ -19,6 +19,7 @@ import {
   Truck
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { NexusButton } from "@/components/ui/nexus-button"
 
 const SELLER_NAV = [
   {

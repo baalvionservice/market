@@ -4,21 +4,15 @@
 import { useState, useEffect } from "react"
 import { 
   MessageSquare, 
-  ShieldAlert, 
   Flag, 
-  Bell, 
-  Activity, 
   Users, 
-  CheckCircle2,
-  XCircle,
-  MoreVertical,
-  ArrowRight,
-  TrendingUp,
-  Hash
+  XCircle, 
+  TrendingUp
 } from "lucide-react"
 import { NexusCard, NexusBadge } from "@/components/ui/nexus-card"
 import { NexusButton } from "@/components/ui/nexus-button"
 import { motion } from "framer-motion"
+import { cn } from "@/lib/utils"
 
 export default function ForumModeratorDashboard() {
   const [mounted, setMounted] = useState(false);
@@ -140,8 +134,4 @@ export default function ForumModeratorDashboard() {
       </div>
     </div>
   )
-}
-
-function cn(...inputs: any[]) {
-  return inputs.filter(Boolean).join(' ')
 }
