@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -8,11 +9,10 @@ import {
   BookOpen, 
   MessageSquare, 
   Menu, 
-  ShoppingCart,
   Search,
-  ChevronDown,
   X,
-  Wallet
+  Wallet,
+  Sparkles
 } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { name: 'Intel', path: '/forums', icon: MessageSquare },
 ];
 
-export const Navbar = ({ isForum, isMarketplace }: { isForum?: boolean, isMarketplace?: boolean }) => {
+export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean, isMarketplace?: boolean, isMatch?: boolean }) => {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -53,6 +53,11 @@ export const Navbar = ({ isForum, isMarketplace }: { isForum?: boolean, isMarket
             <span className="font-bold text-[20px] tracking-tighter text-white hidden sm:block uppercase">NEXUS</span>
             {isForum && <NexusBadge variant="info" className="text-[9px] px-2 py-0.5">Intel</NexusBadge>}
             {isMarketplace && <NexusBadge variant="success" className="text-[9px] px-2 py-0.5">Market</NexusBadge>}
+            {(isMatch || pathname.startsWith('/match')) && (
+              <NexusBadge variant="info" className="text-[9px] px-2 py-0.5 bg-gradient-to-r from-purple-500 to-cyan-500 border-none text-white">
+                AI Match ✨
+              </NexusBadge>
+            )}
           </div>
         </Link>
 
