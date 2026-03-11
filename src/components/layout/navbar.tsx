@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -13,7 +14,9 @@ import {
   Wallet,
   Sparkles,
   Gift,
-  Users
+  Users,
+  Bell,
+  BellOff
 } from "lucide-react"
 import { NexusButton } from "../ui/nexus-button"
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
@@ -23,11 +26,15 @@ import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import { LanguageSelector } from "./language-selector"
 import { useLanguage } from "@/context/language-context"
+import { useNotifications } from "@/context/notification-context"
+import { NotificationDropdown } from "../notifications/notification-dropdown"
 
 export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean, isMarketplace?: boolean, isMatch?: boolean }) => {
   const pathname = usePathname();
   const { t, dir } = useLanguage();
+  const { unreadCount } = useNotifications();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -81,6 +88,40 @@ export const Navbar = ({ isForum, isMarketplace, isMatch }: { isForum?: boolean,
         </div>
 
         <div className="flex items-center gap-4 shrink-0">
+          <div className="relative">
+            <motion.button 
+              onClick={() => setIsNotifOpen(!isNotifOpen)}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className={cn(
+                "p-2.5 rounded-xl transition-all",
+                isNotifOpen ? "bg-white/10 text-white" : "text-[#5A5A7A] hover:text-white"
+              )}
+            >
+              <Bell className="w-5 h-5" />
+              <AnimatePresence>
+                {unreadCount > 0 && (
+                  <motion.span 
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0 }}
+                    className="absolute top-2 right-2 w-4 h-4 bg-red-500 text-white text-[8px] font-bold flex items-center justify-center rounded-full border-2 border-[#0A0A0F]"
+                  >
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
+            <AnimatePresence>
+              {isNotifOpen && (
+                <>
+                  <div className="fixed inset-0 z-[290]" onClick={() => setIsNotifOpen(false)} />
+                  <NotificationDropdown onClose={() => setIsNotifOpen(false)} />
+                </>
+              )}
+            </AnimatePresence>
+          </div>
+
           <LanguageSelector />
           
           <button 
