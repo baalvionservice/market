@@ -1,31 +1,19 @@
-"use client"
+"use client";
 
-import { Hero } from "@/components/landing/hero"
-import { StatsBar } from "@/components/landing/stats-bar"
-import { RegionsShowcase } from "@/components/landing/regions-showcase"
-import { FeaturedTeachers } from "@/components/landing/featured-teachers"
-import { CryptoPayment } from "@/components/landing/crypto-payment"
-import { MarketplacePreview } from "@/components/landing/marketplace-preview"
-import { ForumsPreview } from "@/components/landing/forums-preview"
-import { Testimonials } from "@/components/landing/testimonials"
-import { Footer } from "@/components/layout/footer"
-import { Navbar } from "@/components/layout/navbar"
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function Home() {
+export default function RootPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    // Redirect to onboarding automatically for this prototype
+    router.push('/onboarding');
+  }, [router]);
+
   return (
-    <main className="min-h-screen bg-background selection:bg-blue-500/10 selection:text-blue-600">
-      <Navbar />
-      
-      <Hero />
-      <StatsBar />
-      <RegionsShowcase />
-      <FeaturedTeachers />
-      <CryptoPayment />
-      <MarketplacePreview />
-      <ForumsPreview />
-      <Testimonials />
-      
-      <Footer />
-    </main>
+    <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="text-primary font-mono animate-pulse">Initializing connection...</div>
+    </div>
   );
 }
