@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react'
@@ -8,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * @fileOverview Membership upgrade page based on the provided reference screenshot.
- * Expanded with Platinum, WWH-CLUB, and Ruby tiers.
+ * Expanded with Platinum, ShadowMarket, and Ruby tiers.
  */
 
 const TIERS = [
@@ -98,21 +97,21 @@ const TIERS = [
     hasBuyButton: true
   },
   {
-    name: 'WWH-CLUB',
+    name: 'ShadowMarket',
     price: '$1200.00',
     validity: 'Forever',
     nickname: 'Anonymous_1390963413',
     nickColor: 'text-[#2ecc71]',
-    banner: { text: 'WWH-CLUB', color: 'bg-gradient-to-r from-[#c0ca33] to-[#9eb310] text-black border border-[#afb42b]' },
+    banner: { text: 'ShadowMarket', color: 'bg-gradient-to-r from-[#c0ca33] to-[#9eb310] text-black border border-[#afb42b]' },
     benefits: [
       { text: 'Benefits of Platinum Member status.' },
       { text: 'A unique nickname color that stands out from the crowd.' },
       { text: 'Access to the closed section of the forum.' },
-      { text: 'Training from WWH-CLUB.' },
+      { text: 'Training from ShadowMarket protocol.' },
       { text: 'Ability to view all hides.' },
       { text: 'Time to edit your messages is 1 hour.' },
-      { text: 'Unlimited validity of the "WWH-CLUB".' },
-      { text: 'A special banner under the nickname "WWH-CLUB".' },
+      { text: 'Unlimited validity of the "ShadowMarket" status.' },
+      { text: 'A special banner under the nickname "ShadowMarket".' },
       { text: 'Possibility to place a banner on your topic in the signature (400x50/300kb).' },
       { text: 'Possibility to request a non-standard title under a nickname.' }
     ],
