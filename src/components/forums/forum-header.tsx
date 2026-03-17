@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react'
@@ -46,7 +47,7 @@ export const ForumHeader = () => {
         <div className="bg-[#111b26] border border-white/10 rounded-t-lg flex flex-wrap items-center overflow-hidden">
           <div className="flex flex-wrap flex-1">
             <NavItem href="/forum" icon={<Home className="w-4 h-4" />} label="Forums" hasChevron />
-            <NavItem href="#" icon={<Users className="w-4 h-4" />} label="Users" hasChevron />
+            <NavItem href="/forum/users" icon={<Users className="w-4 h-4" />} label="Users" hasChevron />
             <NavItem href="#" icon={<Book className="w-4 h-4" />} label="Rules" />
             <NavItem href="#" icon={<CircleHelp className="w-4 h-4" />} label="Arbitration" />
             <NavItem href="#" icon={<Shield className="w-4 h-4" />} label="AutoGarant" />
