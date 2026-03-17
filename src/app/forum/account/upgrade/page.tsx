@@ -355,7 +355,7 @@ export default function MembershipUpgradePage() {
                     </div>
                     <div className="relative">
                       <div className="w-full h-10 px-4 bg-white border border-[#3498db]/30 rounded flex items-center text-sm font-medium text-black">
-                        Платное повышение: {selectedTier.name} ({selectedTier.nickname})
+                        Premium Upgrade: {selectedTier.name} ({selectedTier.nickname})
                       </div>
                     </div>
 
