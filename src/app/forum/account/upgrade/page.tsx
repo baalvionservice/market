@@ -1,13 +1,14 @@
+
 "use client"
 
-import React from 'react'
-import { motion } from 'framer-motion'
-import { ShoppingCart, Check, X } from 'lucide-react'
+import React, { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ShoppingCart, Check, X, CreditCard, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /**
  * @fileOverview Membership upgrade page based on the provided reference screenshot.
- * Expanded with Platinum, ShadowMarket, and Ruby tiers.
+ * Includes a payment selection popup triggered by the "Buy" action.
  */
 
 const TIERS = [
@@ -138,6 +139,16 @@ const TIERS = [
 ]
 
 export default function MembershipUpgradePage() {
+  const [selectedTier, setSelectedTier] = useState<typeof TIERS[0] | null>(null);
+
+  const handleOpenPurchase = (tier: typeof TIERS[0]) => {
+    setSelectedTier(tier);
+  };
+
+  const handleClosePurchase = () => {
+    setSelectedTier(null);
+  };
+
   return (
     <div className="min-h-screen bg-[#edf2f7] pb-20">
       {/* Top Secondary Navigation */}
@@ -219,7 +230,10 @@ export default function MembershipUpgradePage() {
               {/* Buy Button Footer */}
               <div className="p-5 mt-auto">
                 {tier.hasBuyButton ? (
-                  <button className="w-full bg-[#1a2634] hover:bg-[#2c3e50] text-white h-12 rounded-lg flex items-center justify-center gap-2 transition-all group">
+                  <button 
+                    onClick={() => handleOpenPurchase(tier)}
+                    className="w-full bg-[#1a2634] hover:bg-[#2c3e50] text-white h-12 rounded-lg flex items-center justify-center gap-2 transition-all group"
+                  >
                     <ShoppingCart size={16} className="group-hover:scale-110 transition-transform" />
                     <span className="text-xs font-black uppercase tracking-widest">Buy</span>
                   </button>
@@ -231,6 +245,61 @@ export default function MembershipUpgradePage() {
           ))}
         </div>
       </div>
+
+      {/* Purchase Modal */}
+      <AnimatePresence>
+        {selectedTier && (
+          <div className="fixed inset-0 z-[500] flex items-center justify-center p-4 sm:p-6 bg-black/40 backdrop-blur-[2px]">
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="w-full max-w-[700px] bg-white rounded shadow-[0_20px_60px_rgba(0,0,0,0.3)] overflow-hidden"
+            >
+              {/* Modal Header */}
+              <div className="bg-[#edf2f7] px-6 py-4 border-b border-gray-300 flex justify-between items-center">
+                <h2 className="text-xl font-medium text-[#1a2634]">
+                  Account Type: {selectedTier.name} ({selectedTier.price})
+                </h2>
+                <button 
+                  onClick={handleClosePurchase}
+                  className="text-gray-400 hover:text-[#1a2634] transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-0">
+                <div className="grid grid-cols-[1fr_2fr] border-b border-gray-200">
+                  <div className="px-6 py-8 text-right bg-white">
+                    <span className="text-sm font-medium text-black">Select a payment method:</span>
+                  </div>
+                  <div className="px-6 py-8 bg-white border-l border-gray-200">
+                    <div className="relative group">
+                      <select className="w-full bg-[#f8fafc] border border-gray-300 rounded-sm h-10 px-4 text-sm font-medium text-black outline-none focus:border-blue-400 appearance-none transition-all">
+                        <option>Central wallet</option>
+                        <option>BTC (Manual)</option>
+                        <option>ETH (Manual)</option>
+                        <option>LTC (Manual)</option>
+                      </select>
+                      <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-4 flex justify-center bg-white">
+                <button className="bg-[#4a5568] hover:bg-[#2d3748] text-white px-10 py-2 rounded flex items-center gap-2 font-bold text-sm transition-all shadow-sm">
+                  <CreditCard size={18} />
+                  <span>Buy</span>
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
