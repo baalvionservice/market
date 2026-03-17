@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react'
@@ -45,18 +46,18 @@ export const ForumHeader = () => {
         {/* Main Navigation Bar */}
         <div className="bg-[#111b26] border border-white/10 rounded-t-lg flex flex-wrap items-center overflow-hidden">
           <div className="flex flex-wrap flex-1">
-            <NavItem icon={<Home className="w-4 h-4" />} label="Forums" hasChevron active />
-            <NavItem icon={<Users className="w-4 h-4" />} label="Users" hasChevron />
-            <NavItem icon={<Book className="w-4 h-4" />} label="Rules" />
-            <NavItem icon={<CircleHelp className="w-4 h-4" />} label="Arbitration" />
-            <NavItem icon={<Shield className="w-4 h-4" />} label="AutoGarant" />
-            <NavItem icon={<ShieldCheck className="w-4 h-4" />} label="Garant-Service" />
-            <NavItem label="USA BANK/FULLZ" variant="danger" />
-            <NavItem label="LOOKUP SSN" variant="danger" />
-            <NavItem label="SKUP E-CODES" variant="danger" />
-            <NavItem icon={<Megaphone className="w-4 h-4" />} label="Advertising" />
-            <NavItem icon={<Gem className="w-4 h-4" />} label="Elevation of rights" />
-            <NavItem icon={<MessageSquare className="w-4 h-4" />} label="Duty" />
+            <NavItem href="/forum" icon={<Home className="w-4 h-4" />} label="Forums" hasChevron />
+            <NavItem href="#" icon={<Users className="w-4 h-4" />} label="Users" hasChevron />
+            <NavItem href="#" icon={<Book className="w-4 h-4" />} label="Rules" />
+            <NavItem href="#" icon={<CircleHelp className="w-4 h-4" />} label="Arbitration" />
+            <NavItem href="#" icon={<Shield className="w-4 h-4" />} label="AutoGarant" />
+            <NavItem href="#" icon={<ShieldCheck className="w-4 h-4" />} label="Garant-Service" />
+            <NavItem href="#" label="USA BANK/FULLZ" variant="danger" />
+            <NavItem href="#" label="LOOKUP SSN" variant="danger" />
+            <NavItem href="#" label="SKUP E-CODES" variant="danger" />
+            <NavItem href="/forum/advertising" icon={<Megaphone className="w-4 h-4" />} label="Advertising" />
+            <NavItem href="#" icon={<Gem className="w-4 h-4" />} label="Elevation of rights" />
+            <NavItem href="#" icon={<MessageSquare className="w-4 h-4" />} label="Duty" />
           </div>
 
           <div className="flex items-center px-4 border-l border-white/5 gap-6 h-12">
@@ -81,22 +82,18 @@ export const ForumHeader = () => {
   )
 }
 
-const NavItem = ({ icon, label, hasChevron, variant = 'default', active = false }: any) => {
+const NavItem = ({ href, icon, label, hasChevron, variant = 'default' }: any) => {
   return (
     <Link 
-      href="#" 
+      href={href} 
       className={cn(
-        "flex items-center gap-2 px-4 h-12 border-r border-white/5 transition-all relative group",
-        active ? "bg-[#1a2634]" : "hover:bg-white/5",
+        "flex items-center gap-2 px-4 h-12 border-r border-white/5 transition-all relative group hover:bg-white/5",
         variant === 'danger' ? "text-[#FF3D57]" : "text-gray-300 hover:text-white"
       )}
     >
       {icon}
       <span className="text-[11px] font-bold uppercase tracking-tight">{label}</span>
       {hasChevron && <ChevronDown className="w-3 h-3 text-gray-600 group-hover:text-white" />}
-      {active && (
-        <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#3498db]" />
-      )}
     </Link>
   )
 }
