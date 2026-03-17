@@ -19,9 +19,10 @@ import {
   ChevronDown
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 
 /**
- * @fileOverview Notable Members page with dynamic high-fidelity hover cards matching the XenForo reference.
+ * @fileOverview Notable Members page with dynamic high-fidelity hover cards and links to profiles.
  */
 
 interface UserData {
@@ -42,7 +43,7 @@ interface UserData {
 
 const MOST_MESSAGES: UserData[] = [
   { 
-    id: 'u1', 
+    id: '12377', 
     name: 'Soules', 
     role: 'Moderator',
     registrationDate: 'Aug 3, 2015',
@@ -50,7 +51,7 @@ const MOST_MESSAGES: UserData[] = [
     reactions: '19,048',
     totalSales: '$163',
     totalPurchases: '$320,251',
-    avatar: 'https://picsum.photos/seed/u1/200/200',
+    avatar: 'https://picsum.photos/seed/soules/200/200',
     badges: [
       { text: 'Forum Team', color: 'bg-[#4a5568] text-white' },
       { text: 'Moderator', color: 'bg-[#3498db] text-white', icon: <ShieldCheck size={10} /> },
@@ -134,7 +135,7 @@ export default function NotableMembersPage() {
               />
               <LeaderboardCard 
                 title="Most reactions" 
-                data={MOST_MESSAGES} // Reuse or add more
+                data={MOST_MESSAGES} 
                 onHover={handleMouseEnter}
                 onLeave={() => setHoveredUser(null)}
               />
@@ -159,33 +160,32 @@ export default function NotableMembersPage() {
             className="w-[420px] pointer-events-none"
           >
             <div className="bg-white rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden pointer-events-auto">
-              {/* Header */}
-              <div className="p-6 flex gap-5">
-                <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 border border-gray-100">
-                  <img src={hoveredUser.avatar} alt="" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-2xl font-bold text-[#3498db] mb-1 truncate">{hoveredUser.name}</h3>
-                  <div className="text-sm font-medium text-gray-700 mb-4">{hoveredUser.role}</div>
-                  
-                  <div className="flex flex-wrap gap-1.5">
-                    {hoveredUser.badges.map((badge, idx) => (
-                      <div key={idx} className={cn("px-2 py-1 rounded text-[9px] font-bold uppercase flex items-center gap-1.5 leading-none", badge.color)}>
-                        {badge.icon}
-                        {badge.text}
-                      </div>
-                    ))}
+              <Link href={`/forum/members/${hoveredUser.id}`}>
+                <div className="p-6 flex gap-5 cursor-pointer hover:bg-gray-50 transition-colors">
+                  <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 border border-gray-100">
+                    <img src={hoveredUser.avatar} alt="" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-2xl font-bold text-[#3498db] mb-1 truncate">{hoveredUser.name}</h3>
+                    <div className="text-sm font-medium text-gray-700 mb-4">{hoveredUser.role}</div>
+                    
+                    <div className="flex flex-wrap gap-1.5">
+                      {hoveredUser.badges.map((badge, idx) => (
+                        <div key={idx} className={cn("px-2 py-1 rounded text-[9px] font-bold uppercase flex items-center gap-1.5 leading-none", badge.color)}>
+                          {badge.icon}
+                          {badge.text}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
 
-              {/* Registration */}
               <div className="px-6 py-2 flex justify-between items-center text-[11px] font-medium border-t border-gray-50">
                 <span className="text-gray-400">Регистрация</span>
                 <span className="text-gray-600">{hoveredUser.registrationDate}</span>
               </div>
 
-              {/* Stats Grid */}
               <div className="p-4 grid grid-cols-4 gap-2 bg-white">
                 <StatBox icon={<MessageSquare size={12} />} label="Сообщения" val={hoveredUser.messages} />
                 <StatBox icon={<Heart size={12} />} label="Реакции" val={hoveredUser.reactions} />
@@ -193,12 +193,11 @@ export default function NotableMembersPage() {
                 <StatBox icon={<ArrowDown size={12} />} label="Общ. покупки" val={hoveredUser.totalPurchases} />
               </div>
 
-              {/* Actions */}
               <div className="p-4 bg-gray-50/50 border-t border-gray-100 flex gap-2">
-                <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors">
+                <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all">
                   <UserPlus size={14} className="text-gray-400" /> Подписаться
                 </button>
-                <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-colors">
+                <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all">
                   <Mail size={14} className="text-gray-400" /> Начать переписку
                 </button>
               </div>
@@ -224,7 +223,7 @@ function LeaderboardCard({ title, data, onHover, onLeave }: { title: string, dat
             onMouseEnter={(e) => onHover(e, user)}
             onMouseLeave={onLeave}
           >
-            <div className="flex items-center gap-3">
+            <Link href={`/forum/members/${user.id}`} className="flex items-center gap-3">
               <div className="w-8 h-8 rounded border border-gray-200 overflow-hidden bg-gray-50">
                 <img src={user.avatar} alt="" className="w-full h-full object-cover" />
               </div>
@@ -235,7 +234,7 @@ function LeaderboardCard({ title, data, onHover, onLeave }: { title: string, dat
                 {user.badgeEmoji && <span className="text-xs">{user.badgeEmoji}</span>}
                 {user.icon && <span className="text-[10px]">{user.icon}</span>}
               </div>
-            </div>
+            </Link>
             <span className="text-xs font-mono text-gray-500">{user.messages || user.reactions}</span>
           </div>
         ))}
