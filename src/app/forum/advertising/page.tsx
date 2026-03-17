@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react'
@@ -13,7 +12,8 @@ import {
   Star, 
   DollarSign, 
   Calendar,
-  Award
+  Award,
+  Image as ImageIcon
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -96,9 +96,9 @@ export default function AdvertisingPage() {
               <span className="hover:text-white cursor-pointer">#1</span>
             </div>
 
-            <div className="space-y-12 text-center">
+            <div className="space-y-12">
               {/* Header Group */}
-              <div className="space-y-4">
+              <div className="space-y-4 text-center">
                 <div className="flex flex-col items-center">
                   <div className="text-7xl font-black tracking-tighter flex items-center gap-2">
                     <span className="text-white">MARKET</span>
@@ -112,28 +112,85 @@ export default function AdvertisingPage() {
 
               {/* Main Body Text */}
               <div className="max-w-4xl mx-auto space-y-8 text-left text-gray-300 leading-relaxed font-medium">
-                <p className="text-lg">
-                  <strong className="text-white">MARKET UNDERWORLD</strong> is the leader in the number of active dark web users. Over the past 12 years of the forum's existence, the average annual growth rate of active users has been <span className="text-red-500">&lt;60%</span>.
+                <p className="text-lg text-center">
+                  <strong className="text-white">MARKET UNDERWORLD</strong> is the leader in the number of active dark web users. Over the past 12 years of the forum's existence, the average annual growth rate of active users has been <span className="text-red-500 font-black">&lt;60%</span>.
                 </p>
-                <p className="text-lg">
+                <p className="text-lg text-center">
                   Building your business on our platform means stable growth for your project and confidence in its future growth. <strong className="text-white">MARKET UNDERWORLD</strong> knows 80% of active dark web users, and the importance of reviews on our platform allows you to further develop.
                 </p>
-                <p className="text-lg">
+                <p className="text-lg text-center">
                   <strong className="text-white">MARKET UNDERWORLD</strong> has <span className="text-red-500 font-black">653,000 users</span>, with <span className="text-red-500 font-black">112,000 active users</span> in the last 72 hours.
                 </p>
               </div>
 
-              {/* Spoilers */}
-              <div className="space-y-4">
+              {/* Options Header */}
+              <div className="py-8 text-center">
+                <p className="text-[#3498db] text-xl font-black uppercase tracking-tight mb-4">
+                  To help you quickly grow your business, we offer several advertising design options.
+                </p>
                 <SpoilerButton label="Spoiler: ENG" />
-                
-                <div className="py-8">
-                  <p className="text-[#FF3D57] text-xl font-black uppercase tracking-tight">
-                    To help you quickly grow your business, we offer several advertising design options.
-                  </p>
+              </div>
+
+              {/* Advertising Options List */}
+              <div className="space-y-12 max-w-4xl mx-auto">
+                {/* Option 1 */}
+                <div className="space-y-4">
+                  <h3 className="text-[#3498db] text-lg font-bold italic leading-tight">
+                    - [New] Sending advertising messages in notifications to the entire user base on the MARKET UNDERWORLD project* <br />
+                    <span className="text-[#3498db]">654,000 users. (a small town of your own)</span>
+                  </h3>
+                  <div className="space-y-1">
+                    <p className="text-red-500 font-black text-lg">Price: $500/mailing.</p>
+                    <p className="text-gray-400 text-xs font-bold italic">*must have a topic on our site</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <SpoilerButton label="Spoiler: ENG" />
+                    <SpoilerButton label="Spoiler: Photo" icon={<ImageIcon size={12} />} />
+                  </div>
                 </div>
 
-                <SpoilerButton label="Spoiler: ENG" />
+                {/* Option 2 */}
+                <div className="space-y-4">
+                  <h3 className="text-[#3498db] text-lg font-bold italic leading-tight">
+                    - [New] A separate tab in the navigation block for your service with a link to the topic. <br />
+                    <span className="text-[#3498db]">A custom button on the platform's main page.</span>
+                  </h3>
+                  <p className="text-red-500 font-black text-lg">Price: from $500/month.</p>
+                  <div className="flex gap-2">
+                    <SpoilerButton label="Spoiler: ENG" />
+                    <SpoilerButton label="Spoiler: Photo" icon={<ImageIcon size={12} />} />
+                  </div>
+                </div>
+
+                {/* Option 3 */}
+                <div className="space-y-4">
+                  <h3 className="text-[#3498db] text-lg font-bold italic leading-tight">
+                    - [New] Forum header. Rotation. Generates a large flow of traffic to your topic.
+                  </h3>
+                  <div className="space-y-1">
+                    <p className="text-gray-400 text-xs font-bold">Size: 1870x120; formats: .jpg, .png, .gif; weight no more than 500 KB.</p>
+                    <p className="text-red-500 font-black text-lg">Price: $2,500/month.</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <SpoilerButton label="Spoiler: ENG" />
+                    <SpoilerButton label="Spoiler: Photo" icon={<ImageIcon size={12} />} />
+                  </div>
+                </div>
+
+                {/* Option 4 */}
+                <div className="space-y-4">
+                  <h3 className="text-[#3498db] text-lg font-bold italic leading-tight">
+                    - [New] In my signature, in all my messages, in all topics where it is indicated that the fee has been paid, as well as in all correspondence in which I am present:
+                  </h3>
+                  <div className="space-y-1">
+                    <p className="text-gray-400 text-xs font-bold">size: 935x60; format: .jpg, .png, .gif; weight no more than 300kb</p>
+                    <p className="text-red-500 font-black text-lg">Price: $1,666/month.</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <SpoilerButton label="Spoiler: ENG" />
+                    <SpoilerButton label="Spoiler: Photo" icon={<ImageIcon size={12} />} />
+                  </div>
+                </div>
               </div>
 
               <div className="h-px bg-white/5 w-full mt-20" />
@@ -154,7 +211,7 @@ function StatRow({ label, val, color = "text-gray-400" }: any) {
   )
 }
 
-function SpoilerButton({ label }: { label: string }) {
+function SpoilerButton({ label, icon }: { label: string, icon?: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false)
   return (
     <div className="inline-block">
@@ -162,6 +219,7 @@ function SpoilerButton({ label }: { label: string }) {
         onClick={() => setIsOpen(!isOpen)}
         className="bg-[#2c3e50] hover:bg-[#34495e] text-[10px] font-bold text-gray-300 px-4 py-1.5 rounded border border-white/5 transition-all uppercase tracking-widest flex items-center gap-2"
       >
+        {icon}
         {label}
       </button>
       <AnimatePresence>
@@ -172,7 +230,14 @@ function SpoilerButton({ label }: { label: string }) {
             exit={{ height: 0, opacity: 0 }}
             className="overflow-hidden mt-2 p-4 bg-black/20 rounded border border-white/5 text-left text-sm text-gray-400 italic"
           >
-            Advertising protocol details would appear here in a real implementation.
+            {label.includes('Photo') ? (
+              <div className="w-full aspect-video bg-white/5 rounded flex items-center justify-center border border-white/10">
+                <ImageIcon className="text-white/10" size={48} />
+                <span className="text-[10px] uppercase ml-2">Preview Image Protocol</span>
+              </div>
+            ) : (
+              "Detailed technical specifications and deployment logic for this advertising protocol are provided upon node authorization."
+            )}
           </motion.div>
         )}
       </AnimatePresence>
