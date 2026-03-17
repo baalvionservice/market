@@ -21,8 +21,8 @@ export default function BigBroSignIn() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
     toast({ title: "Authenticating", description: "Verifying signature with central node..." })
-    // Simulate successful login
-    setTimeout(() => router.push('/forum'), 1000)
+    // Simulate successful login and redirect to membership upgrades
+    setTimeout(() => router.push('/forum/account/upgrade'), 1000)
   }
 
   return (

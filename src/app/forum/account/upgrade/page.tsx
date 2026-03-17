@@ -1,0 +1,163 @@
+
+"use client"
+
+import React from 'react'
+import { motion } from 'framer-motion'
+import { ShoppingCart, Check, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+/**
+ * @fileOverview Membership upgrade page based on the provided reference screenshot.
+ */
+
+const TIERS = [
+  {
+    name: 'Anonymous',
+    price: 'Free',
+    validity: 'Constantly',
+    nickname: 'Anonymous_1390963413',
+    banner: { text: 'Unknown', color: 'bg-[#fdf2e9] text-[#e67e22]' },
+    benefits: [
+      { text: 'Limitation on creating new topics.', isNegative: true },
+      { text: 'Limitation of the ability to comment in topics.', isNegative: true },
+      { text: 'Random user nickname and avatar.', isNegative: true }
+    ],
+    hasBuyButton: false
+  },
+  {
+    name: 'Project participant',
+    price: '$200.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    banner: { text: 'Project participant', color: 'bg-[#3498db] text-white', icon: 'User' },
+    benefits: [
+      { text: 'Full access to the public part of the forum.' },
+      { text: 'Possibility to choose a nickname.' },
+      { text: 'Possibility to set an avatar.' },
+      { text: 'Creation of topics in all sections.' },
+      { text: 'Ability to leave comments on any topic.' },
+      { text: 'Unlimited private messages.' },
+      { text: 'Free participation in lectures.' }
+    ],
+    hasBuyButton: true
+  },
+  {
+    name: 'Premium member',
+    price: '$270.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    banner: { text: 'Premium member', color: 'bg-gradient-to-r from-[#d35400] to-[#e67e22] text-white border border-[#ba4a00]', icon: 'CreditCard' },
+    benefits: [
+      { text: 'Benefits of project participant status.' },
+      { text: 'Opening of all hides.' },
+      { text: 'Edit your messages within 1 hour.' },
+      { text: 'Increased trust from the administration and other users.' },
+      { text: 'Unlimited time for "Premium member" membership.' },
+      { text: 'A special banner under the nickname "Premium member".' }
+    ],
+    hasBuyButton: true
+  },
+  {
+    name: 'Gold member(-30% for 24 hours)',
+    price: '$300.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    banner: { text: 'Gold member(-30% for 24 hours)', color: 'bg-gradient-to-r from-[#f1c40f] to-[#f39c12] text-white border border-[#d4ac0d]', icon: 'CreditCard' },
+    benefits: [
+      { text: 'Benefits of Premium member status.' },
+      { text: 'Opening of all hides.' },
+      { text: 'Edit your messages within 1 hour.' },
+      { text: 'Increased trust from the administration and other users.' },
+      { text: 'Unlimited validity period of "Gold Member".' },
+      { text: 'Special banner under the nickname "Gold Member".' },
+      { text: 'Ability to add a signature with a banner on your topic (400x50/300kb).' },
+      { text: 'Possibility to request a non-standard title under a nickname.' }
+    ],
+    hasBuyButton: true
+  }
+]
+
+export default function MembershipUpgradePage() {
+  return (
+    <div className="min-h-screen bg-[#edf2f7] pb-20">
+      {/* Top Secondary Navigation */}
+      <div className="bg-[#2980b9] h-10 border-b border-white/10 sticky top-0 z-[100]">
+        <div className="container mx-auto px-6 h-full flex items-center gap-8">
+          <button className="text-[11px] font-bold text-white uppercase hover:opacity-80 transition-all">Your news feed</button>
+          <button className="text-[11px] font-bold text-white uppercase hover:opacity-80 transition-all">Last activity</button>
+          <button className="text-[11px] font-bold text-white uppercase hover:opacity-80 transition-all">Your profile</button>
+          <button className="text-[11px] font-bold text-white uppercase hover:opacity-80 transition-all">Your account</button>
+          <button className="text-[11px] font-bold text-white uppercase hover:opacity-80 transition-all ml-auto">Exit</button>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 pt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {TIERS.map((tier, idx) => (
+            <motion.div
+              key={tier.name}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              className="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col"
+            >
+              {/* Card Header */}
+              <div className="flex justify-between items-center p-5 bg-gray-50/50 border-b border-gray-100 rounded-t-lg">
+                <h3 className="text-lg font-black text-[#1a2634] tracking-tight">{tier.name}</h3>
+                <span className="text-lg font-black text-[#1a2634]">{tier.price}</span>
+              </div>
+
+              {/* Card Body */}
+              <div className="p-5 flex-1 space-y-6">
+                <div className="flex justify-between items-center text-[11px] font-bold">
+                  <span className="text-gray-400 uppercase tracking-widest">Validity period</span>
+                  <span className="text-gray-600">{tier.validity}</span>
+                </div>
+
+                {/* Banner & Nickname Preview */}
+                <div className="grid grid-cols-2 border-y border-gray-100 py-4 relative">
+                  <div className="absolute top-0 left-1/4 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-[9px] font-bold text-gray-300 uppercase">Banner</div>
+                  <div className="absolute top-0 left-3/4 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-[9px] font-bold text-gray-300 uppercase">Nickname color</div>
+                  
+                  <div className="flex items-center justify-center border-r border-gray-100 pr-2">
+                    <div className={cn(
+                      "px-3 py-1 rounded text-[10px] font-bold text-center leading-tight min-h-[24px] flex items-center justify-center",
+                      tier.banner.color
+                    )}>
+                      {tier.banner.text}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-center pl-2">
+                    <span className="text-[13px] font-bold text-[#1a2634] truncate">{tier.nickname}</span>
+                  </div>
+                </div>
+
+                {/* Benefits List */}
+                <ul className="space-y-3 pt-2">
+                  {tier.benefits.map((benefit, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-3 text-[11px] font-medium leading-relaxed text-gray-400">
+                      <span className="mt-1 shrink-0">–</span>
+                      <span>{benefit.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Buy Button Footer */}
+              <div className="p-5 mt-auto">
+                {tier.hasBuyButton ? (
+                  <button className="w-full bg-[#1a2634] hover:bg-[#2c3e50] text-white h-12 rounded-lg flex items-center justify-center gap-2 transition-all group">
+                    <ShoppingCart size={16} className="group-hover:scale-110 transition-transform" />
+                    <span className="text-xs font-black uppercase tracking-widest">Buy</span>
+                  </button>
+                ) : (
+                  <div className="h-12" /> // Spacer for Anonymous card
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
