@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from 'react'
@@ -62,7 +61,7 @@ export const ForumHeader = () => {
 
           <div className="flex items-center px-4 border-l border-white/5 gap-6 h-12">
             <Link href="/auth/signin" className="text-[11px] font-bold text-white uppercase hover:text-[#3498db] transition-colors">Entrance</Link>
-            <Link href="/onboarding" className="text-[11px] font-bold text-white uppercase hover:text-[#3498db] transition-colors">Registration</Link>
+            <Link href="/auth/registration" className="text-[11px] font-bold text-white uppercase hover:text-[#3498db] transition-colors">Registration</Link>
             <button className="flex items-center gap-2 text-[#3498db] hover:text-white transition-colors bg-[#1a2634] px-4 py-1.5 rounded-md border border-white/5">
               <Search className="w-4 h-4" />
               <span className="text-[11px] font-bold uppercase">Search</span>
