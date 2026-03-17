@@ -157,9 +157,11 @@ export default function MemberProfilePage({ params }: { params: Promise<{ id: st
                 <button className="h-10 px-6 bg-gray-100 border border-gray-200 rounded flex items-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-200 transition-all">
                   <UserPlus size={14} className="text-gray-400" /> Subscribe
                 </button>
-                <button className="h-10 px-6 bg-gray-100 border border-gray-200 rounded flex items-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-200 transition-all">
-                  <Mail size={14} className="text-gray-400" /> Start conversation
-                </button>
+                <Link href={`/forum/correspondence/create?to=${PROFILE_DATA.name}`}>
+                  <button className="h-10 px-6 bg-gray-100 border border-gray-200 rounded flex items-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-200 transition-all">
+                    <Mail size={14} className="text-gray-400" /> Start conversation
+                  </button>
+                </Link>
                 
                 {/* Find Dropdown */}
                 <div className="relative">

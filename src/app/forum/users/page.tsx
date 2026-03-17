@@ -182,24 +182,26 @@ export default function NotableMembersPage() {
               </Link>
 
               <div className="px-6 py-2 flex justify-between items-center text-[11px] font-medium border-t border-gray-50">
-                <span className="text-gray-400">Регистрация</span>
+                <span className="text-gray-400">Registration</span>
                 <span className="text-gray-600">{hoveredUser.registrationDate}</span>
               </div>
 
               <div className="p-4 grid grid-cols-4 gap-2 bg-white">
-                <StatBox icon={<MessageSquare size={12} />} label="Сообщения" val={hoveredUser.messages} />
-                <StatBox icon={<Heart size={12} />} label="Реакции" val={hoveredUser.reactions} />
-                <StatBox icon={<ArrowUp size={12} />} label="Общ. продажи" val={hoveredUser.totalSales} />
-                <StatBox icon={<ArrowDown size={12} />} label="Общ. покупки" val={hoveredUser.totalPurchases} />
+                <StatBox icon={<MessageSquare size={12} />} label="Messages" val={hoveredUser.messages} />
+                <StatBox icon={<Heart size={12} />} label="Reactions" val={hoveredUser.reactions} />
+                <StatBox icon={<ArrowUp size={12} />} label="Total sales" val={hoveredUser.totalSales} />
+                <StatBox icon={<ArrowDown size={12} />} label="Total purchases" val={hoveredUser.totalPurchases} />
               </div>
 
               <div className="p-4 bg-gray-50/50 border-t border-gray-100 flex gap-2">
                 <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all">
-                  <UserPlus size={14} className="text-gray-400" /> Подписаться
+                  <UserPlus size={14} className="text-gray-400" /> Follow
                 </button>
-                <button className="flex-1 h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all">
-                  <Mail size={14} className="text-gray-400" /> Начать переписку
-                </button>
+                <Link href={`/forum/correspondence/create?to=${hoveredUser.name}`} className="flex-1">
+                  <button className="w-full h-9 bg-white border border-gray-200 rounded flex items-center justify-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-50 transition-all">
+                    <Mail size={14} className="text-gray-400" /> Start conversation
+                  </button>
+                </Link>
               </div>
             </div>
           </motion.div>
