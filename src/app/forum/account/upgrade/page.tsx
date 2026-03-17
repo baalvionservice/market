@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * @fileOverview Membership upgrade page based on the provided reference screenshot.
+ * Expanded with Platinum, WWH-CLUB, and Ruby tiers.
  */
 
 const TIERS = [
@@ -29,7 +30,7 @@ const TIERS = [
     price: '$200.00',
     validity: 'Forever',
     nickname: 'Anonymous_1390963413',
-    banner: { text: 'Project participant', color: 'bg-[#3498db] text-white', icon: 'User' },
+    banner: { text: 'Project participant', color: 'bg-[#3498db] text-white' },
     benefits: [
       { text: 'Full access to the public part of the forum.' },
       { text: 'Possibility to choose a nickname.' },
@@ -46,7 +47,7 @@ const TIERS = [
     price: '$270.00',
     validity: 'Forever',
     nickname: 'Anonymous_1390963413',
-    banner: { text: 'Premium member', color: 'bg-gradient-to-r from-[#d35400] to-[#e67e22] text-white border border-[#ba4a00]', icon: 'CreditCard' },
+    banner: { text: 'Premium member', color: 'bg-gradient-to-r from-[#d35400] to-[#e67e22] text-white border border-[#ba4a00]' },
     benefits: [
       { text: 'Benefits of project participant status.' },
       { text: 'Opening of all hides.' },
@@ -62,7 +63,7 @@ const TIERS = [
     price: '$300.00',
     validity: 'Forever',
     nickname: 'Anonymous_1390963413',
-    banner: { text: 'Gold member(-30% for 24 hours)', color: 'bg-gradient-to-r from-[#f1c40f] to-[#f39c12] text-white border border-[#d4ac0d]', icon: 'CreditCard' },
+    banner: { text: 'Gold member(-30% for 24 hours)', color: 'bg-gradient-to-r from-[#f1c40f] to-[#f39c12] text-white border border-[#d4ac0d]' },
     benefits: [
       { text: 'Benefits of Premium member status.' },
       { text: 'Opening of all hides.' },
@@ -72,6 +73,66 @@ const TIERS = [
       { text: 'Special banner under the nickname "Gold Member".' },
       { text: 'Ability to add a signature with a banner on your topic (400x50/300kb).' },
       { text: 'Possibility to request a non-standard title under a nickname.' }
+    ],
+    hasBuyButton: true
+  },
+  {
+    name: 'Platinum Member',
+    price: '$750.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    nickColor: 'text-[#f1c40f]',
+    banner: { text: 'Platinum Member', color: 'bg-gradient-to-r from-[#5d69be] to-[#6c63ff] text-white border border-[#4854a1]' },
+    benefits: [
+      { text: 'Benefits of Gold member status.' },
+      { text: 'A unique nickname color that will make you stand out from other participants.', isHighlight: true },
+      { text: 'Access to the closed section.' },
+      { text: 'Elimination of 90% of advertising on the forum.' },
+      { text: 'Opening of all hides.' },
+      { text: 'Ability to edit your messages for one hour.' },
+      { text: 'Unlimited validity of the Platinum Member status.' },
+      { text: 'A special banner under the nickname "Platinum Member" that will attract attention.' },
+      { text: 'Create a signature with a banner on your topic (400x50/300kb).' },
+      { text: 'Request for a non-standard title under a nickname.' }
+    ],
+    hasBuyButton: true
+  },
+  {
+    name: 'WWH-CLUB',
+    price: '$1200.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    nickColor: 'text-[#2ecc71]',
+    banner: { text: 'WWH-CLUB', color: 'bg-gradient-to-r from-[#c0ca33] to-[#9eb310] text-black border border-[#afb42b]' },
+    benefits: [
+      { text: 'Benefits of Platinum Member status.' },
+      { text: 'A unique nickname color that stands out from the crowd.' },
+      { text: 'Access to the closed section of the forum.' },
+      { text: 'Training from WWH-CLUB.' },
+      { text: 'Ability to view all hides.' },
+      { text: 'Time to edit your messages is 1 hour.' },
+      { text: 'Unlimited validity of the "WWH-CLUB".' },
+      { text: 'A special banner under the nickname "WWH-CLUB".' },
+      { text: 'Possibility to place a banner on your topic in the signature (400x50/300kb).' },
+      { text: 'Possibility to request a non-standard title under a nickname.' }
+    ],
+    hasBuyButton: true
+  },
+  {
+    name: 'Ruby Member',
+    price: '$8000.00',
+    validity: 'Forever',
+    nickname: 'Anonymous_1390963413',
+    nickColor: 'text-[#FF3D57]',
+    banner: { text: 'Ruby Member', color: 'bg-gradient-to-r from-[#e91e63] to-[#9c27b0] text-white border border-[#c2185b]' },
+    benefits: [
+      { text: 'Benefits of Platinum Member status.' },
+      { text: 'A unique nickname color that will stand out from other participants.' },
+      { text: 'Access to the closed section of the forum.' },
+      { text: 'Removing 90% of advertising on the site.' },
+      { text: 'Ability to customize your profile design.' },
+      { text: 'Unlimited time to edit your trading topic and messages.' },
+      { text: 'The value of an account increases by $250 each time it is sold.', isImportant: true }
     ],
     hasBuyButton: true
   }
@@ -92,19 +153,19 @@ export default function MembershipUpgradePage() {
       </div>
 
       <div className="container mx-auto px-4 pt-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {TIERS.map((tier, idx) => (
             <motion.div
               key={tier.name}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
+              transition={{ delay: idx * 0.05 }}
               className="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col"
             >
               {/* Card Header */}
               <div className="flex justify-between items-center p-5 bg-gray-50/50 border-b border-gray-100 rounded-t-lg">
-                <h3 className="text-lg font-black text-[#1a2634] tracking-tight">{tier.name}</h3>
-                <span className="text-lg font-black text-[#1a2634]">{tier.price}</span>
+                <h3 className="text-base font-black text-[#1a2634] tracking-tight truncate mr-2" title={tier.name}>{tier.name}</h3>
+                <span className="text-base font-black text-[#1a2634] whitespace-nowrap">{tier.price}</span>
               </div>
 
               {/* Card Body */}
@@ -128,14 +189,27 @@ export default function MembershipUpgradePage() {
                     </div>
                   </div>
                   <div className="flex items-center justify-center pl-2">
-                    <span className="text-[13px] font-bold text-[#1a2634] truncate">{tier.nickname}</span>
+                    <span className={cn(
+                      "text-[13px] font-bold truncate",
+                      tier.nickColor || "text-[#1a2634]"
+                    )}>
+                      {tier.nickname}
+                    </span>
                   </div>
                 </div>
 
                 {/* Benefits List */}
                 <ul className="space-y-3 pt-2">
-                  {tier.benefits.map((benefit, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-3 text-[11px] font-medium leading-relaxed text-gray-400">
+                  {tier.benefits.map((benefit: any, bIdx) => (
+                    <li 
+                      key={bIdx} 
+                      className={cn(
+                        "flex items-start gap-3 text-[11px] font-medium leading-relaxed",
+                        benefit.isHighlight ? "text-[#f1c40f] font-bold" : 
+                        benefit.isImportant ? "text-[#FF3D57] font-bold" : 
+                        "text-gray-400"
+                      )}
+                    >
                       <span className="mt-1 shrink-0">–</span>
                       <span>{benefit.text}</span>
                     </li>
@@ -151,7 +225,7 @@ export default function MembershipUpgradePage() {
                     <span className="text-xs font-black uppercase tracking-widest">Buy</span>
                   </button>
                 ) : (
-                  <div className="h-12" /> // Spacer for Anonymous card
+                  <div className="h-12" />
                 )}
               </div>
             </motion.div>
