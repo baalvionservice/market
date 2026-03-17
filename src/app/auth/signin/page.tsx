@@ -1,118 +1,149 @@
+
 "use client"
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Terminal, Lock, Mail, ArrowRight, ShieldAlert, ChevronLeft } from 'lucide-react';
-import { AppButton } from '@/components/ui/AppButton';
-import { ListingCard } from '@/components/ui/ListingCard';
-import { useToast } from '@/hooks/use-toast';
+import React, { useState } from 'react'
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import { Eye, EyeOff, ShieldAlert, ChevronLeft, Lock } from 'lucide-react'
+import { useToast } from '@/hooks/use-toast'
 
-export default function SignInPage() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
-  const { toast } = useToast();
+/**
+ * @fileOverview BIG BRO styled dual-login page.
+ */
 
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
+export default function BigBroSignIn() {
+  const [showSecret, setShowSecret] = useState(false)
+  const [showHash, setShowHash] = useState(false)
+  const { toast } = useToast()
+  const router = useRouter()
 
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    if (email === 'superadmin@marketunderworld.com' && password === 'Admin@123') {
-      router.push('/admin');
-    } else if (email === 'teacher1@marketunderworld.com' && password === 'Teacher@123') {
-      router.push('/teacher-dashboard');
-    } else if (email === 'seller1@marketunderworld.com' && password === 'Seller@123') {
-      router.push('/seller-dashboard');
-    } else if (email === 'student1@marketunderworld.com' && password === 'Student@123') {
-      router.push('/student-dashboard');
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Access Denied",
-        description: "Invalid identity signature or security key.",
-      });
-      setIsLoading(false);
-    }
-  };
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+    toast({ title: "Authenticating", description: "Verifying signature with central node..." })
+    // Simulate successful login
+    setTimeout(() => router.push('/forum'), 1000)
+  }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-6 relative overflow-hidden scanline">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-green/5 via-transparent to-transparent pointer-events-none" />
-      
-      <div className="max-w-md w-full relative z-10 space-y-12">
-        <div className="text-center space-y-6">
-          <Link href="/" className="inline-flex items-center gap-2 text-text-muted hover:text-white transition-colors text-[10px] font-bold uppercase tracking-widest mb-8">
-            <ChevronLeft className="w-4 h-4" /> Return to Surface
-          </Link>
-          <div className="flex justify-center">
-            <div className="w-20 h-20 rounded-2xl bg-brand-green/10 border border-brand-green/20 flex items-center justify-center text-brand-green">
-              <Lock className="w-10 h-10" />
-            </div>
+    <div className="min-h-screen bg-[#1a2634] flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+
+      <div className="max-w-4xl w-full space-y-12 relative z-10">
+        {/* Header */}
+        <div className="flex flex-col items-center space-y-2">
+          <div className="w-20 h-20 text-[#3498db]">
+            <svg viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" opacity="0.1" />
+              <path d="M32 10c-12.1 0-22 9.9-22 22s9.9 22 22 22 22-9.9 22-22-9.9-22-22-22z" fill="none" stroke="currentColor" strokeWidth="2" />
+              <circle cx="22" cy="28" r="4" fill="currentColor" />
+              <path d="M38 24l8 8m-8 0l8-8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <path d="M20 42s4 4 12 4 12-4 12-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <rect x="36" y="20" width="12" height="4" fill="currentColor" transform="rotate(45 42 22)" opacity="0.8" />
+              <rect x="36" y="20" width="12" height="4" fill="currentColor" transform="rotate(-45 42 22)" opacity="0.8" />
+            </svg>
           </div>
-          <div className="space-y-2">
-            <h1 className="text-4xl font-bold tracking-tighter uppercase italic leading-none text-white">Identity <span className="text-brand-green">Challenge.</span></h1>
-            <p className="text-text-muted font-mono text-xs uppercase tracking-widest">Verify credentials to enter node.</p>
+          <h1 className="text-5xl font-black tracking-tighter text-white uppercase italic">Big Bro</h1>
+        </div>
+
+        <div className="bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+          {/* Left Column: Standard Login */}
+          <div className="flex-1 p-10 space-y-8 border-r border-gray-100">
+            <h2 className="text-xl font-black text-black uppercase tracking-tight">Login for forum users</h2>
+            
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Username</label>
+                <input type="text" placeholder="testinf" className="w-full h-12 bg-gray-50 border border-gray-100 rounded-xl px-4 text-black font-bold focus:border-[#3498db] outline-none transition-all" />
+              </div>
+
+              <div className="space-y-1 relative">
+                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Secret word</label>
+                <div className="relative">
+                  <input 
+                    type={showSecret ? "text" : "password"} 
+                    placeholder="••••••••••••••••••••••••" 
+                    className="w-full h-12 bg-gray-50 border border-gray-100 rounded-xl px-4 pr-12 text-black font-bold focus:border-[#3498db] outline-none transition-all" 
+                  />
+                  <button type="button" onClick={() => setShowSecret(!showSecret)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black">
+                    {showSecret ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Password</label>
+                <input type="password" placeholder="Password" className="w-full h-12 bg-gray-50 border border-gray-100 rounded-xl px-4 text-black font-bold focus:border-[#3498db] outline-none transition-all" />
+              </div>
+
+              <div className="space-y-2 pt-2">
+                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Examination:</div>
+                <div className="font-mono text-lg font-bold text-black italic">Just Vasya</div>
+                <input type="text" placeholder="Entering captcha" className="w-full h-10 bg-gray-50 border border-gray-100 rounded-lg px-4 text-sm font-bold text-black focus:border-[#3498db] outline-none transition-all" />
+              </div>
+
+              <div className="flex items-center gap-2 py-2">
+                <input type="checkbox" id="remember" className="w-4 h-4 rounded border-gray-300 text-[#1a2634] focus:ring-[#1a2634]" />
+                <label htmlFor="remember" className="text-xs font-bold text-black">Remember me</label>
+              </div>
+
+              <div className="flex gap-2 pt-4">
+                <button type="submit" className="flex-1 h-12 bg-[#1a2634] text-white font-black uppercase tracking-widest rounded-lg hover:bg-[#2c3e50] transition-all text-xs">
+                  Login
+                </button>
+                <button type="button" className="flex-1 h-12 bg-gray-100 text-gray-500 font-bold uppercase tracking-tight rounded-lg hover:bg-gray-200 transition-all text-[10px] leading-tight px-2">
+                  Forgot your password?
+                </button>
+              </div>
+            </form>
+          </div>
+
+          {/* Right Column: Anonymous Login */}
+          <div className="flex-1 p-10 space-y-8 bg-white">
+            <div className="space-y-2">
+              <h2 className="text-xl font-black text-black uppercase tracking-tight">Anonymous login</h2>
+              <p className="text-xs text-gray-400 font-medium leading-relaxed">
+                Use your hash phrase to quickly log into your account.
+              </p>
+            </div>
+
+            <div className="space-y-6 pt-16">
+              <div className="space-y-2">
+                <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Examination:</div>
+                <div className="font-mono text-lg font-bold text-black italic">Just Vasya</div>
+                <input type="text" placeholder="Entering captcha" className="w-[140px] h-10 bg-gray-50 border border-gray-100 rounded-lg px-4 text-sm font-bold text-black focus:border-[#3498db] outline-none transition-all" />
+              </div>
+
+              <div className="space-y-1 relative">
+                <div className="relative">
+                  <input 
+                    type={showHash ? "text" : "password"} 
+                    placeholder="HASH" 
+                    className="w-full h-12 bg-gray-50 border border-gray-100 rounded-xl px-4 pr-12 text-black font-bold focus:border-[#3498db] outline-none transition-all" 
+                  />
+                  <button type="button" onClick={() => setShowHash(!showHash)} className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black">
+                    {showHash ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </div>
+
+              <button onClick={handleLogin} className="w-full h-12 bg-[#1a2634] text-white font-black uppercase tracking-widest rounded-lg hover:bg-[#2c3e50] transition-all text-xs">
+                Login with HASH
+              </button>
+            </div>
           </div>
         </div>
 
-        <ListingCard className="bg-brand-surface border-brand-border p-10 space-y-8">
-          <form onSubmit={handleSignIn} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest ml-1">Assigned Email</label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-ghost" />
-                <input 
-                  type="email" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="identity@node.io"
-                  className="w-full bg-brand-void border border-brand-border h-12 rounded px-12 text-sm font-mono text-white outline-none focus:border-brand-green transition-all"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="flex justify-between items-end">
-                <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest ml-1">Security Key</label>
-                <button type="button" className="text-[9px] font-bold text-text-ghost hover:text-brand-green uppercase">Recover Key</button>
-              </div>
-              <div className="relative">
-                <Terminal className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-ghost" />
-                <input 
-                  type="password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full bg-brand-void border border-brand-border h-12 rounded px-12 text-sm font-mono text-white outline-none focus:border-brand-green transition-all"
-                  required
-                />
-              </div>
-            </div>
-
-            <AppButton type="submit" className="w-full h-14 font-mono text-sm uppercase tracking-[0.2em]" isLoading={isLoading}>
-              Verify Identity <ArrowRight className="ml-2 w-4 h-4" />
-            </AppButton>
-          </form>
-
-          <div className="pt-6 border-t border-brand-border text-center">
-            <Link href="/demo-access" className="flex items-center justify-center gap-2 text-[10px] font-bold text-semantic-warning uppercase tracking-widest hover:underline">
-              <ShieldAlert className="w-3.5 h-3.5" />
-              Access Demo Credentials
-            </Link>
-          </div>
-        </ListingCard>
-
-        <p className="text-center text-[10px] text-text-ghost font-bold uppercase tracking-[0.3em]">
-          All connections are monitored and logged by the central protocol.
-        </p>
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-[11px] font-bold text-gray-500 uppercase tracking-tight">
+            Don't have an account yet? <Link href="/auth/registration" className="text-white hover:underline underline-offset-4">Sign up</Link>
+          </p>
+          <p className="text-[9px] font-black text-gray-700 uppercase tracking-[0.4em]">
+            Secure Identity Protocol v2.4
+          </p>
+        </div>
       </div>
     </div>
-  );
+  )
 }

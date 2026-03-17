@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from 'react'
@@ -164,7 +165,7 @@ export default function BigBroRegistration() {
               </div>
 
               <button 
-                onClick={() => router.push('/forum')}
+                onClick={() => router.push('/auth/signin')}
                 className="w-full h-16 bg-[#3498db] text-white font-black uppercase tracking-widest rounded-xl hover:bg-[#2980b9] transition-all flex items-center justify-center gap-3"
               >
                 Enter Underworld <ArrowRight className="w-5 h-5" />
