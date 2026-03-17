@@ -5,6 +5,7 @@ export interface Region {
   id: string;
   name: string;
   icon: string;
+  description: string;
   teachers: number;
   sessions: number;
   color: string;
@@ -183,4 +184,46 @@ export interface MarketplaceOrder {
   date: string;
   amount: string;
   status: 'Preparing' | 'Shipped' | 'Out for Delivery' | 'Delivered' | 'Cancelled';
+}
+
+export interface ForumThread {
+  id: string;
+  title: string;
+  preview: string;
+  author: {
+    name: string;
+    avatar: string;
+    role: string;
+    region: string;
+    country: string;
+  };
+  category: string;
+  regionId: string;
+  views: number;
+  replies: number;
+  likes: number;
+  timestamp: string;
+  isPinned?: boolean;
+  isHot?: boolean;
+  isVip?: boolean;
+  isSolved?: boolean;
+  tags: string[];
+}
+
+export interface ForumReply {
+  id: string;
+  threadId: string;
+  content: string;
+  author: {
+    name: string;
+    avatar: string;
+    role: string;
+    region: string;
+    country: string;
+    postsCount: number;
+    memberSince: string;
+  };
+  likes: number;
+  timestamp: string;
+  isBestAnswer?: boolean;
 }
