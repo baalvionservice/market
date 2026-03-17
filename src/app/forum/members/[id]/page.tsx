@@ -21,7 +21,8 @@ import {
   Gavel,
   History,
   FileText,
-  Info
+  Info,
+  X
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import Link from 'next/link'
@@ -80,6 +81,7 @@ const PROFILE_POSTS = [
 export default function MemberProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
   const [activeTab, setActiveTab] = useState('Profile posts');
+  const [isFindOpen, setIsFindOpen] = useState(false);
 
   const tabs = [
     'Profile posts', 'Last activity', 'Postings', 'Information', 'Open arbitrations', 'All arbitrations'
@@ -158,9 +160,57 @@ export default function MemberProfilePage({ params }: { params: Promise<{ id: st
                 <button className="h-10 px-6 bg-gray-100 border border-gray-200 rounded flex items-center gap-2 text-xs font-bold text-gray-600 hover:bg-gray-200 transition-all">
                   <Mail size={14} className="text-gray-400" /> Start conversation
                 </button>
-                <button className="h-10 px-4 bg-gray-100 border border-gray-200 rounded flex items-center text-xs font-bold text-gray-600 hover:bg-gray-200 transition-all">
-                  Find <ChevronDown size={14} className="ml-2" />
-                </button>
+                
+                {/* Find Dropdown */}
+                <div className="relative">
+                  <button 
+                    onClick={() => setIsFindOpen(!isFindOpen)}
+                    className={cn(
+                      "h-10 px-4 border border-gray-200 rounded flex items-center text-xs font-bold text-gray-600 transition-all",
+                      isFindOpen ? "bg-white" : "bg-gray-100 hover:bg-gray-200"
+                    )}
+                  >
+                    Find <ChevronDown size={14} className={cn("ml-2 transition-transform", isFindOpen && "rotate-180")} />
+                  </button>
+
+                  <AnimatePresence>
+                    {isFindOpen && (
+                      <>
+                        <div className="fixed inset-0 z-[100]" onClick={() => setIsFindOpen(false)} />
+                        <motion.div
+                          initial={{ opacity: 0, y: 5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 5 }}
+                          className="absolute top-full mt-2 left-0 w-64 bg-[#fefefe] border border-gray-300 shadow-[0_5px_15px_rgba(0,0,0,0.1)] z-[110] rounded-sm overflow-hidden"
+                        >
+                          {/* Dark Caret/Arrow */}
+                          <div className="absolute -top-[6px] left-4 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#333]" />
+                          
+                          <div className="relative border-t-[3px] border-t-[#333]">
+                            <button 
+                              onClick={() => setIsFindOpen(false)}
+                              className="w-full text-left px-4 py-2.5 text-[13px] font-medium text-gray-700 hover:bg-[#edf2f7] hover:text-[#1a2634] transition-colors border-b border-gray-100"
+                            >
+                              Search for publications
+                            </button>
+                            <button 
+                              onClick={() => setIsFindOpen(false)}
+                              className="w-full text-left px-4 py-2.5 text-[13px] font-medium text-gray-700 hover:bg-[#edf2f7] hover:text-[#1a2634] transition-colors border-b border-gray-100"
+                            >
+                              Find all posts by {PROFILE_DATA.name}
+                            </button>
+                            <button 
+                              onClick={() => setIsFindOpen(false)}
+                              className="w-full text-left px-4 py-2.5 text-[13px] font-medium text-gray-700 hover:bg-[#edf2f7] hover:text-[#1a2634] transition-colors"
+                            >
+                              Find all threads about {PROFILE_DATA.name}
+                            </button>
+                          </div>
+                        </motion.div>
+                      </>
+                    )}
+                  </AnimatePresence>
+                </div>
               </div>
             </div>
 
