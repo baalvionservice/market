@@ -6,6 +6,57 @@ export const FORUM_CATEGORIES = [
   "Platform News", "General Chat", "Success Stories", "Help & Support"
 ];
 
+export const INTERESTING_TOPICS = [
+  {
+    id: 1,
+    image: "https://picsum.photos/seed/topic1/100/100",
+    badges: [
+      { text: "INTERESTING", color: "bg-[#ffd700] text-black" },
+      { text: "EDUCATION", color: "bg-[#e67e22] text-white" }
+    ],
+    title: "Carding from WWH-CLUB",
+    meta: "New group 04/13/26 | v3"
+  },
+  {
+    id: 2,
+    image: "https://picsum.photos/seed/topic2/100/100",
+    badges: [
+      { text: "Verified", color: "bg-[#27ae60] text-white", icon: "CheckCircle2" }
+    ],
+    title: "Sombrero Checker — Your cards will live forever!",
+    meta: "(New bot https://t.me/SombreroV2_bot)"
+  },
+  {
+    id: 3,
+    image: "https://picsum.photos/seed/topic3/100/100",
+    badges: [
+      { text: "Verified", color: "bg-[#27ae60] text-white", icon: "CheckCircle2" },
+      { text: "Ruby", color: "bg-[#e91e63] text-white", icon: "Award" }
+    ],
+    title: "⚡⚡⚡ BAN Instagram, WhatsApp, FB, YouTube, Twitter & TikTok ⚡⚡⚡",
+    meta: "- 🔥 Block Instagram, 🔥 Twitter and TikTok, WhatsApp, FB, 🔥 YouTube messengers",
+    isHighlighted: true
+  },
+  {
+    id: 4,
+    image: "https://picsum.photos/seed/topic4/100/100",
+    badges: [],
+    title: "CLOUD&CASHOUT - WE WORK IN THE USA FROM THE USA.",
+    meta: ""
+  },
+  {
+    id: 5,
+    image: "https://picsum.photos/seed/topic5/100/100",
+    badges: [
+      { text: "Paid section", color: "bg-[#9b59b6] text-white" },
+      { text: "VIP", color: "bg-[#1abc9c] text-white", icon: "Crown" },
+      { text: "Ruby", color: "bg-[#e91e63] text-white", icon: "Award" }
+    ],
+    title: "Remus - 24/7 support, a stealer with unique functionality, 90% typing accuracy, even a child can figure it out",
+    meta: ""
+  }
+];
+
 export const FORUM_THREADS: ForumThread[] = [
   {
     id: "thread-1",

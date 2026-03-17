@@ -2,7 +2,7 @@
 "use client"
 
 import { use, useState, useEffect } from "react"
-import { FORUM_THREADS } from "@/lib/mock-forum-data"
+import { FORUM_THREADS, INTERESTING_TOPICS } from "@/lib/mock-forum-data"
 import { REGIONS } from "@/data/mockData"
 import { NexusCard, NexusBadge } from "@/components/ui/nexus-card"
 import { NexusButton } from "@/components/ui/nexus-button"
@@ -17,11 +17,15 @@ import {
   Filter,
   ArrowLeft,
   Users,
-  Hash
+  Hash,
+  CheckCircle2,
+  Award,
+  Crown
 } from "lucide-react"
 import { motion } from "framer-motion"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { cn } from "@/lib/utils"
 
 export default function RegionForumPage({ params }: { params: Promise<{ region: string }> }) {
   const resolvedParams = use(params);
@@ -73,6 +77,56 @@ export default function RegionForumPage({ params }: { params: Promise<{ region: 
       <main className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row gap-16">
           <div className="flex-1 space-y-12">
+            {/* Interesting Topics Section */}
+            <section>
+              <div className="bg-[#111b26] border border-white/10 rounded-t-lg">
+                <div className="px-6 py-3 bg-[#1a2634] border-b border-white/5 rounded-t-lg">
+                  <h2 className="text-lg font-bold text-gray-300">Interesting topics</h2>
+                </div>
+                <div className="divide-y divide-white/5">
+                  {INTERESTING_TOPICS.map((topic) => (
+                    <div 
+                      key={topic.id} 
+                      className={cn(
+                        "flex items-center gap-4 p-4 hover:bg-white/[0.02] transition-colors",
+                        topic.isHighlighted && "bg-pink-500/[0.03]"
+                      )}
+                    >
+                      <div className="w-12 h-12 rounded-lg overflow-hidden border border-white/10 shrink-0">
+                        <img src={topic.image} alt="" className="w-full h-full object-cover" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          {topic.badges.map((badge, idx) => (
+                            <span 
+                              key={idx} 
+                              className={cn(
+                                "text-[9px] font-black px-1.5 py-0.5 rounded-sm uppercase flex items-center gap-1",
+                                badge.color
+                              )}
+                            >
+                              {badge.icon === 'CheckCircle2' && <CheckCircle2 size={10} />}
+                              {badge.icon === 'Award' && <Award size={10} />}
+                              {badge.icon === 'Crown' && <Crown size={10} />}
+                              {badge.text}
+                            </span>
+                          ))}
+                          <h3 className="text-sm font-bold text-gray-200 hover:text-blue-400 cursor-pointer transition-colors truncate">
+                            {topic.title}
+                          </h3>
+                        </div>
+                        {topic.meta && (
+                          <p className="text-xs text-gray-500 font-medium truncate">
+                            {topic.meta}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex gap-2 p-1 bg-white/5 rounded-xl border border-white/5">
                 {['All Discussions', 'Education', 'Trade', 'VIP'].map((tab) => (

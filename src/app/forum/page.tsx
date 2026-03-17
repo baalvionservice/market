@@ -3,66 +3,16 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, MessageSquare, ChevronRight, Hash, ShieldCheck, Lock, Activity, Zap, Star, CheckCircle2, Flame, Award } from "lucide-react";
+import { Users, MessageSquare, ChevronRight, Hash, ShieldCheck, Lock, Activity, Zap, Star, CheckCircle2, Flame, Award, Crown } from "lucide-react";
 import Link from "next/link";
 import { REGIONS } from "@/data/mockData";
+import { INTERESTING_TOPICS } from "@/lib/mock-forum-data";
 import { cn } from "@/lib/utils";
 import { NexusBadge } from "@/components/ui/nexus-card";
 
 /**
  * @fileOverview Forum Hub Landing with Entrance Animation and "Interesting Topics" section.
  */
-
-const INTERESTING_TOPICS = [
-  {
-    id: 1,
-    image: "https://picsum.photos/seed/topic1/100/100",
-    badges: [
-      { text: "INTERESTING", color: "bg-[#ffd700] text-black" },
-      { text: "EDUCATION", color: "bg-[#e67e22] text-white" }
-    ],
-    title: "Carding from WWH-CLUB",
-    meta: "New group 04/13/26 | v3"
-  },
-  {
-    id: 2,
-    image: "https://picsum.photos/seed/topic2/100/100",
-    badges: [
-      { text: "Verified", color: "bg-[#27ae60] text-white", icon: <CheckCircle2 size={10} /> }
-    ],
-    title: "Sombrero Checker — Your cards will live forever!",
-    meta: "(New bot https://t.me/SombreroV2_bot)"
-  },
-  {
-    id: 3,
-    image: "https://picsum.photos/seed/topic3/100/100",
-    badges: [
-      { text: "Verified", color: "bg-[#27ae60] text-white", icon: <CheckCircle2 size={10} /> },
-      { text: "Ruby", color: "bg-[#e91e63] text-white", icon: <Award size={10} /> }
-    ],
-    title: "⚡⚡⚡ BAN Instagram, WhatsApp, FB, YouTube, Twitter & TikTok ⚡⚡⚡",
-    meta: "- 🔥 Block Instagram, 🔥 Twitter and TikTok, WhatsApp, FB, 🔥 YouTube messengers",
-    isHighlighted: true
-  },
-  {
-    id: 4,
-    image: "https://picsum.photos/seed/topic4/100/100",
-    badges: [],
-    title: "CLOUD&CASHOUT - WE WORK IN THE USA FROM THE USA.",
-    meta: ""
-  },
-  {
-    id: 5,
-    image: "https://picsum.photos/seed/topic5/100/100",
-    badges: [
-      { text: "Paid section", color: "bg-[#9b59b6] text-white" },
-      { text: "VIP", color: "bg-[#1abc9c] text-white", icon: <Crown size={10} /> },
-      { text: "Ruby", color: "bg-[#e91e63] text-white", icon: <Award size={10} /> }
-    ],
-    title: "Remus - 24/7 support, a stealer with unique functionality, 90% typing accuracy, even a child can figure it out",
-    meta: ""
-  }
-];
 
 export default function ForumHubPage() {
   const [isVerifying, setIsVerifying] = useState(true);
@@ -193,7 +143,9 @@ export default function ForumHubPage() {
                                 badge.color
                               )}
                             >
-                              {badge.icon}
+                              {badge.icon === 'CheckCircle2' && <CheckCircle2 size={10} />}
+                              {badge.icon === 'Award' && <Award size={10} />}
+                              {badge.icon === 'Crown' && <Crown size={10} />}
                               {badge.text}
                             </span>
                           ))}
@@ -255,23 +207,4 @@ export default function ForumHubPage() {
       </AnimatePresence>
     </div>
   );
-}
-
-function Crown(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14" />
-    </svg>
-  )
 }
