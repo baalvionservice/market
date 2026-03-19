@@ -22,8 +22,8 @@ export const NexusButton = React.forwardRef<HTMLButtonElement, NexusButtonProps>
     };
 
     const sizes = {
-      sm: "h-9 px-4 text-[13px]",
-      md: "h-11 px-6 text-[14px]",
+      sm: "h-10 px-4 text-[13px]",
+      md: "h-12 px-6 text-[14px]",
       lg: "h-[56px] px-8 text-[15px]",
       xl: "h-[64px] px-10 text-[16px]",
     };
@@ -33,7 +33,7 @@ export const NexusButton = React.forwardRef<HTMLButtonElement, NexusButtonProps>
         ref={ref}
         whileTap={{ scale: 0.98 }}
         className={cn(
-          "inline-flex items-center justify-center transition-all focus:outline-none disabled:opacity-50 font-bold rounded-[8px] min-w-[44px] min-h-[44px]",
+          "inline-flex items-center justify-center transition-all focus:outline-none disabled:opacity-50 font-bold rounded-[8px] min-w-[44px] min-h-[44px] touch-manipulation",
           variants[variant],
           sizes[size],
           className

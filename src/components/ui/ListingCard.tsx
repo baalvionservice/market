@@ -33,9 +33,9 @@ export const ListingCard = ({ children, className, index = 0, variant = 'base' }
       viewport={{ once: true, margin: "-50px" }}
       custom={index}
       className={cn(
-        "mu-card p-6 rounded-[8px] flex flex-col",
-        // CLS Protection: Set explicit min-height or aspect ratio
-        "min-h-[180px] aspect-auto", 
+        "mu-card p-5 sm:p-6 lg:p-8 rounded-[8px] flex flex-col",
+        // CLS & Responsive Protection
+        "min-h-[160px] sm:min-h-[180px] aspect-auto w-full", 
         variant === 'stats' && "border-l-[3px] border-l-[#39FF14] rounded-tl-none",
         className
       )}
@@ -57,7 +57,7 @@ export const Badge = ({ children, variant = 'default', className }: { children: 
 
   return (
     <span className={cn(
-      "px-2 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-widest inline-flex items-center justify-center",
+      "px-2 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-widest inline-flex items-center justify-center min-h-[20px]",
       variants[variant] || variants.default,
       className
     )}>

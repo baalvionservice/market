@@ -51,60 +51,60 @@ export default function HomePage() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center justify-center pt-20 px-6 bg-black relative overflow-hidden scanline">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          <div className="lg:col-span-7 space-y-10">
+      <section className="min-h-screen flex items-center justify-center pt-24 lg:pt-20 px-4 sm:px-6 bg-black relative overflow-hidden scanline">
+        <div className="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7 space-y-8 lg:space-y-10 text-center lg:text-left">
             <div className="space-y-6">
               <AnimatePresence mode="wait">
                 {identity && !isGlobalView ? (
                   <motion.div 
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    className="flex items-center gap-2 text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]"
+                    className="flex items-center justify-center lg:justify-start gap-2 text-[10px] sm:text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]"
                   >
                     <MapPin className="w-4 h-4" /> LOCAL NODE DETECTED: {identity.region.toUpperCase()}
                   </motion.div>
                 ) : (
-                  <span className="text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]">GLOBAL TRADE NETWORK ACTIVE</span>
+                  <span className="text-[10px] sm:text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]">GLOBAL TRADE NETWORK ACTIVE</span>
                 )}
               </AnimatePresence>
               
-              <h1 className="text-[48px] md:text-[72px] font-bold leading-[0.95] tracking-tight text-white">
+              <h1 className="text-[36px] sm:text-[48px] md:text-[64px] lg:text-[72px] font-bold leading-[1.1] lg:leading-[0.95] tracking-tight text-white">
                 {identity && !isGlobalView ? (
-                  <>The Underground <br /> Marketplace for <br /> <span className="text-brand-green">{identity.country}.</span></>
+                  <>The Underground <br className="hidden sm:block" /> Marketplace for <br /> <span className="text-brand-green">{identity.country}.</span></>
                 ) : (
-                  <>The Underground<br />Marketplace Where<br />The World <span className="text-brand-green">Trades.</span></>
+                  <>The Underground<br className="hidden sm:block" />Marketplace Where<br className="hidden sm:block" />The World <span className="text-brand-green">Trades.</span></>
                 )}
               </h1>
               
-              <p className="text-[#C8CDD8] text-lg md:text-xl max-w-lg leading-relaxed">
+              <p className="text-[#C8CDD8] text-base sm:text-lg lg:text-xl max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Connect with {identity && !isGlobalView ? identity.region : "global"} experts. 
                 One platform. {identity && !isGlobalView ? "Localized" : "International"} trade protocols.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <Link href="/marketplace" className="w-full sm:w-auto">
-                <AppButton size="xl" className="w-full">
+                <AppButton size="lg" className="w-full sm:px-12">
                   Start Trading <ArrowRight className="ml-2 w-5 h-5" />
                 </AppButton>
               </Link>
               <AppButton 
                 variant="secondary" 
-                size="xl" 
-                className="w-full sm:w-auto"
+                size="lg" 
+                className="w-full sm:w-auto sm:px-12"
                 onClick={() => setGlobalView(!isGlobalView)}
               >
                 {isGlobalView ? "Focus Local Node" : "Enter Global View"}
               </AppButton>
             </div>
 
-            <div className="flex items-center gap-6">
-              <div className="text-[13px] text-[#6B7280] font-medium flex items-center gap-2">
+            <div className="flex items-center justify-center lg:justify-start gap-6 pt-4">
+              <div className="text-[12px] sm:text-[13px] text-[#6B7280] font-medium flex items-center gap-2">
                 <Users className="w-4 h-4" /> 3,430 agents online
               </div>
               {identity && (
-                <div className="text-[13px] text-brand-green font-bold uppercase tracking-widest flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-2 text-[12px] text-brand-green font-bold uppercase tracking-widest">
                   <ShieldCheck className="w-4 h-4" /> Verified Path: {identity.ip}
                 </div>
               )}
@@ -118,20 +118,20 @@ export default function HomePage() {
       </section>
 
       {/* Regions Grid */}
-      <section className="py-32 container mx-auto px-6">
-        <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <span className="text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]">INTELLIGENCE NODES</span>
-            <h2 className="text-4xl font-bold text-white mt-4">
+      <section className="py-20 lg:py-32 container mx-auto px-4 sm:px-6">
+        <div className="mb-12 lg:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="text-center md:text-left">
+            <span className="text-[10px] sm:text-[12px] font-bold text-brand-green uppercase tracking-[0.2em]">INTELLIGENCE NODES</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-4">
               {identity && !isGlobalView ? "Your Primary Node." : "Global Regions."}
             </h2>
           </div>
           {identity && !isGlobalView && (
-            <Badge variant="success" className="h-fit">CONNECTED TO {identity.regionId.toUpperCase()}</Badge>
+            <Badge variant="success" className="h-fit mx-auto md:mx-0">CONNECTED TO {identity.regionId.toUpperCase()}</Badge>
           )}
         </div>
         
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {displayRegions.map((reg, idx) => (
             <Link key={reg.id} href={`/education?region=${reg.id}`}>
               <ListingCard 
@@ -147,13 +147,13 @@ export default function HomePage() {
                     <span className="text-[8px] font-bold text-brand-green uppercase tracking-widest">Recommended</span>
                   </div>
                 )}
-                <div className="text-4xl mb-6">{reg.icon}</div>
-                <h3 className="text-xl font-bold text-white mb-2">{reg.name}</h3>
+                <div className="text-3xl sm:text-4xl mb-4 sm:mb-6">{reg.icon}</div>
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-2">{reg.name}</h3>
                 <div className="flex justify-between items-center pt-4 border-t border-[#252A33] mt-4">
-                  <div className="text-[10px] font-bold text-[#6B7280] uppercase">{reg.teachers} Teachers</div>
+                  <div className="text-[9px] sm:text-[10px] font-bold text-[#6B7280] uppercase">{reg.teachers} Teachers</div>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse" />
-                    <span className="text-[10px] font-bold text-brand-green uppercase">{reg.sessions} Live</span>
+                    <span className="text-[9px] sm:text-[10px] font-bold text-brand-green uppercase">{reg.sessions} Live</span>
                   </div>
                 </div>
               </ListingCard>
@@ -163,18 +163,18 @@ export default function HomePage() {
       </section>
 
       {/* Region-Aware Live Sessions */}
-      <section className="py-32 bg-brand-surface/30">
-        <div className="container mx-auto px-6">
-          <div className="mb-16">
-            <span className="text-[12px] font-bold text-semantic-error uppercase tracking-[0.2em]">OPERATIONAL STREAMS</span>
-            <h2 className="text-4xl font-bold text-white mt-4">Live Session Intelligence.</h2>
+      <section className="py-20 lg:py-32 bg-brand-surface/30">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="mb-12 lg:mb-16 text-center md:text-left">
+            <span className="text-[10px] sm:text-[12px] font-bold text-semantic-error uppercase tracking-[0.2em]">OPERATIONAL STREAMS</span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mt-4">Live Session Intelligence.</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {activeSessions.map((session, idx) => (
               <ListingCard key={session.id} index={idx} className="p-0 overflow-hidden group border-brand-border hover:border-brand-green">
                 <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60 z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 z-10" />
                   <div className="text-brand-green opacity-20 group-hover:scale-110 transition-transform duration-1000">
                     <TerminalIcon size={120} />
                   </div>
@@ -185,19 +185,19 @@ export default function HomePage() {
                     )}
                   </div>
                   <div className="absolute bottom-4 left-4 z-20">
-                    <div className="text-xs font-bold text-white mb-1">{session.viewers} watching</div>
-                    <div className="text-[10px] font-bold text-brand-green uppercase tracking-widest">{session.region} • {session.country}</div>
+                    <div className="text-[11px] sm:text-xs font-bold text-white mb-1">{session.viewers} watching</div>
+                    <div className="text-[9px] sm:text-[10px] font-bold text-brand-green uppercase tracking-widest">{session.region} • {session.country}</div>
                   </div>
                 </div>
-                <div className="p-8 space-y-4">
-                  <h4 className="text-xl font-bold text-white line-clamp-1 group-hover:text-brand-green transition-colors">{session.title}</h4>
+                <div className="p-6 sm:p-8 space-y-4">
+                  <h4 className="text-lg sm:text-xl font-bold text-white line-clamp-1 group-hover:text-brand-green transition-colors">{session.title}</h4>
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded bg-brand-void border border-brand-border flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded bg-brand-void border border-brand-border flex items-center justify-center font-bold text-[10px] sm:text-xs">
                       {session.teacherName.charAt(0)}
                     </div>
-                    <span className="text-sm font-medium text-text-secondary">{session.teacherName}</span>
+                    <span className="text-[13px] sm:text-sm font-medium text-text-secondary">{session.teacherName}</span>
                   </div>
-                  <AppButton className="w-full h-10 text-[10px] uppercase font-mono tracking-widest">Connect Stream</AppButton>
+                  <AppButton className="w-full h-10 text-[9px] sm:text-[10px] uppercase font-mono tracking-widest">Connect Stream</AppButton>
                 </div>
               </ListingCard>
             ))}
