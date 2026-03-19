@@ -26,11 +26,11 @@ export const BottomNav = () => {
         {TABS.map((tab) => {
           const isActive = pathname === tab.path
           return (
-            <Link key={tab.id} href={tab.path} className="flex-1">
+            <Link key={tab.id} href={tab.path} className="flex-1" aria-label={tab.label}>
               <motion.div 
                 whileTap={{ scale: 0.9 }}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1.5 py-2 rounded-2xl transition-all relative",
+                  "flex flex-col items-center justify-center gap-1.5 py-3 rounded-2xl transition-all relative",
                   isActive ? "text-[#6C63FF]" : "text-[#5A5A7A]"
                 )}
               >

@@ -33,7 +33,7 @@ export const ListingCard = ({ children, className, index = 0, variant = 'base' }
       viewport={{ once: true }}
       custom={index}
       className={cn(
-        "mu-card p-6 rounded-[8px]",
+        "mu-card p-6 rounded-[8px] min-h-[100px] flex flex-col",
         variant === 'stats' && "border-l-[3px] border-l-[#39FF14] rounded-tl-none",
         className
       )}
