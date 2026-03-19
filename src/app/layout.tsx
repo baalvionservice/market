@@ -96,6 +96,25 @@ export default function RootLayout({
           <main className="flex-1 flex flex-col">
             {children}
           </main>
+          {/* JSON-LD Structured Data for Global Trade Node */}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Market Underworld",
+                "url": "https://marketunderworld.com",
+                "logo": "https://marketunderworld.com/logo.png",
+                "description": "Premier secure intelligence and trade network.",
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": "https://marketunderworld.com/marketplace?q={search_term_string}",
+                  "query-input": "required name=search_term_string"
+                }
+              }),
+            }}
+          />
         </IdentityProvider>
       </body>
     </html>
