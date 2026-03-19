@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CryptoTicker } from "@/components/layout/ticker";
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const isDev = process.env.NODE_ENV === 'development';
 
+// Only load fonts in production to speed up dev environment
 const inter = Inter({ 
   subsets: ["latin"], 
   variable: "--font-inter",
@@ -25,24 +26,51 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0B0C0F",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5, // Allow accessibility zooming
+};
+
 export const metadata: Metadata = {
-  title: "Market Underworld | Elite Global Trade Network",
+  title: {
+    default: "Market Underworld | Elite Global Trade Network",
+    template: "%s | Market Underworld"
+  },
   description: "The world's premier secure intelligence node for global knowledge exchange and commodity trade. Verified operators only.",
+  metadataBase: new URL('https://marketunderworld.com'),
   openGraph: {
     title: "Market Underworld",
     description: "Secure Trade & Intelligence Node",
     type: "website",
     url: "https://marketunderworld.com",
-    images: ["https://picsum.photos/seed/og/1200/630"],
+    siteName: "Market Underworld",
+    images: [
+      {
+        url: "/og-image.jpg", // Ensure this exists in public/
+        width: 1200,
+        height: 630,
+        alt: "Market Underworld Dashboard",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Market Underworld",
     description: "The underground marketplace where the world trades.",
+    creator: "@marketunderworld",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   }
 };
 
@@ -55,14 +83,19 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body 
         className={cn(
-          !isDev ? `${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}` : "",
-          "font-sans bg-[#0B0C0F] text-white antialiased"
+          // In development, use system font stack for instant paint
+          !isDev ? `${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}` : "font-sans",
+          "bg-[#0B0C0F] text-white antialiased min-h-screen flex flex-col"
         )}
         style={isDev ? { fontFamily: 'system-ui, -apple-system, sans-serif' } : {}}
       >
         <IdentityProvider>
-          <CryptoTicker />
-          {children}
+          <header>
+            <CryptoTicker />
+          </header>
+          <main className="flex-1 flex flex-col">
+            {children}
+          </main>
         </IdentityProvider>
       </body>
     </html>

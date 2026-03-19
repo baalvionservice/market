@@ -30,10 +30,12 @@ export const ListingCard = ({ children, className, index = 0, variant = 'base' }
       variants={FADE_UP}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true }}
+      viewport={{ once: true, margin: "-50px" }}
       custom={index}
       className={cn(
-        "mu-card p-6 rounded-[8px] min-h-[100px] flex flex-col",
+        "mu-card p-6 rounded-[8px] flex flex-col",
+        // CLS Protection: Set explicit min-height or aspect ratio
+        "min-h-[180px] aspect-auto", 
         variant === 'stats' && "border-l-[3px] border-l-[#39FF14] rounded-tl-none",
         className
       )}
@@ -55,7 +57,7 @@ export const Badge = ({ children, variant = 'default', className }: { children: 
 
   return (
     <span className={cn(
-      "px-2 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-widest",
+      "px-2 py-0.5 rounded-[4px] text-[10px] font-bold uppercase tracking-widest inline-flex items-center justify-center",
       variants[variant] || variants.default,
       className
     )}>
