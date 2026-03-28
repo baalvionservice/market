@@ -10,10 +10,6 @@ import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
 import { 
   Youtube, 
-  Instagram, 
-  Twitter, 
-  Mic, 
-  Play, 
   TrendingUp, 
   ChevronRight, 
   ChevronLeft,
@@ -26,10 +22,6 @@ import { cn } from '@/lib/utils';
 
 const PLATFORMS = [
   { id: 'youtube', name: 'YouTube', icon: Youtube, color: 'text-red-500', bg: 'bg-red-500/10', desc: 'Monetized channels and super-chat investments.' },
-  { id: 'instagram', name: 'Instagram', icon: Instagram, color: 'text-pink-500', bg: 'bg-pink-500/10', desc: 'Influencer stakes and brand sponsorship yield.' },
-  { id: 'tiktok', name: 'TikTok', icon: Play, color: 'text-cyan-400', bg: 'bg-cyan-400/10', desc: 'Viral growth nodes and creator fund sharing.' },
-  { id: 'podcast', name: 'Podcast', icon: Mic, color: 'text-purple-500', bg: 'bg-purple-500/10', desc: 'Audio series investments and recurring ads.' },
-  { id: 'livestream', name: 'Live Streaming', icon: Zap, color: 'text-amber-500', bg: 'bg-amber-500/10', desc: 'Real-time broadcast donations and VIP access.' },
 ];
 
 export default function CreatorMarketplaceHub({ params }: { params: Promise<{ country: string }> }) {
