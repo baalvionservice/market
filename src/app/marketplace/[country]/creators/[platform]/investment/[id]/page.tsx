@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { use, useState, useEffect } from 'react';
@@ -22,7 +21,8 @@ import {
   BarChart3,
   Lock,
   MessageSquare,
-  AlertCircle
+  AlertCircle,
+  Globe
 } from 'lucide-react';
 import { CREATOR_INVESTMENTS, CREATORS } from '@/data/mockData';
 import { notFound, useRouter } from 'next/navigation';
