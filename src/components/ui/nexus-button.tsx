@@ -33,7 +33,7 @@ export const NexusButton = React.forwardRef<HTMLButtonElement, NexusButtonProps>
         ref={ref}
         whileTap={{ scale: 0.98 }}
         className={cn(
-          "inline-flex items-center justify-center transition-all focus:outline-none disabled:opacity-50 font-bold rounded-[8px] min-w-[44px] min-h-[44px] touch-manipulation",
+          "inline-flex items-center justify-center transition-all focus:outline-none disabled:opacity-50 font-bold rounded-[8px] min-w-[44px] min-h-[44px] touch-manipulation", // 44px min for touch targets
           variants[variant],
           sizes[size],
           className

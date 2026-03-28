@@ -5,6 +5,7 @@ const isDev = process.env.NODE_ENV === 'development';
 const nextConfig: NextConfig = {
   /* High Performance Configuration */
   reactStrictMode: true,
+  swcMinify: true,
   
   // Disable image optimization in dev to bypass processing overhead
   images: {
@@ -20,13 +21,19 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
 
   experimental: {
-    // Optimize internal package imports for faster dev reloads
+    // Optimize internal package imports for faster dev reloads and smaller production bundles
     optimizePackageImports: [
       'lucide-react',
       'framer-motion',
       'recharts',
       '@radix-ui/react-icons',
+      'date-fns',
     ],
+  },
+
+  compiler: {
+    // Remove console logs in production for performance and security
+    removeConsole: process.env.NODE_ENV === 'production',
   },
 
   typescript: {

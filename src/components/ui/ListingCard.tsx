@@ -34,8 +34,8 @@ export const ListingCard = ({ children, className, index = 0, variant = 'base' }
       custom={index}
       className={cn(
         "mu-card p-5 sm:p-6 lg:p-8 rounded-[8px] flex flex-col",
-        // CLS & Responsive Protection
-        "min-h-[160px] sm:min-h-[180px] aspect-auto w-full", 
+        // CLS Protection: Set minimum height and relative sizing
+        "min-h-[180px] w-full relative overflow-hidden", 
         variant === 'stats' && "border-l-[3px] border-l-[#39FF14] rounded-tl-none",
         className
       )}
