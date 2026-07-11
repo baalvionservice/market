@@ -1,5 +1,53 @@
-# Firebase Studio
+# 🌑 Market Underworld (NEXUS)
 
-This is a NextJS starter in Firebase Studio.
+The premier high-fidelity intelligence and commodity exchange node. A distributed marketplace built for the elite global trade network.
 
-To get started, take a look at src/app/page.tsx.
+## 🚀 Vision
+Market Underworld is a multi-regional platform that bridges the gap between expert knowledge and global trade. It features a decentralized learning ecosystem (NEXUS) and a modular marketplace protocol supporting everything from physical commodities to digital creator equity.
+
+## 🛠️ Tech Stack
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components**: [Shadcn UI](https://ui.shadcn.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **AI Engine**: [Google Genkit](https://firebase.google.com/docs/genkit)
+- **Database/Auth**: [Firebase](https://firebase.google.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+## 📦 Core Features
+- **NEXUS Education**: AI-powered teacher matching for 1-on-1 private classes.
+- **Global Marketplace**: Regionalized trade nodes for electronics, fashion, and raw materials.
+- **Creator Equity**: A unique protocol for investing in montezied YouTube channels and revenue-sharing.
+- **Intelligence Forums**: High-fidelity, XenForo-style discussion boards with VIP sections.
+- **Crypto-Integrated**: Built-in wallet protocols for ETH, BTC, and USDT settlements.
+
+## 🛠️ Installation & Setup
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/market-underworld.git
+   cd market-underworld
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment**:
+   Create a `.env.local` file and add your Firebase and Genkit keys.
+
+4. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Access the dashboard at `http://localhost:9002`.
+
+## 🛰️ Deployment
+To deploy this project to Firebase App Hosting:
+```bash
+firebase deploy
+```
+
+## 📜 License
+Internal use only. Part of the Underworld Protocol.
