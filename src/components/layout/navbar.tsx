@@ -1,12 +1,14 @@
 "use client"
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Menu, X, ShieldCheck, MapPin, ShieldAlert, Globe } from 'lucide-react';
+import { Search, Menu, X, ShieldCheck, MapPin, Bell, Globe, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useIdentity } from '@/context/identity-context';
+import { NotificationDropdown } from '@/components/notifications/notification-dropdown';
+import { useNotifications } from '@/context/notification-context';
 
 const NAV_ITEMS = [
   { name: 'Marketplace', path: '/marketplace' },
@@ -18,7 +20,21 @@ const NAV_ITEMS = [
 export const Navbar = () => {
   const pathname = usePathname();
   const { identity, isLoading } = useIdentity();
+  const { unreadCount } = useNotifications();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const notifRef = useRef<HTMLDivElement>(null);
+
+  // Close notifications on click outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
+        setIsNotifOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // Hide Navbar inside specialized dashboards which have their own navigation
   const isDashboard = pathname.startsWith('/admin') || 
@@ -59,6 +75,35 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
+          <div className="hidden md:flex items-center gap-2">
+            <button 
+              onClick={() => window.dispatchEvent(new CustomEvent('open-global-search'))}
+              className="p-2.5 text-gray-400 hover:text-white transition-colors hover:bg-white/5 rounded-xl border border-white/5"
+              aria-label="Open Search"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            
+            <div className="relative" ref={notifRef}>
+              <button 
+                onClick={() => setIsNotifOpen(!isNotifOpen)}
+                className={cn(
+                  "p-2.5 transition-colors rounded-xl border border-white/5 relative",
+                  isNotifOpen ? "bg-blue-500/10 text-blue-400 border-blue-500/20" : "text-gray-400 hover:text-white hover:bg-white/5"
+                )}
+                aria-label="Toggle Notifications"
+              >
+                <Bell className="w-5 h-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-[#0B0C0F]" />
+                )}
+              </button>
+              <AnimatePresence>
+                {isNotifOpen && <NotificationDropdown onClose={() => setIsNotifOpen(false)} />}
+              </AnimatePresence>
+            </div>
+          </div>
+
           <div className="hidden md:flex items-center gap-3 px-4 py-2 bg-brand-surface rounded border border-brand-border">
             {isLoading ? (
               <span className="text-[9px] font-bold text-brand-green uppercase tracking-widest animate-pulse">Scanning...</span>
@@ -160,5 +205,3 @@ export const Navbar = () => {
     </nav>
   );
 };
-
-import { ArrowRight } from 'lucide-react';

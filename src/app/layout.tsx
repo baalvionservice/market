@@ -3,11 +3,14 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { CryptoTicker } from "@/components/layout/ticker";
 import { IdentityProvider } from "@/context/identity-context";
+import { NotificationProvider } from "@/context/notification-context";
+import { LanguageProvider } from "@/context/language-context";
+import { ToastContainer } from "@/components/notifications/toast-container";
+import { GlobalSearch } from "@/components/layout/global-search";
 import { cn } from "@/lib/utils";
 
 const isDev = process.env.NODE_ENV === 'development';
 
-// Optimized font loading with swap to prevent render-blocking
 const inter = Inter({ 
   subsets: ["latin"], 
   variable: "--font-inter",
@@ -58,20 +61,25 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <body 
         className={cn(
-          // Use system fonts in development for instant initial paint
           !isDev ? `${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}` : "font-sans",
           "bg-[#0B0C0F] text-white antialiased min-h-screen flex flex-col"
         )}
         style={isDev ? { fontFamily: 'system-ui, -apple-system, sans-serif' } : {}}
       >
-        <IdentityProvider>
-          <header>
-            <CryptoTicker />
-          </header>
-          <main className="flex-1 flex flex-col">
-            {children}
-          </main>
-        </IdentityProvider>
+        <LanguageProvider>
+          <NotificationProvider>
+            <IdentityProvider>
+              <header>
+                <CryptoTicker />
+              </header>
+              <main className="flex-1 flex flex-col">
+                {children}
+              </main>
+              <ToastContainer />
+              <GlobalSearch />
+            </IdentityProvider>
+          </NotificationProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

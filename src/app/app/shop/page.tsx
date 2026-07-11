@@ -5,9 +5,20 @@ import { motion } from 'framer-motion'
 import { NexusCard, NexusBadge } from '@/components/ui/nexus-card'
 import { NexusButton } from '@/components/ui/nexus-button'
 import { Search, ShoppingCart, Zap, Heart, Plus, ChevronRight } from 'lucide-react'
-import { MARKETPLACE_PRODUCTS } from '@/lib/mock-marketplace-data'
+import { MARKETPLACE_PRODUCTS } from '@/data/mockData'
+import { useToast } from '@/hooks/use-toast'
+import Link from 'next/link'
 
 export default function ShopTab() {
+  const { toast } = useToast();
+
+  const handleAddToCart = (name: string) => {
+    toast({
+      title: "Added to Cart",
+      description: `${name} has been added to your local node cart.`
+    });
+  };
+
   return (
     <div className="pb-32">
       <header className="px-6 pt-8 space-y-8">
@@ -72,19 +83,22 @@ export default function ShopTab() {
               >
                 <NexusCard className="p-0 overflow-hidden border-white/5 bg-white/[0.02] group relative h-full flex flex-col">
                   <div className="relative aspect-square bg-gray-900/50 overflow-hidden shrink-0">
-                    <img src={p.image_url} className="w-full h-full object-cover opacity-80" alt={p.name} />
+                    <img src={p.images?.[0] || 'https://picsum.photos/seed/p/400/400'} className="w-full h-full object-cover opacity-80" alt={p.title} />
                     <button className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors">
                       <Heart className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div className="space-y-1">
-                      <h4 className="text-[11px] font-bold text-white leading-tight line-clamp-2">{p.name}</h4>
+                      <h4 className="text-[11px] font-bold text-white leading-tight line-clamp-2">{p.title}</h4>
                       <p className="text-[10px] font-bold text-gray-500 uppercase">{p.category}</p>
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                      <div className="text-sm font-bold text-white">{p.price} USDT</div>
-                      <button className="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                      <div className="text-sm font-bold text-white">{p.price} <span className="text-[8px] opacity-40">USDT</span></div>
+                      <button 
+                        onClick={() => handleAddToCart(p.title)}
+                        className="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center shadow-lg shadow-emerald-500/20 active:scale-95 transition-transform"
+                      >
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
@@ -97,8 +111,4 @@ export default function ShopTab() {
       </main>
     </div>
   )
-}
-
-function Link({ href, children, className }: any) {
-  return <a href={href} className={className}>{children}</a>
 }

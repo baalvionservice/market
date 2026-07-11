@@ -1,4 +1,3 @@
-
 "use client"
 
 import { use, useState } from "react"
@@ -17,17 +16,35 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { useToast } from "@/hooks/use-toast"
 
 export default function ThreadDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
+  const { toast } = useToast();
   const thread = FORUM_THREADS.find(t => t.id === resolvedParams.id);
   
+  const [liked, setLiked] = useState(false);
+  const [replyText, setReplyText] = useState("");
+  const [isPosting, setIsPosting] = useState(false);
+
   if (!thread) {
     notFound();
   }
 
   const replies = FORUM_REPLIES.filter(r => r.threadId === thread.id);
-  const [liked, setLiked] = useState(false);
+
+  const handlePostReply = () => {
+    if (!replyText.trim()) return;
+    setIsPosting(true);
+    setTimeout(() => {
+      setIsPosting(false);
+      setReplyText("");
+      toast({
+        title: "Reply Posted!",
+        description: "Your intelligence contribution has been indexed on the node."
+      });
+    }, 1500);
+  };
 
   return (
     <div className="pb-32">
@@ -91,22 +108,53 @@ export default function ThreadDetailPage({ params }: { params: Promise<{ id: str
             </NexusCard>
 
             {/* Replies */}
-            {replies.map((reply) => (
-              <div key={reply.id} className={`flex flex-col md:flex-row gap-8 p-8 rounded-3xl border ${reply.isBestAnswer ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-white/5 bg-white/[0.01]'}`}>
-                <aside className="w-full md:w-48 shrink-0">
-                  <div className="flex items-center gap-4">
-                    <img src={reply.author.avatar} className="w-12 h-12 rounded-full" alt="" />
-                    <div>
-                      <div className="font-bold text-sm">{reply.author.name}</div>
-                      <div className="text-[9px] text-gray-500 uppercase">{reply.author.role}</div>
+            <div className="space-y-6">
+              <h3 className="text-xl font-bold border-l-4 border-cyan-500 pl-4">{replies.length} Responses</h3>
+              {replies.map((reply) => (
+                <div key={reply.id} className={`flex flex-col md:flex-row gap-8 p-8 rounded-3xl border ${reply.isBestAnswer ? 'border-emerald-500/20 bg-emerald-500/5' : 'border-white/5 bg-white/[0.01]'}`}>
+                  <aside className="w-full md:w-48 shrink-0">
+                    <div className="flex items-center gap-4">
+                      <img src={reply.author.avatar} className="w-12 h-12 rounded-full border border-white/10" alt="" />
+                      <div>
+                        <div className="font-bold text-sm">{reply.author.name}</div>
+                        <div className="text-[9px] text-gray-500 uppercase">{reply.author.role}</div>
+                      </div>
+                    </div>
+                  </aside>
+                  <div className="flex-1 space-y-4">
+                    <div className="text-gray-400 leading-relaxed">
+                      {reply.content}
+                    </div>
+                    <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+                      <button className="flex items-center gap-1.5 text-[10px] font-bold text-gray-600 hover:text-white transition-colors">
+                        <Heart size={14} /> Helpful ({reply.likes})
+                      </button>
                     </div>
                   </div>
-                </aside>
-                <div className="flex-1 text-gray-400 leading-relaxed">
-                  {reply.content}
                 </div>
+              ))}
+            </div>
+
+            {/* Reply Box */}
+            <NexusCard className="p-10 border-cyan-500/20 bg-cyan-500/5">
+              <h3 className="text-xl font-bold mb-6">Contribute Intelligence</h3>
+              <textarea 
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                className="w-full h-32 bg-black/40 border border-white/10 rounded-2xl p-6 text-sm outline-none focus:border-cyan-500/50 transition-all resize-none"
+                placeholder="Write your response..."
+              />
+              <div className="flex justify-end mt-6">
+                <NexusButton 
+                  onClick={handlePostReply}
+                  isLoading={isPosting}
+                  disabled={!replyText.trim()}
+                  className="px-10 h-14 nexus-gradient-bg font-bold"
+                >
+                  Post Reply <ArrowRight className="ml-2 w-4 h-4" />
+                </NexusButton>
               </div>
-            ))}
+            </NexusCard>
           </div>
         </div>
       </main>

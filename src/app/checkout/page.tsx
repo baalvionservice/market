@@ -1,19 +1,19 @@
-/**
- * @fileOverview Secure Trade Checkout with Discount Logic.
- */
-
 "use client"
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ListingCard, Badge } from '@/components/ui/ListingCard';
 import { AppButton } from '@/components/ui/AppButton';
 import { ShieldCheck, Wallet, CheckCircle2, ArrowRight, Tag, Lock } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function CheckoutPage() {
+  const router = useRouter();
+  const { toast } = useToast();
   const [step, setStep] = useState(1);
   const [discountCode, setDiscountCode] = useState("");
   const [discountApplied, setDiscountApplied] = useState(0);
@@ -25,10 +25,12 @@ export default function CheckoutPage() {
   const handleApplyCode = () => {
     if (discountCode.toUpperCase() === "SECRET70") {
       setDiscountApplied(0.7);
+      toast({ title: "70% Discount Applied!", description: "Secret code validated by node admin." });
     } else if (discountCode.toUpperCase() === "MU10") {
       setDiscountApplied(0.1);
+      toast({ title: "10% Discount Applied!", description: "Protocol bonus validated." });
     } else {
-      alert("Invalid Code");
+      toast({ variant: "destructive", title: "Invalid Code", description: "Security signature mismatch." });
     }
   };
 
@@ -36,7 +38,8 @@ export default function CheckoutPage() {
     setIsProcessing(true);
     setTimeout(() => {
       setIsProcessing(false);
-      setStep(2);
+      const orderId = `NX-8472-${Math.random().toString(16).slice(2, 10).toUpperCase()}`;
+      router.push(`/checkout/confirmation/${orderId}`);
     }, 2000);
   };
 
@@ -57,7 +60,7 @@ export default function CheckoutPage() {
             <AnimatePresence mode="wait">
               {step === 1 ? (
                 <motion.div key="s1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
-                  <ListingCard className="p-10 space-y-10 border-brand-border">
+                  <ListingCard className="p-10 space-y-10 border-brand-border bg-brand-surface">
                     <div className="space-y-6">
                       <h3 className="text-xl font-bold uppercase font-mono tracking-widest text-text-muted">Protocol 01: Payment</h3>
                       
@@ -104,15 +107,14 @@ export default function CheckoutPage() {
                 <motion.div key="s2" initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="text-center py-20 space-y-8">
                   <CheckCircle2 className="w-24 h-24 text-brand-green mx-auto" />
                   <h2 className="text-4xl font-bold font-display">PAYMENT VERIFIED</h2>
-                  <p className="text-text-secondary">Transaction confirmed on blockchain. Order #MU-8472 is now processing.</p>
-                  <AppButton variant="secondary" onClick={() => window.location.href = '/'}>Return Home</AppButton>
+                  <p className="text-text-secondary">Transaction confirmed on blockchain. Redirecting to confirmation...</p>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
           <aside className="lg:col-span-5">
-            <ListingCard className="p-8 space-y-8 border-brand-border">
+            <ListingCard className="p-8 space-y-8 border-brand-border bg-brand-surface">
               <h3 className="text-sm font-bold uppercase font-mono tracking-widest text-text-muted">Order Intelligence</h3>
               
               <div className="space-y-4">
