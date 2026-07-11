@@ -17,7 +17,7 @@ Market Underworld is a multi-regional platform that bridges the gap between expe
 ## 📦 Core Features
 - **NEXUS Education**: AI-powered teacher matching for 1-on-1 private classes.
 - **Global Marketplace**: Regionalized trade nodes for electronics, fashion, and raw materials.
-- **Creator Equity**: A unique protocol for investing in montezied YouTube channels and revenue-sharing.
+- **Creator Equity**: A unique protocol for investing in monetized YouTube channels and revenue-sharing.
 - **Intelligence Forums**: High-fidelity, XenForo-style discussion boards with VIP sections.
 - **Crypto-Integrated**: Built-in wallet protocols for ETH, BTC, and USDT settlements.
 
@@ -25,8 +25,8 @@ Market Underworld is a multi-regional platform that bridges the gap between expe
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/market-underworld.git
-   cd market-underworld
+   git clone https://github.com/baalvionservice/market.git
+   cd market
    ```
 
 2. **Install dependencies**:
@@ -44,10 +44,12 @@ Market Underworld is a multi-regional platform that bridges the gap between expe
    Access the dashboard at `http://localhost:9002`.
 
 ## 🛰️ Deployment
-To deploy this project to Firebase App Hosting:
-```bash
-firebase deploy
-```
+To deploy this project to GitHub and Firebase:
+1. Run `./github-setup.sh` to push to your repository.
+2. Deploy to Firebase App Hosting:
+   ```bash
+   firebase deploy
+   ```
 
 ## 📜 License
 Internal use only. Part of the Underworld Protocol.
