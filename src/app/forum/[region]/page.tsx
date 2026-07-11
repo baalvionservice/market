@@ -1,4 +1,3 @@
-
 "use client"
 
 import { use, useState, useEffect } from "react"
@@ -181,9 +180,11 @@ export default function RegionForumPage({ params }: { params: Promise<{ region: 
           </div>
 
           <aside className="lg:w-80 shrink-0 space-y-12">
-            <NexusButton className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 h-14 font-bold text-lg">
-              Start New Discussion
-            </NexusButton>
+            <Link href="/forum/create-thread" className="block w-full">
+              <NexusButton className="w-full bg-gradient-to-r from-cyan-600 to-blue-600 h-14 font-bold text-lg shadow-xl shadow-cyan-500/20">
+                Start New Discussion
+              </NexusButton>
+            </Link>
           </aside>
         </div>
       </main>
